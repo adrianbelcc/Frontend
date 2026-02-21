@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    @media (max-width: 520px) {
+  #favoritesContainer {
+    margin-top: 105px  !important;/* original 40px + 50px = 90px */
+  }
+}
+
+@media (max-width: 380px) {
+  #favoritesContainer {
+    margin-top: 120px  !important;/* original 40px + 50px = 90px */
+  }
+}
+    /* ==============================
+   FAVORITES: FORCE 2 COLUMNS
+   (GRID, LIKE YOUR WORKING CODE)
+============================== */
+/* ==============================
+   FAVORITES: RESPONSIVE GRID
+   (GRID IS ALWAYS ACTIVE)
+============================== */
+
+/* Grid is the default everywhere */
+
+/* Cards fill grid cells */
+.productone {
+  width: 100% !important;
+  max-width: 300px !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+/* --------------------------------
+   📱 MOBILE: FORCE EXACTLY 2 COLUMNS
+--------------------------------- */
+@media (max-width: 665px) {
+  #favoritesList {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .productone {
+    padding: 10px !important;
+  }
+}
+
+/* --------------------------------
+   📱 VERY SMALL PHONES
+--------------------------------- */
+@media (max-width: 420px) {
+  .productone {
+    padding: 8px !important;
+  }
+}
+
+@media (max-width: 665px) {
+  #favoritesList {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr); /* ALWAYS 2 */
+    gap: 10px;
+    overflow-x: hidden;
+  }
+
+  .productone {
+    width: 100% !important;     /* fill grid cell */
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    box-sizing: border-box;
+  }
+}
+
+/* Extra squeeze for very small phones */
+@media (max-width: 420px) {
+  .productone {
+    padding: 8px !important;
+  }
+}
+
+    /* Quick inline styling for suggestions */
+    #suggestions {
+      margin-top: 5px;
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      max-width: 300px;
+      display: none;
+      position: absolute;
+      z-index: 1000;
+    }
+    .productone {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  width: 100px;
+  margin: 12px;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.favorites-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh; /* takes up plenty of vertical space */
+  padding: 50px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  margin: 40px auto;
+  max-width: 600px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.favorites-placeholder p {
+  font-size: 1.8rem;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.favorites-placeholder .login-button {
+  padding: 12px 30px;
+  font-size: 1.2rem;
+  color: #fff;
+  background: rgba(238, 113, 29); /* your precise orange */
+  border: none;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.favorites-placeholder .login-button:hover {
+  background: rgba(255, 140, 50); /* slightly brighter on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Hover effect for card */
+.productone:hover {
+  transform: scale(1.05); /* expand slightly */
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15); /* subtle shadow */
+}
+
+/* Buttons */
+.productone a,
+.productone .remove-btn {
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover effect for buttons */
+.productone a:hover {
+  background-color: #ff9800; /* slightly darker orange */
+  transform: scale(1.05);
+}
+
+.productone .remove-btn:hover {
+  background-color: #e60000; /* slightly darker red */
+  transform: scale(1.05);
+}
+
+#favoritesList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 665px) {
+  #favoritesList {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+
+
+    #suggestions div {
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #suggestions div:hover {
+      background: #e0e0e0;
+    }
+
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    #results {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🧭 HEADER -->
+  <header id="mainHeader">
+    <div class="header-left">
+      <a href="main.html">
+        <img src="logo.jpg" alt="AliFinder Logo" class="logo" id="logo">
+      </a>
+      
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input id="search" type="text" placeholder="Search for a product" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+        
+
+        <div id="suggestions"></div>
+      </div>
+      <div id="loadingDots" style="display: inline-block; margin-left: 10px;"></div>
+    </div>
+
+    <div class="header-right">
+      <select id="currencySwitcher" style="
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-weight: 500;
+    margin-left: 10px;
+">
+  <option value="USD">$ USD</option>
+  <option value="EUR">€ EUR</option>
+  <option value="GBP">£ GBP</option>
+  <option value="PLN">zł PLN</option>
+</select>
+
+<button id="favoritesBtn">🤍</button>
+
+
+      <a id="loginLink" href="account.html">
+        <button id="loginBtn">Login</button>
+      </a>
+      
+     
+      
+  </header>
+  <div id="favoritesContainer" style="margin-top:40px;">
+    <h2>Your Favorites</h2>
+    <div id="favoritesList"></div>
+  </div>
+  
+  <script src="config.js"></script> 
+  <script type="module" src="liked.js"></script>
+
+      
+</section>
+  <script src="script.js"></script>
+ 
+  
+  <footer id="mainFooter">
+    <div class="footer-column">
+      <a href="yes.html" class="footer-link">Become an Advertiser</a>
+      <a href="contact.html" class="footer-link">Contact Us</a>
+      <a href="help.html" class="footer-link">Help</a>
+    </div>
+  
+    <div class="footer-column">
+      <a href="about.html" class="footer-link">About Us</a>
+      <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      <a href="conditions.html" class="footer-link">Terms and Conditions</a>
+    </div>
+  
+    <!-- Centered social buttons below (links left empty for now) -->
+    <div class="footer-social">
+      <a href="#" class="footer-link">Follow us on TikTok</a>
+      <a href="#" class="footer-link">Follow us on X</a>
+      <a href="#" class="footer-link">Follow us on IG</a>
+    </div>
+  
+    <div class="footer-bottom">
+      <a href="cookies.html" class="footer-link">Cookies</a>
+    </div>
+  </footer>
+  
+  
+  <script>
+  // ---------- Currency/Price helpers ----------
+  const conversionRates = {}; // will be filled from DB
+
+  const currencySymbols = { USD: "$", EUR: "€", GBP: "£", PLN: "zł" };
+
+  function getCurrentCurrency() {
+    return (localStorage.getItem("currency") || "USD").toUpperCase();
+  }
+
+  function updateAllProductPrices() {
+    const currentCurrency = getCurrentCurrency();
+    const rate = conversionRates[currentCurrency] || 1;
+    const symbol = currencySymbols[currentCurrency] || "";
+
+    document.querySelectorAll(".product-price").forEach(el => {
+      const base = parseFloat(el.dataset.basePrice) || 0;
+      const converted = (base * rate).toFixed(2);
+      el.textContent = `${symbol}${converted}`;
+    });
+  }
+
+  function updatePrices() {
+    updateAllProductPrices();
+    console.log("Prices refreshed for currency:", getCurrentCurrency());
+  }
+
+  // --- Initialization on page load ---
+  const currencySwitcher = document.getElementById("currencySwitcher");
+  const savedCurrency = localStorage.getItem("currency") || "USD";
+  currencySwitcher.value = savedCurrency;
+
+  // Run once immediately
+  updatePrices();
+
+  // 🔁 Re‑check every second
+  setInterval(updatePrices, 1000);
+
+  // --- Event listeners ---
+  currencySwitcher.addEventListener("change", (e) => {
+    const newCurrency = e.target.value;
+    localStorage.setItem("currency", newCurrency);
+    console.log("Currency set to:", newCurrency);
+    updatePrices();
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === "currency") {
+      currencySwitcher.value = event.newValue;
+      updatePrices();
+    }
+  });
+</script>
+
+ <script type="module">
+  import { supabase } from './supabaseclient.js'; // adjust the path if needed
+  // ---------- Fetch currency rates from DB ----------
+async function fetchCurrencyRates() {
+  const { data, error } = await supabase.from('currency_rates').select('*');
+  if (error) {
+    console.error("Error fetching currency rates:", error);
+    return;
+  }
+
+  // Fill the conversionRates object
+  data.forEach(rate => {
+    conversionRates[rate.code] = parseFloat(rate.rate_to_usd); // make sure it matches your DB field
+  });
+
+  console.log("Currency rates loaded:", conversionRates);
+
+  // Update prices immediately after fetching
+  updatePrices();
+}
+
+// Call it
+fetchCurrencyRates();
+
+  const loginBtn = document.getElementById("loginBtn");
+  const loginLink = document.getElementById("loginLink"); // optional, if you want to change href
+  
+  async function updateLoginButton() {
+    try {
+      const { data, error } = await supabase.auth.getUser();
+  
+      if (error) {
+        console.error("Error fetching user:", error);
+        loginBtn.textContent = "Login";
+        return;
+      }
+  
+      if (data.user) {
+        console.log("✅ User is logged in:", data.user);
+        loginBtn.textContent = "Account";
+        // optional: set link to account page
+        if (loginLink) loginLink.href = "account.html";
+        localStorage.setItem("isLoggedIn", "true");
+      } else {
+        console.log("❌ User is not logged in.");
+        loginBtn.textContent = "Login";
+        if (loginLink) loginLink.href = "account.html";
+        localStorage.setItem("isLoggedIn", "false");
+      }
+    } catch (err) {
+      console.error("Unexpected error checking login:", err);
+      loginBtn.textContent = "Login";
+      localStorage.setItem("isLoggedIn", "false");
+    }
+  }
+  
+  // Run on page load
+  updateLoginButton();
+  
+  // Optional: update if login state changes in another tab
+  window.addEventListener("storage", (event) => {
+    if (event.key === "isLoggedIn") {
+      updateLoginButton();
+    }
+  });
+  document.getElementById("favoritesBtn").addEventListener("click", () => {
+  window.location.href = "liked.html";
+});
+
+  </script>
+  
+    
+  
+</body>
+
+
+</html>

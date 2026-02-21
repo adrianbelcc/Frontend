@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title></title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @media (max-width: 520px) {
+  #space {
+    margin-top: 70px; /* original 40px + 50px = 90px */
+  }
+}
+    /* Quick inline styling for suggestions */
+    #suggestions {
+      margin-top: 5px;
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      max-width: 300px;
+      display: none;
+      position: absolute;
+      z-index: 1000;
+    }
+/* =========================
+   PRIVACY POLICY LAYOUT
+   ========================= */
+
+   #privacyPolicy {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 32px 28px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  text-align: left;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.75;
+  color: #222;
+ 
+}
+
+/* Section spacing */
+#privacyPolicy .privacy-section {
+  margin-bottom: 48px;
+}
+
+/* Main section titles (1. Introduction, etc.) */
+#privacyPolicy h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: #111;
+}
+
+/* Subheadings if you use h2 later */
+#privacyPolicy h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 32px;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+/* Paragraphs */
+#privacyPolicy p {
+  font-size: 16px;
+  margin: 14px 0;
+  color: #444;
+}
+
+/* Lists (for later sections) */
+#privacyPolicy ul {
+  padding-left: 20px;
+  margin: 14px 0;
+}
+
+#privacyPolicy li {
+  margin: 8px 0;
+  color: #444;
+}
+
+/* Links inside policy */
+#privacyPolicy a {
+  color: #0066cc;
+  text-decoration: underline;
+}
+
+#privacyPolicy a:hover {
+  text-decoration: none;
+}
+
+/* Mobile optimization */
+@media (max-width: 600px) {
+  #privacyPolicy {
+    margin: 30px 14px;
+    padding: 24px 18px;
+  }
+
+  #privacyPolicy h1 {
+    font-size: 24px;
+  }
+
+  #privacyPolicy p {
+    font-size: 15px;
+  }
+}
+
+    #suggestions div {
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #suggestions div:hover {
+      background: #e0e0e0;
+    }
+
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    #results {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🧭 HEADER -->
+  <header id="mainHeader">
+    <a href="main.html">
+        <img src="logo.jpg" alt="AliFinder Logo" class="logo" id="logo">
+      </a>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input id="search" type="text" placeholder="Search for a product" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+        
+
+        <div id="suggestions"></div>
+      </div>
+      <div id="loadingDots" style="display: inline-block; margin-left: 10px;"></div>
+    </div>
+
+    <div class="header-right">
+      <select id="currencySwitcher" style="
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-weight: 500;
+    margin-left: 10px;
+">
+  <option value="USD">$ USD</option>
+  <option value="EUR">€ EUR</option>
+  <option value="GBP">£ GBP</option>
+  <option value="PLN">zł PLN</option>
+</select>
+
+      <button id="favoritesBtn">🤍</button>
+      <a id="loginLink" href="account.html">
+        <button id="loginBtn">Login</button>
+      </a>
+      
+    </div>
+    
+  </header>
+  <main id="privacyPolicy">
+  <section class="privacy-section"
+  id="space">
+    <h1>1. Introduction</h1>
+    
+       
+      
+    <p>
+      This Privacy Policy explains how <strong>Belcc</strong> (“the Service”) collects, uses, stores,
+      and protects information when you access or use the Service.
+      Belcc is operated by the operator of the platform and is designed to function
+      as a product search and discovery service that aggregates listings from
+      third-party marketplaces and user-provided content.
+    </p>
+  
+    <p>
+      This Privacy Policy applies to all users of the Service, including visitors
+      who browse without creating an account, registered users, and Pro account holders.
+      By accessing or using the Service, you acknowledge that your information may be
+      collected and processed as described in this Privacy Policy.
+    </p>
+  
+    <p>
+      This Privacy Policy should be read together with the Terms of Service and any
+      applicable Cookies or local storage disclosures. If you have any questions or
+      concerns regarding this Privacy Policy or the handling of your information,
+      you may contact the operator through the <strong>Contact Us</strong> feature
+      available on the Service.
+    </p>
+  </section>
+  <section class="privacy-section">
+    <h1>2. Information We Collect</h1>
+  
+    <p>
+      belcc collects limited information necessary to operate the Service, provide its features,
+      and maintain functionality. The information collected depends on how you interact with the Service.
+    </p>
+  
+    <h3>2.1 Information You Provide Directly</h3>
+    <p>
+      When you create an account or use certain features of the Service, you may provide the following information:
+    </p>
+    <ul>
+      <li>Full name</li>
+      <li>Username</li>
+      <li>Email address</li>
+      <li>Password (stored in an encrypted and hashed form)</li>
+      <li>Date of birth</li>
+    </ul>
+  
+    <p>For users who create a Pro account, additional information may be collected, including:</p>
+    <ul>
+      <li>Information about what products or services are being promoted</li>
+      <li>Website or external links associated with the promotion</li>
+      <li>Confirmation of acceptance of Pro Account Terms of Service</li>
+      <li>Account-related identifiers, such as user ID and creation timestamps</li>
+    </ul>
+  
+    <p>When adding products through a Pro account, the following content may be stored:</p>
+    <ul>
+      <li>Product title and description</li>
+      <li>Product price</li>
+      <li>Product source and external URL</li>
+      <li>Product images and additional images</li>
+      <li>Tags and categories</li>
+      <li>Product condition</li>
+      <li>Creation date and expiration date (which may be updated by the user)</li>
+    </ul>
+  
+    <p>All product-related content is associated with the user’s account.</p>
+  
+    <h3>2.2 Information Collected Automatically</h3>
+    <p>
+      When you use the Service, certain information is collected automatically to ensure proper functionality
+      and improve user experience:
+    </p>
+    <ul>
+      <li>Recent search history stored locally in your browser</li>
+      <li>Selected currency preferences stored locally in your browser</li>
+      <li>Basic technical information, such as browser type and device type</li>
+    </ul>
+  
+    <p>
+      Belcc does not use analytics tools, does not collect crash reports or error logs,
+      and does not actively log IP addresses as part of normal Service operation.
+    </p>
+  
+    <h3>2.3 Information from Third Parties</h3>
+    <p>
+      Belcc displays product data obtained from third-party marketplaces such as AliExpress and eBay
+      through their respective APIs. This data consists of product-related information only and does not include personal user data.
+    </p>
+  
+    <p>
+      For paid promotions and Pro account features, payments are processed by Stripe.
+      Belcc does not store payment card details. However, the following transaction-related information
+      may be stored for operational and accounting purposes:
+    </p>
+    <ul>
+      <li>User ID and related product ID</li>
+      <li>Stripe session ID and payment intent identifier</li>
+      <li>Payment amount and currency</li>
+      <li>Payment status</li>
+      <li>Promotion start and end dates</li>
+      <li>Creation timestamps</li>
+    </ul>
+  
+    <p>
+      Belcc may integrate additional third-party marketplaces, such as Amazon, in the future.
+      Any such integration will be subject to this Privacy Policy or an updated version thereof.
+    </p>
+  </section>
+  <section class="privacy-section">
+    <h1>3. How We Use Information</h1>
+  
+    <p>
+      Belcc uses the information collected from users and the Service to operate, maintain, and improve the platform,
+      and to provide its features effectively. Information is used only for purposes described in this Privacy Policy
+      and is not sold or shared with third parties.
+    </p>
+  
+    <h3>3.1 Account Information</h3>
+    <p>
+      Information provided directly by users, including full name, username, email, date of birth,
+      and Pro account details, is used to:
+    </p>
+    <ul>
+      <li>Create, manage, and authenticate user accounts</li>
+      <li>Communicate important account-related updates or responses to inquiries via email</li>
+      <li>Ensure compliance with Pro account Terms of Service and verify promoted content</li>
+    </ul>
+  
+    <h3>3.2 Product Listings and Pro Account Data</h3>
+    <p>
+      Information associated with Pro account product listings, including titles, descriptions, prices,
+      images, tags, product source, and expiration dates, is used to:
+    </p>
+    <ul>
+      <li>Display products in the Service for browsing and comparison</li>
+      <li>Enable accurate search results and recommendations, based on user searches and product metadata</li>
+      <li>Prevent misuse of Pro accounts and ensure promoted content is supported by the Service</li>
+      <li>Maintain operational security and protect against abuse</li>
+    </ul>
+  
+    <h3>3.3 Local Storage Data</h3>
+    <p>
+      Data stored locally on the user’s browser, such as recent searches and currency preferences, is used to:
+    </p>
+    <ul>
+      <li>Provide personalized product recommendations (“Recommended for You”)</li>
+      <li>Remember user preferences for a smoother browsing experience</li>
+      <li>Improve the relevance of search results when browsing and adding products</li>
+    </ul>
+  
+    <h3>3.4 Technical and Operational Data</h3>
+    <p>
+      Information collected automatically, such as browser type, device type, and other technical metadata, is used to:
+    </p>
+    <ul>
+      <li>Ensure the Service functions correctly on a variety of devices and browsers</li>
+      <li>Monitor system performance and maintain service stability</li>
+      <li>Detect and prevent abuse or unauthorized access</li>
+    </ul>
+  
+    <h3>3.5 Third-Party and Payment Data</h3>
+    <p>
+      Data obtained from third-party services is used to:
+    </p>
+    <ul>
+      <li>Display product information from marketplaces such as AliExpress and eBay</li>
+      <li>Process transactions and promotions via Stripe, including storing transaction metadata (user ID, product ID, Stripe session ID, payment status, amount, currency, and timestamps)</li>
+      <li>Support operational and security purposes, including abuse prevention and debugging</li>
+    </ul>
+  
+    <h3>3.6 Contact and Communication</h3>
+    <p>
+      Information submitted via the Contact Us feature, including name, email, message, category, status, and timestamps, is used solely to:
+    </p>
+    <ul>
+      <li>Respond to user inquiries, complaints, or feedback</li>
+      <li>Maintain records of communications for operational purposes</li>
+    </ul>
+  </section>
+  <section class="privacy-section">
+    <h1>4. Cookies, Local Storage, and Tracking</h1>
+  
+    <p>
+      Belcc uses local storage and minimal session mechanisms to ensure proper functionality
+      and a smooth user experience.
+    </p>
+  
+    <h3>4.1 Local Storage</h3>
+    <p>Local storage in your browser is used to store the following information:</p>
+    <ul>
+      <li>Recent search history to provide personalized recommendations (“Recommended for You”)</li>
+      <li>Selected currency preferences for consistent display across visits</li>
+    </ul>
+    <p>
+      This information is stored only on your device and is not sent to Belcc’s servers.
+    </p>
+  
+    <h3>4.2 Session Management</h3>
+    <p>
+      To maintain user login status, Belcc may use session tokens or similar mechanisms.
+      These allow you to remain logged in even if you leave or refresh the page.
+    </p>
+  
+    <h3>4.3 User Control</h3>
+    <p>
+      You have full control over local storage and session data. You may clear your recent searches,
+      currency preferences, or session tokens at any time through your browser settings.
+      Doing so may affect personalized features and login persistence.
+    </p>
+  
+    <h3>4.4 Tracking</h3>
+    <p>
+      Belcc does not use third-party analytics or tracking tools. No information collected via
+      local storage or session tokens is sold, shared, or used for marketing purposes.
+    </p>
+  </section>
+  <section class="privacy-section">
+    <h1>5. Sharing of Information and Third-Party Access</h1>
+  
+    <p>
+      Belcc respects the privacy of its users and does not sell or share personal information
+      with advertisers or other external parties. Information collected by the Service is used
+      solely to operate the platform and provide its features.
+    </p>
+  
+    <h3>5.1 Internal Access</h3>
+    <p>
+      Only the operator of Belcc has access to backend account and transaction data.
+      This access is used to manage user accounts, process Pro account promotions, and maintain the Service.
+    </p>
+  
+    <h3>5.2 Third-Party Services</h3>
+    <p>Belcc uses third-party services to provide its core functionality:</p>
+    <ul>
+      <li>
+        <strong>Marketplaces:</strong> Product information is retrieved from AliExpress and eBay via their APIs.
+        In the future, additional marketplaces, including Amazon, may be integrated.
+      </li>
+      <li>
+        <strong>Payments:</strong> Stripe handles all payment processing for Pro accounts and promotions.
+        Belcc stores only necessary transaction metadata (such as user ID, product ID, payment amount,
+        currency, and payment status). No payment card information is stored by Belc.
+      </li>
+    </ul>
+  
+    <p>
+      Belcc does not knowingly share user data with hosting providers, bug tracking tools, or email services.
+    </p>
+  
+    <h3>5.3 Legal Disclosure</h3>
+    <p>
+      Belcc may disclose personal information if required to do so by law or to prevent fraud, abuse, or other illegal activity.
+    </p>
+  
+    <h3>5.4 Summary</h3>
+    <ul>
+      <li>User data is never sold</li>
+      <li>Access to user data is limited to the operator</li>
+      <li>Third-party services are used only for functionality and payments</li>
+      <li>Local storage data remains only on the user’s device</li>
+    </ul>
+  </section>
+  <section class="privacy-section">
+    <h1>6. Data Retention and Deletion</h1>
+  
+    <p>
+      Belcc retains user information only for as long as necessary to provide the Service,
+      comply with operational requirements, or maintain safety and security.
+    </p>
+  
+    <h3>6.1 Account and Pro Account Data</h3>
+    <ul>
+      <li>All personal information, account details, and Pro account data are deleted immediately when a user deletes their account.</li>
+      <li>Deleting a normal account also deletes any associated Pro account and related content, including product listings.</li>
+    </ul>
+  
+    <h3>6.2 Payment and Transaction Data</h3>
+    <ul>
+      <li>
+        Information related to Pro account payments and promotions, including Stripe transaction metadata
+        (user ID, product ID, payment amount, currency, payment status, session ID, timestamps),
+        is retained indefinitely for operational and security purposes.
+      </li>
+      <li>No payment card information is stored by Belcc.</li>
+    </ul>
+  
+    <h3>6.3 Local Storage</h3>
+    <ul>
+      <li>
+        Data stored in the browser, such as recent searches and currency preferences, remains on the user’s device until cleared manually.
+      </li>
+      <li>
+        Clearing browser storage may affect personalized features, such as recommendations and preferred currency display.
+      </li>
+    </ul>
+  
+    <h3>6.4 Fraud Prevention and Security</h3>
+    <p>
+      The operator may retain minimal information or logs to prevent fraud, monitor abuse, or maintain platform security.
+      Any such retention is limited strictly to operational safety and security purposes.
+    </p>
+  </section>
+  <section class="privacy-section">
+    <h1>7. Security Measures</h1>
+  
+    <p>
+      Belcc takes reasonable technical and organizational measures to protect the information
+      collected through the Service. These measures are designed to safeguard data from
+      unauthorized access, disclosure, alteration, or destruction.
+    </p>
+  
+    <h3>Restricted Access</h3>
+    <p>
+      Only the operator of Belcc has access to backend account and transaction information.
+      Access controls ensure that users can only access their own data.
+    </p>
+  
+    <h3>Passwords</h3>
+    <p>
+      User passwords are stored using industry-standard security practices.
+    </p>
+  
+    <h3>Secure Communication</h3>
+    <p>
+      All communication between your device and the Service is encrypted.
+    </p>
+  
+    <h3>Local Storage</h3>
+    <p>
+      Data stored on your device, such as recent searches and currency preferences, is only accessible by you.
+    </p>
+  
+    <h3>Limitations</h3>
+    <p>
+      While Belcc implements reasonable security measures, no system can be completely secure,
+      and the Service cannot guarantee absolute protection against all potential threats.
+    </p>
+  </section>
+  <section class="privacy-section">
+    <h1>8. User Responsibilities and Account Security</h1>
+  
+    <p>
+      Users of Belcc are responsible for maintaining the security and proper use of their accounts and the Service.
+      By using the Service, you agree to the following responsibilities:
+    </p>
+  
+    <h3>8.1 Account Security</h3>
+    <ul>
+      <li>Keep your password and account credentials confidential.</li>
+      <li>Do not share your account with others.</li>
+      <li>Notify Belcc promptly if you suspect any unauthorized access to your account.</li>
+    </ul>
+  
+    <h3>8.2 Legal and Proper Use</h3>
+    <ul>
+      <li>Users must be at least 13 years old to use the Service.</li>
+      <li>Use the Service in compliance with all applicable laws and regulations.</li>
+      <li>Pro account users must follow the Pro account Terms of Service when creating or promoting products.</li>
+    </ul>
+  
+    <h3>8.3 Prohibited Activities</h3>
+    <p>
+      While some prohibited behaviors are described elsewhere in the Terms of Service, users should also note:
+    </p>
+    <ul>
+      <li>Unauthorized data collection, scraping, or reverse engineering of the Service is prohibited.</li>
+      <li>Attempting to bypass restrictions, create multiple accounts after a ban, or engage in spamming, hacking, or fraudulent activity is prohibited.</li>
+    </ul>
+  
+    <h3>8.4 Consequences of Violations</h3>
+    <ul>
+      <li>Violation of these responsibilities may result in suspension or termination of your account, including any associated Pro account.</li>
+      <li>Belcc may remove any content that violates these Terms.</li>
+    </ul>
+  </section>
+  <section class="privacy-section">
+    <h1>9. Disclaimer and Accuracy of Information</h1>
+  
+    <p>
+      Belcc provides a platform to search, browse, and compare products from third-party marketplaces and Pro accounts.
+      While we strive to provide accurate and useful information, users should be aware of the following:
+    </p>
+  
+    <h3>9.1 Third-Party Product Information</h3>
+    <ul>
+      <li>Product data is retrieved from AliExpress, eBay, and potentially other marketplaces in the future, including Amazon.</li>
+      <li>Belcc does not sell products directly. All transactions occur on the third-party platforms.</li>
+      <li>Prices, availability, descriptions, images, and other product information may change without notice.</li>
+      <li>Belcc is not responsible if a product is removed, unavailable, or restricted in your location.</li>
+    </ul>
+  
+    <h3>9.2 Recommendations</h3>
+    <ul>
+      <li>Personalized recommendations (“Recommended for You”) are generated based on search history, liked products, and other data.</li>
+      <li>Recommendations may not always be accurate, complete, or match your expectations.</li>
+    </ul>
+  
+    <h3>9.3 Experimental Features and Bugs</h3>
+    <ul>
+      <li>Belcc frequently tests new features to improve the Service.</li>
+      <li>Users may experience bugs, display errors, or other temporary issues.</li>
+      <li>Currency display may sometimes be inaccurate or inconsistent.</li>
+    </ul>
+  
+    <h3>9.4 General Disclaimer</h3>
+    <p>
+      The Service is provided “as-is” without warranties regarding performance, accuracy, or results.
+      Users should exercise their own judgment when using the platform, browsing products, or making purchase decisions on third-party marketplaces.
+    </p>
+  </section>
+  <section class="privacy-section">
+    <h1>10. Changes to This Privacy Policy</h1>
+  
+    <p>
+      Belcc may update this Privacy Policy from time to time to reflect changes to the Service,
+      legal requirements, or operational practices.
+    </p>
+  
+    <p>
+      When changes are made, the updated Privacy Policy will be made available on the Service.
+      Continued use of the Service after changes are published constitutes acceptance of the
+      updated Privacy Policy.
+    </p>
+  </section>
+  
+  
+ <!-- Privacy Policy content goes here -->
+</main>
+<script src="config.js"></script> 
+  <script src="script.js"></script>
+ 
+  
+  <footer id="mainFooter">
+    <div class="footer-column">
+      <a href="yes.html" class="footer-link">Become an Advertiser</a>
+      <a href="contact.html" class="footer-link">Contact Us</a>
+      <a href="help.html" class="footer-link">Help</a>
+    </div>
+  
+    <div class="footer-column">
+      <a href="about.html" class="footer-link">About Us</a>
+      <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      <a href="conditions.html" class="footer-link">Terms and Conditions</a>
+    </div>
+  
+    <!-- Centered social buttons below (links left empty for now) -->
+    <div class="footer-social">
+      <a href="#" class="footer-link">Follow us on TikTok</a>
+      <a href="#" class="footer-link">Follow us on X</a>
+      <a href="#" class="footer-link">Follow us on IG</a>
+    </div>
+  
+    <div class="footer-bottom">
+      <a href="cookies.html" class="footer-link">Cookies</a>
+    </div>
+  </footer>
+  
+  
+  <script>
+        if (searchBtn) {
+      searchBtn.addEventListener("click", () => {
+        const q = searchInput.value.trim();
+        if (!q) return;
+        window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+      });
+    }
+    if (searchInput) {
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      console.log("ENTER pressed");
+
+      const q = searchInput.value.trim();
+      if (!q) return;
+      window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+    }
+  });
+}
+
+    // --- SUGGESTIONS CLICK ---
+    if (suggestionsDiv) {
+      suggestionsDiv.addEventListener("click", (e) => {
+        if (e.target.classList.contains("suggestion-item")) {
+          const query = e.target.dataset.query || e.target.textContent;
+          console.log("🧠 Suggestion clicked:", query);
+          if (searchInput) searchInput.value = query;
+          window.location.href = `index.html?query=${encodeURIComponent(query)}`;
+        }
+      });
+    }
+    // Read saved currency on page load
+    const currencySwitcher = document.getElementById("currencySwitcher");
+    const savedCurrency = localStorage.getItem("currency") || "USD";
+    currencySwitcher.value = savedCurrency;
+  
+    // Update localStorage when user changes currency
+    currencySwitcher.addEventListener("change", (e) => {
+      const newCurrency = e.target.value;
+      localStorage.setItem("currency", newCurrency);
+      console.log("Currency set to:", newCurrency);
+  
+      // If you have a function to refresh prices, call it here
+      if (typeof updatePrices === "function") {
+        updatePrices();
+      }
+    });
+  
+    // Optional: sync across tabs/pages instantly
+    window.addEventListener("storage", (event) => {
+      if (event.key === "currency") {
+        currencySwitcher.value = event.newValue;
+        if (typeof updatePrices === "function") {
+          updatePrices();
+        }
+      }
+    });
+  </script>
+  <script type="module">
+    import { supabase } from './supabaseclient.js'; // adjust the path if needed
+    
+    const loginBtn = document.getElementById("loginBtn");
+    const loginLink = document.getElementById("loginLink"); // optional, if you want to change href
+    
+    async function updateLoginButton() {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+    
+        if (error) {
+          console.error("Error fetching user:", error);
+          loginBtn.textContent = "Login";
+          return;
+        }
+    
+        if (data.user) {
+          console.log("✅ User is logged in:", data.user);
+          loginBtn.textContent = "Account";
+          // optional: set link to account page
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "true");
+        } else {
+          console.log("❌ User is not logged in.");
+          loginBtn.textContent = "Login";
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "false");
+        }
+      } catch (err) {
+        console.error("Unexpected error checking login:", err);
+        loginBtn.textContent = "Login";
+        localStorage.setItem("isLoggedIn", "false");
+      }
+    }
+    
+    // Run on page load
+    updateLoginButton();
+    
+    // Optional: update if login state changes in another tab
+    window.addEventListener("storage", (event) => {
+      if (event.key === "isLoggedIn") {
+        updateLoginButton();
+      }
+    });
+    document.getElementById("favoritesBtn").addEventListener("click", () => {
+  window.location.href = "liked.html";
+});
+
+    </script>
+    
+  
+</body>
+
+
+</html>

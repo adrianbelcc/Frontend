@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    @media (max-width: 520px) {
+      #space
+   {
+    margin-top: 100px; /* original 40px + 50px = 90px */
+  }
+}
+    /* Quick inline styling for suggestions */
+    #suggestions {
+      margin-top: 5px;
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      max-width: 300px;
+      display: none;
+      position: absolute;
+      z-index: 1000;
+    }
+    .help-container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+.help-graphic-promote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+  font-family: Inter, sans-serif;
+  text-align: center;
+}
+
+.help-graphic-promote .step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #1e3a8a; /* dark blue for main steps */
+}
+
+.help-graphic-promote .step.warning {
+  color: #f56c00; /* orange warning for guidelines */
+  font-weight: 600;
+}
+
+.help-graphic-promote .icon {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.help-graphic-promote .arrow {
+  font-size: 1.5rem;
+  color: #f56c00; /* orange arrows */
+}
+
+.help-graphic-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+  font-family: Inter, sans-serif;
+  text-align: center;
+}
+
+.help-graphic-delete .step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #1e3a8a; /* dark blue */
+}
+
+.help-graphic-delete .step.warning {
+  color: #f56c00; /* orange warning for irreversible action */
+  font-weight: 600;
+}
+
+.help-graphic-delete .icon {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.help-graphic-delete .arrow {
+  font-size: 1.5rem;
+  color: #f56c00; /* orange for arrows */
+}
+
+.help-content a {
+  color: #1e3a8a;       /* your primary blue */
+  text-decoration: underline;
+  font-weight: 600;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.help-content a:hover {
+  color: #2563eb;       /* slightly lighter blue on hover */
+  transform: scale(1.02);
+}
+.sort-bar-help {
+  width: 300px;
+  margin: 20px auto;
+  text-align: center;
+  font-family: Inter, sans-serif;
+}
+
+.sort-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #1e3a8a; /* dark blue */
+}
+
+.sort-bar {
+  position: relative;
+  height: 12px;
+  background: #dbeafe; /* light blue */
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sort-handle {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  background: #f56c00; /* orange handle */
+  border-radius: 50%;
+  transform: translateX(-50%);
+  cursor: grab;
+  transition: background 0.2s;
+}
+
+.sort-handle:active {
+  cursor: grabbing;
+  background: #ff7f00;
+}
+
+#sortValue {
+  margin-top: 10px;
+  font-weight: 500;
+  color: #1e3a8a;
+}
+
+/* Card */
+.help-item {
+  background: #dbeafe;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+.help-graphic-email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+  font-family: Inter, sans-serif;
+  text-align: center;
+}
+
+.help-graphic-email .step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #1e3a8a; /* dark blue */
+}
+
+.help-graphic-email .icon {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.help-graphic-email .arrow {
+  font-size: 1.5rem;
+  color: #f56c00; /* orange for arrows */
+}
+
+.help-item:hover {
+  transform: translateY(-2px);
+}
+.help-graphic-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+  font-family: Inter, sans-serif;
+  text-align: center;
+}
+
+.help-graphic-login .step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #1e3a8a; /* dark blue */
+}
+
+.help-graphic-login .icon {
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.help-graphic-login .arrow {
+  font-size: 1.5rem;
+  color: #f56c00; /* orange arrow to match branding */
+}
+
+/* Header */
+.help-header {
+  padding: 18px 22px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background: #dbeafe;
+}
+
+/* Chevron */
+.help-header .chevron {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+.help-content {
+  position: relative;
+  padding: 16px 12px;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  border-radius: 12px;
+  color: white;
+  overflow: hidden;
+}
+
+.help-content a {
+  color: #ffa95c;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.help-content a:hover {
+  color: #f56c00;
+}
+
+/* Floating mini icons */
+.help-floating-icons {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.help-floating-icons div {
+  position: absolute;
+  font-size: 1.2rem;
+  animation: float 5s infinite linear;
+  opacity: 0.6;
+}
+
+.help-floating-icons div:nth-child(1) { left: 10%; animation-delay: 0s; }
+.help-floating-icons div:nth-child(2) { left: 35%; animation-delay: 1.2s; }
+.help-floating-icons div:nth-child(3) { left: 65%; animation-delay: 2.4s; }
+.help-floating-icons div:nth-child(4) { left: 85%; animation-delay: 3.6s; }
+
+@keyframes float {
+  0% { transform: translateY(100%) rotate(0deg); opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-50%) rotate(360deg); opacity: 0; }
+}
+.help-graphic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 20px 0;
+  flex-wrap: wrap; /* keeps it from breaking on small screens */
+}
+
+.help-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.help-icon {
+  font-size: 2.2rem;
+  padding: 12px;
+  border-radius: 12px;
+  background: #dbeafe; /* light blue */
+  color: #1e3a8a; /* dark blue */
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.help-icon:hover {
+  transform: scale(1.1);
+}
+
+.blocked-step .help-icon {
+  background: #fee2e2; /* light red/pink for blocked */
+  color: #b91c1c; /* dark red */
+}
+
+.help-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.blocked-step .help-label {
+  color: #b91c1c;
+}
+
+.help-arrow {
+  font-size: 1.5rem;
+  color: #1e3a8a;
+}
+
+/* Content */
+.help-content {
+  background: #ffffff;
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 22px;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+}
+.help-content p {
+  text-align: left;  /* ensures left alignment */
+}
+
+
+.help-content p {
+  color: #1e3a8a;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Active state */
+.help-item.active .help-content {
+  max-height: 1000px;
+  padding: 20px 22px 24px;
+}
+
+.help-item.active .chevron {
+  transform: rotate(180deg);
+}
+
+/* Optional orange accent */
+.help-item.active .help-header {
+  box-shadow: inset 0 -3px 0 #ff7f00;
+}
+
+
+    #suggestions div {
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #suggestions div:hover {
+      background: #e0e0e0;
+    }
+
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    #results {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🧭 HEADER -->
+  <header id="mainHeader">
+    <a href="main.html">
+        <img src="logo.jpg" alt="AliFinder Logo" class="logo" id="logo">
+      </a>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input id="search" type="text" placeholder="Search for a product" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+        
+
+        <div id="suggestions"></div>
+      </div>
+      <div id="loadingDots" style="display: inline-block; margin-left: 10px;"></div>
+    </div>
+
+    <div class="header-right">
+      <select id="currencySwitcher" style="
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-weight: 500;
+    margin-left: 10px;
+">
+  <option value="USD">$ USD</option>
+  <option value="EUR">€ EUR</option>
+  <option value="GBP">£ GBP</option>
+  <option value="PLN">zł PLN</option>
+</select>
+
+      <button id="favoritesBtn">🤍</button>
+      <a id="loginLink" href="account.html">
+        <button id="loginBtn">Login</button>
+      </a>
+      
+    </div>
+    
+  </header>
+  <section class="help-container">
+    <div class="help-item" id="space">
+      <div class="help-header">Product link doesnt work</div>
+      <div class="help-content">
+        <p>
+            Sometimes, a product link may not open or display
+             the item you’re looking for. This usually happens
+             because the product is not available in your region 
+             or country. AliFinder shows products from multiple 
+             sellers and marketplaces, and some items are restricted
+              to certain locations due to shipping policies or seller
+               preferences. If a link doesn’t work, we recommend 
+               using our "find similar" function to locate other items that may 
+               be sold in your location.
+               <div class="help-graphic">
+                <div class="help-step">
+                  <div class="help-icon">📦</div>
+                  <p class="help-label">Product</p>
+                </div>
+              
+                <div class="help-arrow">➡️</div>
+              
+                <div class="help-step blocked-step">
+                  <div class="help-icon blocked">❌</div>
+                  <p class="help-label">Your Region</p>
+                </div>
+              
+                <div class="help-arrow">➡️</div>
+              
+                <div class="help-step">
+                  <div class="help-icon">📦</div>
+                  <p class="help-label">Find Similar</p>
+                </div>
+              </div>
+              
+              
+        </p>
+      </div>
+    </div>
+  
+    <div class="help-item">
+      <div class="help-header">
+
+Can't log in
+
+        </div>
+      <div class="help-content">
+        <p>
+            If you’re having trouble logging in, it may be because
+            the password you entered is incorrect or forgotten. 
+            Don’t worry—this happens to many users. To regain 
+            access, click the “Forgot Password” button on the login
+             screen. You’ll receive an email with instructions to
+              reset your password. Please note that, depending on
+               your email provider, the message may take a minute 
+               or two to arrive. Once you follow the steps in the 
+               email, you can set a new password and log in normally.
+               <div class="help-graphic-login">
+                <div class="step">
+                  <div class="icon">🔒</div>
+                  <p>Login Attempt</p>
+                </div>
+                <div class="arrow">➡️</div>
+                <div class="step">
+                  <div class="icon">❓</div>
+                  <p>Forgot Password?</p>
+                </div>
+                <div class="arrow">➡️</div>
+                <div class="step">
+                  <div class="icon">📧</div>
+                  <p>Email Received</p>
+                </div>
+                <div class="arrow">➡️</div>
+                <div class="step">
+                  <div class="icon">🔑</div>
+                  <p>Reset Password</p>
+                </div>
+                <div class="arrow">➡️</div>
+                <div class="step">
+                  <div class="icon">✅</div>
+                  <p>Login Successful</p>
+                </div>
+              </div>
+              
+        </p>
+      </div>
+    </div>
+  
+    <div class="help-item">
+      <div class="help-header">I didn't recieve my confirmation email /password recovery email</div>
+      <div class="help-content">
+        <p>If you haven’t received the email to confirm your
+             account or reset your password, it may take a
+              few minutes depending on your email provider.
+               We recommend waiting at least 10 minutes 
+               before requesting a new email. Pressing the
+                “Forgot Password” button multiple times in 
+                quick succession can create duplicate emails
+                 or delays. If you still don’t see the message
+                  after 10 minutes, check your spam or 
+                  promotions folder, and then you can request
+                   a new email. This helps ensure that your 
+                   reset link works correctly and avoids
+                    confusion with multiple messages.
+                    <div class="help-graphic-email">
+                        <div class="step">
+                          <div class="icon">📧</div>
+                          <p>Email Sent</p>
+                        </div>
+                        <div class="arrow">➡️</div>
+                        <div class="step">
+                          <div class="icon">⏳</div>
+                          <p>Wait ~10 min</p>
+                        </div>
+                        <div class="arrow">➡️</div>
+                        <div class="step">
+                          <div class="icon">📂</div>
+                          <p>Check Spam/Promotions</p>
+                        </div>
+                        <div class="arrow">➡️</div>
+                        <div class="step">
+                          <div class="icon">🔄</div>
+                          <p>Request Again</p>
+                        </div>
+                        <div class="arrow">➡️</div>
+                        <div class="step">
+                          <div class="icon">✅</div>
+                          <p>Email Received</p>
+                        </div>
+                      </div>
+                      
+                </p>
+      </div>
+    </div>
+  
+    <div class="help-item">
+      <div class="help-header">How to delete my account</div>
+      <div class="help-content">
+        <p>
+            To delete your account, first make sure you are 
+            logged in. Then, go to your <a href="account.html">account page </a> where
+             you’ll find the “Delete Account” button. Pressing
+              this button will permanently remove your account 
+              from the system. Please note that deleting your 
+              account will also remove all associated data, 
+              including any products listed under a Pro Account,
+               saved favorites, and personal information tied to
+                your profile. This action is irreversible, so
+                 make sure you truly want to delete your account
+                  before proceeding.
+                  <div class="help-graphic-delete">
+                    <div class="step">
+                      <div class="icon">🔑</div>
+                      <p>Log In</p>
+                    </div>
+                    <div class="arrow">➡️</div>
+                    <div class="step">
+                      <div class="icon">⚙️</div>
+                      <p>Go to Account Page</p>
+                    </div>
+                    <div class="arrow">➡️</div>
+                    <div class="step">
+                      <div class="icon">🗑️</div>
+                      <p>Click "Delete Account"</p>
+                    </div>
+                    <div class="arrow">➡️</div>
+                    <div class="step warning">
+                      <div class="icon">❗</div>
+                      <p>Permanently Remove All Data</p>
+                    </div>
+                  </div>
+                  
+        </p>
+      </div>
+    </div>
+  
+    <div class="help-item">
+      <div class="help-header">How to promote my own items</div>
+      <div class="help-content">
+        <p>
+            To promote your items, you first need to be 
+            logged in. Visit your <a href="account.html">account page</a> 
+            to access your profile and account settings.<br>
+            <br>
+
+Once logged in, you’ll need to create a Pro Account if you haven’t 
+already. You can set this up on the <a href="yes.html">Pro Account page</a>.
+ The Pro Account unlocks the ability to add and promote 
+ your products on the platform.<br>
+ <br>
+
+After your Pro Account is active, you can add new products.
+ Simply follow the instructions on the Pro Account dashboard 
+ to list your items, set prices, and manage promotions.<br>
+ <br>
+
+Make sure to follow the community guidelines when adding products.
+ Failure to adhere to these rules may result in the removal
+  of your products, suspension, or deletion of your account.
+  <div class="help-graphic-promote">
+    <div class="step">
+      <div class="icon">🔑</div>
+      <p>Log In to Your Account</p>
+    </div>
+    <div class="arrow">➡️</div>
+    <div class="step">
+      <div class="icon">💼</div>
+      <p>Create a Pro Account</p>
+    </div>
+    <div class="arrow">➡️</div>
+    <div class="step">
+      <div class="icon">📦</div>
+      <p>Add & Promote Products</p>
+    </div>
+    <div class="arrow">➡️</div>
+    <div class="step warning">
+      <div class="icon">📜</div>
+      <p>Follow Community Guidelines</p>
+    </div>
+  </div>
+  
+        </p>
+      </div>
+    </div>
+  
+    <div class="help-item">
+      <div class="help-header">How our sort-by logic works</div>
+      <div class="help-content">
+        <p>
+            Our dynamic sort bar allows you to control
+             how search results are prioritized. By default,
+              the bar is centered, providing a balanced mix 
+              of relevance and price. <br>
+              <br>
+              Sliding the bar to the left increases the weight 
+              of relevance, meaning items that more closely 
+              match your search query will appear first. Sliding
+               it to the right favors price, showing higher- or 
+               lower-priced items depending on your preferences.
+               <br>
+               <br>
+               This system is fully dynamic: the results update 
+               in real time as you adjust the bar. Unlike traditional
+                stores or marketplaces, Belcc’s algorithm balances
+                 similarity and pricing in a single intuitive
+                  control, giving you full flexibility over.
+                   your shopping experience.
+                   <div class="sort-bar-help">
+                    <div class="sort-labels">
+                      <span>Relevance</span>
+                      <span>Default</span>
+                      <span>Price</span>
+                    </div>
+                    <div class="sort-bar" id="sortBar">
+                      <div class="sort-handle" id="sortHandle"></div>
+                    </div>
+                    <p id="sortValue">Current: Default</p>
+                  </div>
+                  
+                  
+        </p>
+      </div>
+    </div>
+  
+    <div class="help-item">
+        <div class="help-header">Other</div>
+        <div class="help-content">
+          <p>
+            If you’re still experiencing issues or have 
+            other questions, feel free to 
+            <a href="contact.html">contact us</a>. Our support 
+            team will be happy to assist you.
+          </p>
+          <div class="help-floating-icons">
+            <div>📬</div>
+            <div>📩</div>
+            <div>📨</div>
+            <div>✉️</div>
+          </div>
+        </div>
+      </div>
+      
+  </section>
+  
+  <script src="config.js"></script> 
+  <script src="script.js"></script>
+ 
+  
+  <footer id="mainFooter">
+    <div class="footer-column">
+      <a href="yes.html" class="footer-link">Become an Advertiser</a>
+      <a href="contact.html" class="footer-link">Contact Us</a>
+      <a href="help.html" class="footer-link">Help</a>
+    </div>
+  
+    <div class="footer-column">
+      <a href="about.html" class="footer-link">About Us</a>
+      <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      <a href="conditions.html" class="footer-link">Terms and Conditions</a>
+    </div>
+  
+    <!-- Centered social buttons below (links left empty for now) -->
+    <div class="footer-social">
+      <a href="#" class="footer-link">Follow us on TikTok</a>
+      <a href="#" class="footer-link">Follow us on X</a>
+      <a href="#" class="footer-link">Follow us on IG</a>
+    </div>
+  
+    <div class="footer-bottom">
+      <a href="cookies.html" class="footer-link">Cookies</a>
+    </div>
+  </footer>
+  
+  <script>
+    const handle = document.getElementById("sortHandle");
+const bar = document.getElementById("sortBar");
+const sortValue = document.getElementById("sortValue");
+
+let dragging = false;
+
+handle.addEventListener("mousedown", () => {
+  dragging = true;
+});
+
+document.addEventListener("mouseup", () => {
+  dragging = false;
+});
+
+document.addEventListener("mousemove", (e) => {
+  if (!dragging) return;
+  
+  const rect = bar.getBoundingClientRect();
+  let x = e.clientX - rect.left;
+  if (x < 0) x = 0;
+  if (x > rect.width) x = rect.width;
+
+  handle.style.left = `${x}px`;
+
+  // Update the label dynamically
+  const ratio = x / rect.width;
+  if (ratio < 0.33) sortValue.textContent = "Current: Relevance";
+  else if (ratio < 0.66) sortValue.textContent = "Current: Default";
+  else sortValue.textContent = "Current: Price";
+});
+
+  </script>
+  <script>
+    document.querySelectorAll(".help-header").forEach(header => {
+      header.addEventListener("click", () => {
+        const item = header.parentElement;
+        item.classList.toggle("active");
+      });
+    });
+  </script>
+  
+  <script>
+        if (searchBtn) {
+      searchBtn.addEventListener("click", () => {
+        const q = searchInput.value.trim();
+        if (!q) return;
+        window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+      });
+    }
+    if (searchInput) {
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      console.log("ENTER pressed");
+
+      const q = searchInput.value.trim();
+      if (!q) return;
+      window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+    }
+  });
+}
+
+    // --- SUGGESTIONS CLICK ---
+    if (suggestionsDiv) {
+      suggestionsDiv.addEventListener("click", (e) => {
+        if (e.target.classList.contains("suggestion-item")) {
+          const query = e.target.dataset.query || e.target.textContent;
+          console.log("🧠 Suggestion clicked:", query);
+          if (searchInput) searchInput.value = query;
+          window.location.href = `index.html?query=${encodeURIComponent(query)}`;
+        }
+      });
+    }
+    // Read saved currency on page load
+    const currencySwitcher = document.getElementById("currencySwitcher");
+    const savedCurrency = localStorage.getItem("currency") || "USD";
+    currencySwitcher.value = savedCurrency;
+  
+    // Update localStorage when user changes currency
+    currencySwitcher.addEventListener("change", (e) => {
+      const newCurrency = e.target.value;
+      localStorage.setItem("currency", newCurrency);
+      console.log("Currency set to:", newCurrency);
+  
+      // If you have a function to refresh prices, call it here
+      if (typeof updatePrices === "function") {
+        updatePrices();
+      }
+    });
+  
+    // Optional: sync across tabs/pages instantly
+    window.addEventListener("storage", (event) => {
+      if (event.key === "currency") {
+        currencySwitcher.value = event.newValue;
+        if (typeof updatePrices === "function") {
+          updatePrices();
+        }
+      }
+    });
+  </script>
+  <script type="module">
+    import { supabase } from './supabaseclient.js'; // adjust the path if needed
+    
+    const loginBtn = document.getElementById("loginBtn");
+    const loginLink = document.getElementById("loginLink"); // optional, if you want to change href
+    
+    async function updateLoginButton() {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+    
+        if (error) {
+          console.error("Error fetching user:", error);
+          loginBtn.textContent = "Login";
+          return;
+        }
+    
+        if (data.user) {
+          console.log("✅ User is logged in:", data.user);
+          loginBtn.textContent = "Account";
+          // optional: set link to account page
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "true");
+        } else {
+          console.log("❌ User is not logged in.");
+          loginBtn.textContent = "Login";
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "false");
+        }
+      } catch (err) {
+        console.error("Unexpected error checking login:", err);
+        loginBtn.textContent = "Login";
+        localStorage.setItem("isLoggedIn", "false");
+      }
+    }
+    
+    // Run on page load
+    updateLoginButton();
+    
+    // Optional: update if login state changes in another tab
+    window.addEventListener("storage", (event) => {
+      if (event.key === "isLoggedIn") {
+        updateLoginButton();
+      }
+    });
+    document.getElementById("favoritesBtn").addEventListener("click", () => {
+  window.location.href = "liked.html";
+});
+
+    </script>
+    
+  
+</body>
+
+
+</html>

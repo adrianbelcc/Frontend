@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Page</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Vertical (non-scrollable) product sections */
+/* Vertical sections: electronics, homeLiving, toysHobbies, travelOutdoor, beautyHealth */
+/* ONLY vertical scroll sections (2 per row) */
+/* Sections that scroll vertically and adjust grid */
+#homeLiving,
+#travelOutdoor {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  gap: 12px !important;
+  justify-items: center !important;
+}
+
+#homeLiving .product,
+#travelOutdoor .product {
+  width: 100% !important;
+  max-width: 300px;
+  box-sizing: border-box;
+}
+
+/* Scrollable sideways section */
+#beautyHealth {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 12px !important;
+  overflow-x: auto !important;
+  justify-content: flex-start !important;
+  padding: 0 12px !important;
+  scroll-behavior: smooth;
+}
+
+#beautyHealth .product {
+  flex: 0 0 auto !important;
+  width: 280px;
+  max-width: none;
+}
+
+/* Responsive adjustments for vertical sections */
+@media (max-width: 650px) {
+  #homeLiving,
+  #travelOutdoor {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    padding: 0 10px;
+  }
+
+  #homeLiving .product,
+  #travelOutdoor .product {
+    max-width: 45vw !important;
+  }
+}
+
+@media (max-width: 360px) {
+  #homeLiving,
+  #travelOutdoor {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    padding: 0 8px;
+  }
+
+  #homeLiving .product,
+  #travelOutdoor .product {
+    max-width: 100% !important;
+  }
+}
+
+/* Shrink content inside product cards for small screens */
+/* Only for really small screens */
+@media (max-width: 400px) {
+  /* Shrink product boxes and content for very small screens */
+  #homeLiving .product,
+ 
+  #recommended .product {
+    justify-content: flex-start !important; /* remove extra space */
+    padding: 4px !important;                /* slightly smaller padding */
+    max-height: 320px;                       /* new: limit box height */
+    overflow: hidden;                        /* prevent inner content from overflowing */
+  }
+
+  /* Shrink inner content slightly */
+  #homeLiving .product > div,
+  
+  #recommended .product > div {
+    transform: scale(0.85);
+    transform-origin: top center;
+  }
+
+  /* Shrink buttons, text, icons proportionally */
+  #homeLiving .product a,
+  
+  #travelOutdoor .product a,
+ 
+  #homeLiving .product button,
+  
+  #travelOutdoor .product button {
+    padding: 4px 6px !important;
+    font-size: 0.7em !important;
+  }
+
+  /* Optional: shrink image box inside the product */
+  #homeLiving .product .product-image-box,
+ 
+  #travelOutdoor .product .product-image-box {
+    height: auto !important;
+    max-height: 120px;    /* limit image height on small screens */
+  }
+}
+/* Responsive top product card */
+/* Top product card responsive adjustments */
+
+/* Medium screens: switch to column */
+/* Minimal top product card below 700px */
+/* Minimal top product card below 700px, keeping image prominent */
+/* Column layout below 700px */
+/* Column layout below 700px */
+/* Base styling for the card container */
+
+
+/* ---------------- RESPONSIVE MODE ---------------- */
+/* Top Product Card responsive */
+/* Make top product card stack vertically below 700px */
+/* ---------------- TOP PRODUCT RESPONSIVE BELOW 700px ---------------- */
+/* Default (desktop) */
+
+.top-card-image {
+  width: 100%;
+  max-width: 450px; /* same as desktop max */
+  height: 280px;
+  overflow: hidden;       /* hide anything outside */
+  border-radius: 12px;
+  background: #fafafa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.top-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;   /* ensures full image fits inside */
+}
+
+/* Small screens (<700px) */
+/* Desktop: image left, info right */
+.top-card-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+/* Hide title below 700px, stack info below image */
+@media (max-width: 700px) {
+  .top-card-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .top-card-image {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .top-card-info {
+    padding: 15px 0;
+    text-align: center;
+  }
+
+  .top-card-info h2 {
+    display: none; /* remove title */
+  }
+}
+
+/* Show title only above 700px */
+@media (min-width: 701px) {
+  .top-card-info h2 {
+    display: block; /* restore title */
+  }
+}
+
+
+
+
+
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    #suggestions {
+      margin-top: 5px;
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      max-width: 300px;
+      display: none;
+      position: absolute;
+      z-index: 1000;
+    }
+
+    #suggestions div {
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #suggestions div:hover {
+      background: #e0e0e0;
+    }
+    #mainContent {
+      margin: 50px 20px;
+      font-size: 1.5em;
+      color: #555;
+    }
+
+    /* Simple loading dots animation */
+    #loadingDots span {
+      display: inline-block;
+      animation: blink 1s infinite;
+    }
+
+    #loadingDots span:nth-child(2) { animation-delay: 0.2s; }
+    #loadingDots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes blink {
+      0%, 20% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 🧭 HEADER -->
+  <header id="mainHeader">
+    <div class="header-left">
+      <img src="logo.jpg" alt="AliFinder Logo" class="logo" id="logo">
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input id="search" type="text" placeholder="Search for a product" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+        <div id="suggestions"></div>
+      </div>
+      <div id="loadingDots" style="display: inline-block; margin-left: 10px;"></div>
+    </div>
+
+    <div class="header-right">
+      <select id="currencySwitcher" style="
+        padding: 6px 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        cursor: pointer;
+        font-weight: 500;
+        margin-left: 10px;
+      ">
+        <option value="USD">$ USD</option>
+        <option value="EUR">€ EUR</option>
+        <option value="GBP">£ GBP</option>
+        <option value="PLN">zł PLN</option>
+      </select>
+
+      <button id="favoritesBtn">🤍</button>
+
+      
+
+
+      <a id="loginLink" href="account.html">
+        <button id="loginBtn">Login</button>
+      </a>
+      
+
+    </div>
+  </header>
+<!-- 🔗 Quick category bar -->
+<nav id="quickCategories">
+    <button class="quick-cat" data-query="smartphones">Electronics</button>
+    <button class="quick-cat" data-query="home decor">Home & Living</button>
+    <button class="quick-cat" data-query="toys">Toys & Hobbies</button>
+    <button class="quick-cat" data-query="travel accessories">Travel & Outdoor</button>
+    <button class="quick-cat" data-query="beauty">Beauty & Health</button>
+  </nav>
+  
+  <!-- 🔍 Main content placeholder -->
+  
+  <div id="topSection" style="display:flex; justify-content:center; margin-bottom:30px;">
+    <!-- top card goes here -->
+  </div>
+  <div id="topDots" style="display:flex; justify-content:center; margin-top:15px;"></div>
+  
+  
+  <main id="mainontent">
+   
+    <h2>Electronics</h2>
+    <div id="electronics" style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px;"></div>
+   
+  
+    <h2>Home & Living</h2>
+    <div id="homeLiving" style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px;"></div>
+    
+    <h2>Toys & Hobbies</h2>
+    <div id="toysHobbies" style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px;"></div>
+  
+    
+  
+    <h2>Travel & Outdoor</h2>
+    <div id="travelOutdoor" style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px;"></div>
+    <h2>Recomended for you</h2>
+    
+  <div id="beautyHealth" style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px;"></div>
+  </main>
+  
+  
+
+  <!-- 🧭 FOOTER -->
+  <footer id="mainFooter">
+    <div class="footer-column">
+      <a href="yes.html" class="footer-link">Become an Advertiser</a>
+      <a href="contact.html" class="footer-link">Contact Us</a>
+      <a href="help.html" class="footer-link">Help</a>
+    </div>
+  
+    <div class="footer-column">
+      <a href="about.html" class="footer-link">About Us</a>
+      <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      <a href="conditions.html" class="footer-link">Terms and Conditions</a>
+    </div>
+  
+    <!-- Centered social buttons below (links left empty for now) -->
+    <div class="footer-social">
+      <a href="#" class="footer-link">Follow us on TikTok</a>
+      <a href="#" class="footer-link">Follow us on X</a>
+      <a href="#" class="footer-link">Follow us on IG</a>
+    </div>
+  
+    <div class="footer-bottom">
+      <a href="cookies.html" class="footer-link">Cookies</a>
+    </div>
+  </footer>
+  
+
+  <!-- 🟢 Inline JS -->
+  <script src="config.js"></script>
+
+  <script src="script.js"></script>
+  <script src="main.js"></script>
+  
+  
+  <script>
+  const conversionRates = {}; // will be filled from DB
+
+
+    const currencySymbols = { USD: "$", EUR: "€", GBP: "£", PLN: "zł" };
+  
+    function getCurrentCurrency() {
+      return (localStorage.getItem("currency") || "USD").toUpperCase();
+    }
+  
+    function updateAllProductPrices() {
+      const currentCurrency = getCurrentCurrency();
+      const rate = conversionRates[currentCurrency] || 1;
+      const symbol = currencySymbols[currentCurrency] || "";
+  
+      document.querySelectorAll(".product-price").forEach(el => {
+        const base = parseFloat(el.dataset.basePrice) || 0;
+        const converted = (base * rate).toFixed(2);
+        el.textContent = `${symbol}${converted}`;
+      });
+    }
+  
+    function updatePrices() {
+      updateAllProductPrices();
+      console.log("Prices refreshed for currency:", getCurrentCurrency());
+    }
+  
+    const currencySwitcher = document.getElementById("currencySwitcher");
+    const savedCurrency = localStorage.getItem("currency") || "USD";
+    currencySwitcher.value = savedCurrency;
+  
+    // Run once immediately
+    updatePrices();
+  
+    // 🔁 Re‑check every second
+    setInterval(updatePrices, 1000);
+  
+    currencySwitcher.addEventListener("change", (e) => {
+      localStorage.setItem("currency", e.target.value);
+      updatePrices();
+    });
+  
+    window.addEventListener("storage", (event) => {
+      if (event.key === "currency") {
+        currencySwitcher.value = event.newValue;
+        updatePrices();
+      }
+    });
+  </script>
+  
+  <script type="module">
+    import { supabase } from './supabaseclient.js'; // adjust the path if needed
+    // ---------- Fetch currency rates from DB ----------
+async function fetchCurrencyRates() {
+  const { data, error } = await supabase.from('currency_rates').select('*');
+  if (error) {
+    console.error("Error fetching currency rates:", error);
+    return;
+  }
+
+  // Fill the conversionRates object
+  data.forEach(rate => {
+    conversionRates[rate.code] = parseFloat(rate.rate_to_usd); // make sure it matches your DB field
+  });
+
+  console.log("Currency rates loaded:", conversionRates);
+
+  // Update prices immediately after fetching
+  updatePrices();
+}
+
+// Call it
+fetchCurrencyRates();
+
+    const loginBtn = document.getElementById("loginBtn");
+    const loginLink = document.getElementById("loginLink"); // optional, if you want to change href
+    
+    async function updateLoginButton() {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+    
+        if (error) {
+          console.error("Error fetching user:", error);
+          loginBtn.textContent = "Login";
+          return;
+        }
+    
+        if (data.user) {
+          console.log("✅ User is logged in:", data.user);
+          loginBtn.textContent = "Account";
+          // optional: set link to account page
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "true");
+        } else {
+          console.log("❌ User is not logged in.");
+          loginBtn.textContent = "Login";
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "false");
+        }
+      } catch (err) {
+        console.error("Unexpected error checking login:", err);
+        loginBtn.textContent = "Login";
+        localStorage.setItem("isLoggedIn", "false");
+      }
+    }
+    
+    // Run on page load
+    updateLoginButton();
+    
+    // Optional: update if login state changes in another tab
+    window.addEventListener("storage", (event) => {
+      if (event.key === "isLoggedIn") {
+        updateLoginButton();
+      }
+    });
+    document.getElementById("favoritesBtn").addEventListener("click", () => {
+  window.location.href = "liked.html";
+});
+
+    </script>
+    
+    
+</body>
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title></title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Quick inline styling for suggestions */
+    #suggestions {
+      margin-top: 5px;
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      max-width: 300px;
+      display: none;
+      position: absolute;
+      z-index: 1000;
+    }
+/* Modal hidden by default */
+/* Modal hidden by default */
+/* Modal overlay covers viewport */
+/* ===== MODAL OVERLAY ===== */
+#successModal {
+  display: none;
+  position: absolute;        /* NOT fixed */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  background: rgba(0,0,0,0); /* no overlay */
+}
+#pageContent.blurred {
+  filter: blur(4px);
+  transition: filter 0.3s ease;
+}
+
+#pageContent {
+  position: relative;
+}
+
+/* ===== BLUR ONLY PAGE CONTENT ===== */
+
+
+/* ===== MODAL BOX ===== */
+.modal-box {
+  background-color: #dbeafe;
+  padding: 32px;
+  border-radius: 14px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 12px 34px rgba(0,0,0,0.2);
+}
+
+/* ===== TEXT ===== */
+.modal-box h3 {
+  color: #1e3a8a;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.modal-box p {
+  color: #1e3a8a;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+/* ===== BUTTON ===== */
+.modal-box button {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 10px;
+  border: none;
+  background-color: #ff7f00;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.modal-box button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+
+    #suggestions div {
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #suggestions div:hover {
+      background: #e0e0e0;
+    }
+
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    #results {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🧭 HEADER -->
+  <header id="mainHeader">
+    <a href="main.html">
+        <img src="logo.jpg" alt="AliFinder Logo" class="logo" id="logo">
+      </a>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input id="search" type="text" placeholder="Search for a product" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+        
+
+        <div id="suggestions"></div>
+      </div>
+      <div id="loadingDots" style="display: inline-block; margin-left: 10px;"></div>
+    </div>
+
+    <div class="header-right">
+      <select id="currencySwitcher" style="
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-weight: 500;
+    margin-left: 10px;
+">
+  <option value="USD">$ USD</option>
+  <option value="EUR">€ EUR</option>
+  <option value="GBP">£ GBP</option>
+  <option value="PLN">zł PLN</option>
+</select>
+
+      <button id="favoritesBtn">🤍</button>
+      <a id="loginLink" href="account.html">
+        <button id="loginBtn">Login</button>
+      </a>
+      
+    </div>
+    
+  </header>
+  <!-- Success Modal -->
+<!-- Success Modal -->
+<!-- Success Modal -->
+<!-- Success Modal -->
+
+<div id="successModal">
+    <!-- Popup box -->
+    <div class="modal-box">
+      <h3>✅ Message Sent!</h3>
+      <p>Your message has been sent successfully. We'll get back to you shortly.</p>
+      <button id="modalOkBtn">OK</button>
+    </div>
+  </div>
+  <!-- Page content that will be blurred -->
+  <section id="pageContent" style="margin-top: 60px; display: flex; justify-content: center;">
+   
+    <div class="auth-box" style="max-width: 500px; width: 100%; padding: 32px; border-radius: 14px; background-color: #dbeafe; box-shadow: 0 12px 34px rgba(0,0,0,0.1);">
+  
+      <h2 class="auth-title" style="color: #1e3a8a; font-size: 1.8rem; font-weight: 700; margin-bottom: 24px;">
+        Contact Us
+      </h2>
+  
+      <p style="color: #1e3a8a; font-size: 1rem; margin-bottom: 24px; line-height: 1.6;">
+        Have a question or need help? Fill out the form below and we'll get back to you as soon as possible.
+      </p>
+  
+      <form id="contactForm">
+        <div class="field">
+          <label for="contactName" style="color: #1e3a8a; font-weight: 600; margin-bottom: 6px; display: block;">Your name</label>
+          <input type="text" id="contactName" placeholder="John Doe" required style="width: 100%; padding: 14px; border-radius: 10px; border: none; font-size: 1rem; margin-bottom: 16px; outline: none;" />
+        </div>
+  
+        <div class="field">
+          <label for="contactEmail" style="color: #1e3a8a; font-weight: 600; margin-bottom: 6px; display: block;">Email address</label>
+          <input type="email" id="contactEmail" placeholder="you@example.com" required style="width: 100%; padding: 14px; border-radius: 10px; border: none; font-size: 1rem; margin-bottom: 16px; outline: none;" />
+        </div>
+  
+        <div class="field">
+          <label for="contactCategory" style="color: #1e3a8a; font-weight: 600; margin-bottom: 6px; display: block;">Category</label>
+          <select id="contactCategory" required style="width: 100%; padding: 14px; border-radius: 10px; border: none; font-size: 1rem; margin-bottom: 16px; outline: none;">
+            <option value="">Select category</option>
+            <option value="account">Account problems</option>
+            <option value="site">Site problems</option>
+            <option value="sales">Sales</option>
+            <option value="paying">Payment issues</option>
+            <option value="feedback">Feedback</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+  
+        <div class="field">
+          <label for="contactMessage" style="color: #1e3a8a; font-weight: 600; margin-bottom: 6px; display: block;">Message</label>
+          <textarea id="contactMessage" placeholder="Write your message here..." required rows="7" style="width: 100%; padding: 14px; border-radius: 10px; border: none; font-size: 1rem; margin-bottom: 24px; resize: vertical; outline: none;"></textarea>
+        </div>
+  
+        <button type="submit" style="width: 100%; padding: 14px; font-size: 1.1rem; font-weight: 700; border-radius: 10px; border: none; background-color: #ffffff; color: #1e3a8a; cursor: pointer; transition: all 0.2s ease;">
+          Send message
+        </button>
+  
+        <p id="contactStatus" style="margin-top: 16px; font-weight: 600; text-align: center; color: #1e3a8a;"></p>
+      </form>
+  
+    </div>
+  </section>
+  
+  
+  
+  <script src="config.js"></script> 
+  <script src="script.js"></script>
+ 
+  
+  <footer id="mainFooter">
+    <div class="footer-column">
+      <a href="yes.html" class="footer-link">Become an Advertiser</a>
+      <a href="contact.html" class="footer-link">Contact Us</a>
+      <a href="help.html" class="footer-link">Help</a>
+    </div>
+  
+    <div class="footer-column">
+      <a href="about.html" class="footer-link">About Us</a>
+      <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      <a href="conditions.html" class="footer-link">Terms and Conditions</a>
+    </div>
+  
+    <!-- Centered social buttons below (links left empty for now) -->
+    <div class="footer-social">
+      <a href="#" class="footer-link">Follow us on TikTok</a>
+      <a href="#" class="footer-link">Follow us on X</a>
+      <a href="#" class="footer-link">Follow us on IG</a>
+    </div>
+  
+    <div class="footer-bottom">
+      <a href="cookies.html" class="footer-link">Cookies</a>
+    </div>
+  </footer>
+  <script>
+const contactForm = document.getElementById("contactForm");
+const modal = document.getElementById("successModal");
+const modalOkBtn = document.getElementById("modalOkBtn");
+const pageContent = document.getElementById("pageContent");
+
+contactForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("contactName").value.trim();
+  const email = document.getElementById("contactEmail").value.trim();
+  const category = document.getElementById("contactCategory").value;
+  const message = document.getElementById("contactMessage").value.trim();
+
+  const { data: userData } = await supabase.auth.getUser();
+  const userId = userData?.user?.id || null;
+
+  const { error } = await supabase
+    .from("contact_messages")
+    .insert([{ user_id: userId, name, email, category, message }]);
+
+  if (error) {
+    console.error("❌ Contact form error:", error);
+    alert("Something went wrong. Please try again.");
+    return;
+  }
+
+  // Show modal
+ // Show modal
+// Show modal
+modal.style.display = "flex";
+pageContent.classList.add("blurred");
+
+modalOkBtn.onclick = () => {
+  modal.style.display = "none";
+  pageContent.classList.remove("blurred");
+
+  setTimeout(() => {
+    window.location.href = "main.html";
+  }, 100);
+};
+
+
+
+
+  contactForm.reset();
+});
+
+
+
+  </script>
+  <script>
+        if (searchBtn) {
+      searchBtn.addEventListener("click", () => {
+        const q = searchInput.value.trim();
+        if (!q) return;
+        window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+      });
+    }
+    if (searchInput) {
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      console.log("ENTER pressed");
+
+      const q = searchInput.value.trim();
+      if (!q) return;
+      window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+    }
+  });
+}
+
+    // --- SUGGESTIONS CLICK ---
+    if (suggestionsDiv) {
+      suggestionsDiv.addEventListener("click", (e) => {
+        if (e.target.classList.contains("suggestion-item")) {
+          const query = e.target.dataset.query || e.target.textContent;
+          console.log("🧠 Suggestion clicked:", query);
+          if (searchInput) searchInput.value = query;
+          window.location.href = `index.html?query=${encodeURIComponent(query)}`;
+        }
+      });
+    }
+    // Read saved currency on page load
+    const currencySwitcher = document.getElementById("currencySwitcher");
+    const savedCurrency = localStorage.getItem("currency") || "USD";
+    currencySwitcher.value = savedCurrency;
+  
+    // Update localStorage when user changes currency
+    currencySwitcher.addEventListener("change", (e) => {
+      const newCurrency = e.target.value;
+      localStorage.setItem("currency", newCurrency);
+      console.log("Currency set to:", newCurrency);
+  
+      // If you have a function to refresh prices, call it here
+      if (typeof updatePrices === "function") {
+        updatePrices();
+      }
+    });
+  
+    // Optional: sync across tabs/pages instantly
+    window.addEventListener("storage", (event) => {
+      if (event.key === "currency") {
+        currencySwitcher.value = event.newValue;
+        if (typeof updatePrices === "function") {
+          updatePrices();
+        }
+      }
+    });
+  </script>
+  <script type="module">
+    import { supabase } from './supabaseclient.js'; // adjust the path if needed
+    
+    const loginBtn = document.getElementById("loginBtn");
+    const loginLink = document.getElementById("loginLink"); // optional, if you want to change href
+    
+    async function updateLoginButton() {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+    
+        if (error) {
+          console.error("Error fetching user:", error);
+          loginBtn.textContent = "Login";
+          return;
+        }
+    
+        if (data.user) {
+          console.log("✅ User is logged in:", data.user);
+          loginBtn.textContent = "Account";
+          // optional: set link to account page
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "true");
+        } else {
+          console.log("❌ User is not logged in.");
+          loginBtn.textContent = "Login";
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "false");
+        }
+      } catch (err) {
+        console.error("Unexpected error checking login:", err);
+        loginBtn.textContent = "Login";
+        localStorage.setItem("isLoggedIn", "false");
+      }
+    }
+    
+    // Run on page load
+    updateLoginButton();
+    
+    // Optional: update if login state changes in another tab
+    window.addEventListener("storage", (event) => {
+      if (event.key === "isLoggedIn") {
+        updateLoginButton();
+      }
+    });
+    document.getElementById("favoritesBtn").addEventListener("click", () => {
+  window.location.href = "liked.html";
+});
+
+    </script>
+    
+  
+</body>
+
+
+</html>

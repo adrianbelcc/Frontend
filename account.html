@@ -1,0 +1,1340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Account</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Default: row layout */
+/* Login/Signup boxes should not stretch */
+.auth-wrap > .auth-box {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto; /* allow natural height */
+  max-height: none; /* prevent stretching */
+}
+
+/* Responsive stacked layout below 650px */
+@media (max-width: 650px) {
+  .auth-wrap {
+    flex-direction: column;
+    align-items: center; /* center boxes horizontally */
+    gap: 25px;
+  }
+
+  .auth-wrap > .auth-box {
+    width: 100%;
+    max-width: 95%; /* small margin from sides */
+    flex: 0 1 auto; /* natural height, no stretch */
+  }
+
+  /* Optional: add top spacing for the first box */
+  .auth-wrap > .auth-box:first-child {
+    margin-top: 110px;
+  }
+}
+
+
+/* Below 650px: switch to column layout */
+@media (max-width: 650px) {
+  .auth-wrap {
+    flex-direction: column !important;
+    gap: 20px !important; /* smaller gap for stacked layout */
+  }
+
+  /* Make both boxes full width when stacked */
+  .auth-box {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Reduce extra top space for the left account info box */
+  .auth-wrap > .auth-box:first-child {
+    margin-top: 100px !important; /* adjust as needed */
+  }
+}
+
+  /* Make the wrapper flex and stretch children */
+.auth-wrap {
+  display: flex;
+  gap: 30px;
+  align-items: stretch; /* crucial: stretch both boxes to same height */
+}
+#suggestions {
+      margin-top: 5px;
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      max-width: 300px;
+      display: none;
+      position: absolute;
+      z-index: 1000;
+    }
+
+    #suggestions div {
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #suggestions div:hover {
+      background: #e0e0e0;
+    }
+
+/* Both account info and search history boxes */
+.auth-box {
+  flex: 1;               /* take equal horizontal space */
+  display: flex;
+  flex-direction: column; /* keep content stacked vertically */
+}
+#searchHistoryList a.search-history-link {
+  display: block;
+  margin-bottom: 6px;
+  color: #1e3a8a;        /* dark blue */
+  text-decoration: none;  /* remove underline by default */
+  transition: transform 0.2s ease, text-decoration 0.2s ease;
+}
+
+#searchHistoryList a.search-history-link:hover {
+  transform: scale(1.05);   /* slightly larger */
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Ensure search history scrolls if content is taller */
+#searchHistoryBox {
+  overflow-y: auto;
+}
+#searchHistoryBox {
+  background-color: #dbeafe;  /* same light blue as Pro Account */
+  color: #1e3a8a;             /* dark blue text */
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  text-align: left;           /* left-aligned content */
+  overflow-y: auto;           /* keep scroll if content exceeds box height */
+  transition: opacity 0.5s ease, transform 0.5s ease, height 0.3s ease;
+}
+
+/* Optional: style the inner list items nicely */
+#searchHistoryList div {
+  margin-bottom: 6px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+ 
+   
+  a { cursor: pointer; color: blue; text-decoration: underline; }
+    :root {
+  --orange: #ff7f00;
+  --orange-strong: #f56c00;
+  --orange-soft: #ffa95c;
+  --white: #ffffff;
+  --text: #1b1b1b;
+  --muted: #6b7280;
+  --radius: 14px;
+  --shadow: 0 12px 34px rgba(0,0,0,0.15);
+}
+#searchHistoryBox {
+  display: none;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  flex: 1;
+  padding-right: 50px; /* make space for the toggle text */
+}
+
+.toggle-password {
+  position: absolute;
+  right: 10px;
+  font-size: 0.85em;
+  color: #3498db;   /* light blue */
+  cursor: pointer;
+  user-select: none;
+}
+.toggle-password:hover {
+  text-decoration: underline;
+}
+
+
+* { box-sizing: border-box; }
+/* Welcome heading */
+/* Welcome heading */
+.welcome {
+  color: #1e3a8a; /* dark blue */
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  text-align: left; /* stays left */
+}
+
+/* Section title */
+.section-title {
+  color: var(--white);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: left; /* aligned left */
+}
+
+/* Info blocks */
+.info-block {
+  margin-bottom: 20px;
+  text-align: left; /* aligned left */
+}
+
+.label {
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.value {
+  color: var(--white);
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Buttons */
+.btn-danger {
+  background-color: red;
+  color: white;
+  font-weight: 700;
+  border: none;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-start; /* align buttons left */
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* Favorites link */
+.favorites {
+  margin-top: 28px;
+  text-align: left; /* aligned left */
+}
+
+.favorites a {
+  color: var(--white);
+  text-decoration: underline;
+  font-size: 1rem;
+  transition: all 0.2s ease; /* smooth hover effect */
+}
+
+.favorites a:hover {
+  color: #60a5fa; /* light blue */
+  transform: scale(1.05); /* slightly larger */
+}
+
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", sans-serif;
+  color: var(--text);
+  background: #f7f7f7;
+}
+.error {
+  color: #b00020;   /* strong red text */
+  font-size: 0.9rem;
+  margin-top: 8px;
+  text-align: center;
+  font-weight: 600;
+}
+
+
+
+.auth-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 420px;
+  background-color: rgba(238, 113, 29);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-title {
+    color: #1e3a8a;
+  font-weight: 700;
+  font-size: 1.6rem;
+  margin: 4px 0 18px;
+  letter-spacing: 0.2px;
+}
+
+/* For animated screen toggles */
+/* For animated screen toggles — do NOT use display:none */
+.hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* If you need a hard hide utility elsewhere, define it separately */
+.hard-hidden {
+  display: none !important;
+}
+
+
+.forgot {
+  text-align: right;
+  margin-top: -4px;
+  margin-bottom: 12px;
+}
+
+.forgot a {
+  color: #2563eb; /* nice blue */
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.forgot a:hover {
+  color: #1e40af; /* darker blue on hover */
+}
+
+.field { margin-bottom: 14px; }
+
+.field label {
+  display: block;
+  color: var(--white);
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+  opacity: 0.96;
+}
+
+.field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 10px;
+  background: var(--white);
+  font-size: 1rem;
+  outline: none;
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.field input:focus {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.6);
+  transform: translateZ(0);
+}
+
+/* Terms container */
+.terms {
+  display: flex;
+  align-items: center;
+  gap: 0px;
+  justify-content: flex-start; /* align left */
+  color: var(--white);
+  font-size: 0.92rem;
+  margin: 6px 0 8px;
+}
+
+/* Checkbox itself */
+.terms input[type="checkbox"] {
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Link styling */
+.terms a {
+  color: var(--white);          /* default white */
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.2s ease;  /* smooth hover */
+}
+
+.terms a:hover {
+  color: #2563eb; /* normal blue on hover */
+}
+
+#login-form h2 {
+  color: #1e3a8a;       /* dark blue, but not too dark */
+  margin-bottom: 28px;  /* extra space below the heading */
+  font-weight: 700;
+  font-size: 1.6rem;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -4px;
+  margin-bottom: 8px;
+}
+#extra-box {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: 0.3s ease;
+}
+
+#account-info:not(.hidden) #extra-box {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.link {
+  color: var(--white);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn {
+  appearance: none;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease, color 140ms ease;
+  border: 2px solid var(--white);
+}
+
+.btn-primary {
+  background: var(--white);
+  color: var(--orange-strong);
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.25);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--white);
+  font-weight: 600;
+  opacity: 0.95;
+}
+
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+@media (max-width: 420px) {
+  .auth-box { padding: 18px; border-radius: 12px; }
+  .actions { gap: 8px; }
+}
+
+  </style>
+</head>
+<header id="mainHeader">
+    <div class="header-left">
+      <a href="main.html">
+        <img src="logo.jpg" alt="AliFinder Logo" class="logo" id="logo">
+      </a>
+      
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input id="search" type="text" placeholder="Search for a product" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+        
+
+        <div id="suggestions"></div>
+      </div>
+      <div id="loadingDots" style="display: inline-block; margin-left: 10px;"></div>
+    </div>
+
+    <div class="header-right">
+      <select id="currencySwitcher" style="
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-weight: 500;
+    margin-left: 10px;
+">
+  <option value="USD">$ USD</option>
+  <option value="EUR">€ EUR</option>
+  <option value="GBP">£ GBP</option>
+  <option value="PLN">zł PLN</option>
+</select>
+      
+      <button id="favoritesBtn">🤍</button>
+      <a id="loginLink" href="account.html">
+        <button id="loginBtn">Login</button>
+      </a>
+      
+      
+    </div>
+    
+  </header>
+<body>
+  <h1>Account</h1>
+
+ <!-- Login Form -->
+ <div class="auth-wrap" style="display:flex; justify-content:center; gap:30px;">
+    <!-- LEFT SIDE: existing account box -->
+    <div class="auth-box" aria-live="polite">
+
+  
+      <!-- Login -->
+      <form id="login-form">
+        <h2>Login</h2>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="Email" required>
+        </div>
+  
+        <div class="field password-field">
+            <label for="login-password">Password</label>
+            <div class="input-wrapper">
+              <input id="login-password" type="password" name="password" placeholder="Password" required>
+              <span id="toggle-login-password" class="toggle-password">Show</span>
+            </div>
+          </div>
+          
+          
+          
+  
+        <!-- Forgot Password link -->
+        <p class="forgot">
+          <a id="forgot-password">Forgot Password?</a>
+        </p>
+  
+        <!-- Error message placeholder -->
+        <p id="login-error" class="error hidden"></p>
+  
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Login</button>
+          <button type="button" class="btn btn-ghost" id="switch-to-signup">Sign Up</button>
+        </div>
+      </form>
+  
+      <!-- Signup -->
+      <form id="signup-form" class="hidden" autocomplete="on">
+        <h2 class="auth-title">Create account</h2>
+  
+        <div class="field">
+          <label for="signup-name">Full name</label>
+          <input id="signup-name" type="text" name="name" placeholder="Full name" required />
+        </div>
+  
+        <div class="field">
+          <label for="signup-username">Username</label>
+          <input id="signup-username" type="text" name="username" placeholder="Username" required />
+        </div>
+  
+        <div class="field">
+          <label for="signup-email">Email</label>
+          <input id="signup-email" type="email" name="email" placeholder="Email" required />
+        </div>
+  
+        <div class="field password-field">
+            <label for="signup-password">Password</label>
+            <div class="input-wrapper">
+              <input id="signup-password" type="password" name="password" placeholder="Password" required>
+              <span id="toggle-signup-password" class="toggle-password">Show</span>
+            </div>
+          </div>
+          
+          
+          
+  
+        <div class="field">
+          <label for="signup-dob">Date of birth</label>
+          <input id="signup-dob" type="date" name="dob" required />
+        </div>
+  
+        <label class="terms">
+          <input type="checkbox" name="terms" required />
+          <a href="tc.html">I agree to the Terms and Conditions</a>
+        </label>
+  
+        <p id="signup-error" class="error hidden"></p>
+        <p id="account-error" class="error hidden"></p>
+  
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="signup-submit">Sign up</button>
+          <button type="button" class="btn btn-ghost" id="switch-to-login">Sign in</button>
+        </div>
+      </form>
+  
+      <!-- Account Info -->
+      <div id="account-info" class="hidden">
+        <h2 class="welcome">Welcome <span id="user-username"></span></h2>
+      
+        <h3 class="section-title">Account Info</h3>
+      
+        <div class="info-block">
+          <p class="label">Email</p>
+          <p class="value" id="user-email"></p>
+        </div>
+      
+        <div class="info-block">
+          <p class="label">Name</p>
+          <p class="value" id="user-name"></p>
+        </div>
+      
+        <div class="info-block">
+          <p class="label">Date of Birth</p>
+          <p class="value" id="user-dob"></p>
+        </div>
+      
+        <div class="actions">
+          <button id="logout-btn" class="btn btn-primary">Logout</button>
+          <button id="delete-account-btn" class="btn btn-danger">Delete Account</button>
+        </div>
+      
+        <p class="favorites"><a href="/liked.html">My Favorites</a></p>
+        <!-- PRO ACCOUNT BOX -->
+<!-- PRO ACCOUNT BOX -->
+<div id="extra-box" style="
+  margin-top: 30px; 
+  background: #dbeafe;
+  padding: 24px;
+  border-radius: 12px;
+  color: #1e3a8a;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+">
+
+  <h2 style="
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.6rem;
+    font-weight: 750;
+    color: #1e3a8a;
+  ">
+    PRO ACCOUNT
+  </h2>
+
+  <p style="
+    font-size: 1rem;
+    margin-bottom: 22px;
+    line-height: 1.4;
+    color: #1e3a8a;
+  ">
+    Grow your business and reach new customers by promoting your products directly on Belcc.
+  </p>
+
+  <button id="pro-account-btn" class="btn btn-primary" style="
+  width: 100%;
+  font-weight: 700;
+  color: #1e3a8a !important;
+">
+  My Pro Account
+</button>
+<script src="config.js"></script> 
+<script>
+document.getElementById("pro-account-btn").onclick = () => {
+  window.location.href = "yes.html";
+};
+</script>
+
+
+</div>
+
+
+
+      </div>
+      
+  
+    </div>
+    <!-- RIGHT SIDE: Search History box -->
+<div id="searchHistoryBox" class="auth-box" style="max-height: 1000px; overflow-y: auto;">
+    <h2 style="margin-top:0; margin-bottom:15px; font-size:1.6rem; font-weight:700; color:#1e3a8a;">
+      Search History
+    </h2>
+    <div id="searchHistoryList"></div>
+  </div>
+  
+  </div>
+  <footer id="mainFooter">
+    <div class="footer-column">
+      <a href="yes.html" class="footer-link">Become an Advertiser</a>
+      <a href="contact.html" class="footer-link">Contact Us</a>
+      <a href="help.html" class="footer-link">Help</a>
+    </div>
+  
+    <div class="footer-column">
+      <a href="about.html" class="footer-link">About Us</a>
+      <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      <a href="conditions.html" class="footer-link">Terms and Conditions</a>
+    </div>
+  
+    <!-- Centered social buttons below (links left empty for now) -->
+    <div class="footer-social">
+      <a href="#" class="footer-link">Follow us on TikTok</a>
+      <a href="#" class="footer-link">Follow us on X</a>
+      <a href="#" class="footer-link">Follow us on IG</a>
+    </div>
+  
+    <div class="footer-bottom">
+      <a href="cookies.html" class="footer-link">Cookies</a>
+    </div>
+  </footer>
+  
+  
+  <script>
+    // Read saved currency on page load
+    const currencySwitcher = document.getElementById("currencySwitcher");
+    const savedCurrency = localStorage.getItem("currency") || "USD";
+    currencySwitcher.value = savedCurrency;
+  
+    // Update localStorage when user changes currency
+    currencySwitcher.addEventListener("change", (e) => {
+      const newCurrency = e.target.value;
+      localStorage.setItem("currency", newCurrency);
+      console.log("Currency set to:", newCurrency);
+  
+      // If you have a function to refresh prices, call it here
+      if (typeof updatePrices === "function") {
+        updatePrices();
+      }
+    });
+  
+    // Optional: sync across tabs/pages instantly
+    window.addEventListener("storage", (event) => {
+      if (event.key === "currency") {
+        currencySwitcher.value = event.newValue;
+        if (typeof updatePrices === "function") {
+          updatePrices();
+        }
+      }
+    });
+  </script>
+ <!-- Load Supabase client first -->
+<script type="module" src="supabaseclient.js"></script>
+
+<!-- Then your other scripts -->
+<script src="script.js"></script>
+<script src="account.js"></script>
+<script type="module" src="account-auth.js"></script>
+
+<!-- Finally your inline script that updates the header button -->
+
+
+  <script>
+    document.getElementById("toggle-login-password")?.addEventListener("click", () => {
+  const input = document.getElementById("login-password");
+  console.log("CLICKED! Current password:", input.value);
+  input.type = input.type === "password" ? "text" : "password";
+});
+
+    function monitorAccountSection() {
+  const accountInfo = document.getElementById("accountInfo");
+
+  setInterval(() => {
+    const isVisible =
+      accountInfo &&
+      accountInfo.style.display !== "none" &&
+      !accountInfo.classList.contains("hidden");
+
+    console.log("ACCOUNT SECTION:", isVisible ? "VISIBLE" : "HIDDEN");
+  }, 1000); // logs every second
+}
+
+function showScreen(screenName) {
+  // screenName: 'login', 'signup', 'account'
+  loginForm.classList.add('hidden');
+  signupForm.classList.add('hidden');
+  accountInfo.classList.add('hidden');
+
+  if (screenName === 'login') loginForm.classList.remove('hidden');
+  if (screenName === 'signup') signupForm.classList.remove('hidden');
+  if (screenName === 'account') {
+    accountInfo.classList.remove('hidden');
+    document.getElementById('searchHistoryBox').style.display = 'block';
+  } else {
+    document.getElementById('searchHistoryBox').style.display = 'none';
+  }
+}
+
+
+/* ---------------- SEARCH HISTORY LOGGER ---------------- */
+function getSearchHistory() {
+  return JSON.parse(localStorage.getItem("searchHistory") || "[]");
+}
+
+function saveSearch(query) {
+  const history = getSearchHistory();
+  history.push({ query });
+  localStorage.setItem("searchHistory", JSON.stringify(history));
+  loadSearchHistoryBox(); // 👈 refresh the box immediately
+}
+
+function loadSearchHistoryBox() {
+  const panel = document.getElementById("searchHistoryList");
+  if (!panel) return;
+
+  const history = JSON.parse(localStorage.getItem("searchHistory") || "[]");
+  if (!history.length) {
+    panel.innerHTML = "<p>No searches yet.</p>";
+    return;
+  }
+
+  const last50 = history.slice(-50).reverse();
+  panel.innerHTML = last50
+  .map(h => `<a href="#" class="search-history-link" data-query="${h.query}" 
+   style="display:block; margin-bottom:6px; color:#1e3a8a; text-decoration:none;">${h.query}</a>`)
+
+  .join("");
+
+
+  // Add click event listeners for all links
+  panel.querySelectorAll(".search-history-link").forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const query = link.dataset.query;
+      const searchInput = document.getElementById("search");
+      if (searchInput) searchInput.value = query;
+
+      // Redirect to index.html with the query
+      window.location.href = `index.html?query=${encodeURIComponent(query)}`;
+    });
+  });
+}
+
+// Call it initially and whenever search history updates
+loadSearchHistoryBox();
+
+
+// Run immediately (because script is at bottom of <body>)
+logLastFiveSearches();
+/* -------------------------------------------------------- */
+
+function loadSearchHistoryBox() {
+  const panel = document.getElementById("searchHistoryList");
+  if (!panel) return;
+
+  const history = JSON.parse(localStorage.getItem("searchHistory") || "[]");
+  if (!history.length) {
+    panel.innerHTML = "<p>No searches yet.</p>";
+    return;
+  }
+
+  const last50 = history.slice(-50).reverse();
+  panel.innerHTML = last50
+  .map(h => `<a href="#" class="search-history-link" data-query="${h.query}" 
+   style="display:block; margin-bottom:6px; color:#1e3a8a; text-decoration:none;">${h.query}</a>`)
+
+    .join("");
+
+  // Add click event listeners for all links
+  panel.querySelectorAll(".search-history-link").forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const query = link.dataset.query;
+      const searchInput = document.getElementById("search");
+      if (searchInput) searchInput.value = query;
+
+      // Redirect to index.html with the query
+      window.location.href = `index.html?query=${encodeURIComponent(query)}`;
+    });
+  });
+}
+
+// Call it initially and whenever search history updates
+loadSearchHistoryBox();
+
+
+
+
+
+// Run when account info is shown
+showAccountInfo = (function(orig) {
+  return function() {
+    orig();
+    loadSearchHistoryBox();
+  };
+})(showAccountInfo);
+
+
+
+    function showForm(formToShow) {
+  const forms = [loginForm, signupForm, accountInfo];
+  forms.forEach(f => {
+    if (!f) return;
+    if (f === formToShow) {
+      // Clear inputs if it's a form
+      if (f.tagName === "FORM") f.reset();
+      fadeIn(f);
+    } else {
+      f.classList.add("hidden");
+    }
+  });
+}
+
+    function clearAccountInfo() {
+  document.getElementById("user-username").textContent = "";
+  document.getElementById("user-email").textContent = "";
+  document.getElementById("user-name").textContent = "";
+  document.getElementById("user-dob").textContent = "";
+}
+
+function clearForm(form) {
+  if (form) form.reset(); // resets all inputs in the form
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  function setupPasswordToggle(inputId, toggleId) {
+    const input = document.getElementById(inputId);
+    const toggle = document.getElementById(toggleId);
+
+    if (!input || !toggle) return; // safety check
+
+    toggle.addEventListener("click", () => {
+      const isHidden = input.type === "password";
+      input.type = isHidden ? "text" : "password";
+      toggle.textContent = isHidden ? "Hide" : "Show";
+      console.log("Current password:", input.value); // now logs in browser console
+    });
+  }
+
+  setupPasswordToggle("login-password", "toggle-login-password");
+  setupPasswordToggle("signup-password", "toggle-signup-password");
+});
+
+
+
+function fadeOut(element, callback) {
+  if (!element || element.classList.contains("hidden")) {
+    if (callback) callback(); // skip animation if already hidden
+    return;
+  }
+  element.style.transition = "opacity 0.3s ease, transform 0.3s ease";
+  element.style.opacity = "1";
+  element.style.transform = "translateY(0)";
+  void element.offsetWidth;
+  element.style.opacity = "0";
+  element.style.transform = "translateY(10px)";
+  setTimeout(() => {
+    element.classList.add("hidden");
+    if (callback) callback();
+  }, 300);
+}
+
+
+function fadeIn(element) {
+  if (!element) return;
+  element.classList.remove("hidden");
+  element.style.transition = "opacity 0.3s ease, transform 0.3s ease";
+  element.style.opacity = "0";              // start invisible
+  element.style.transform = "translateY(10px)"; // start shifted
+  void element.offsetWidth;                 // force reflow
+  element.style.opacity = "1";              // animate to visible
+  element.style.transform = "translateY(0)";
+}
+
+
+
+
+// Login
+loginForm?.addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = e.target.email.value.trim();
+  const password = e.target.password.value;
+
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  const errorBox = document.getElementById("login-error");
+
+  if (error) {
+    console.error("Login error:", error); // log full object
+    const msg = error.error_description || "Wrong email or password.";
+    errorBox.textContent = msg;
+   errorBox.style.color = "#b00020";   // deep red
+   // deep red
+
+    errorBox.classList.remove("hidden");   // make visible
+    return;
+  }
+
+  // clear error
+  errorBox.textContent = "";
+  errorBox.classList.add("hidden");
+
+  await checkUser();
+clearForm(loginForm);            // 👈 clear login inputs
+onLoginSuccess();
+
+
+});
+
+// --- Signup attempt ---
+
+
+
+// Signup
+// SIGNUP HANDLER — NO ALERTS, INLINE ERRORS ONLY
+// SIGN UP (matches login style — no alerts)
+signupForm?.addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const email = e.target.email.value.trim();
+  const password = e.target.password.value;
+  const username = e.target.username.value.trim();
+  const name = e.target.name.value.trim();
+  const dob = e.target.dob.value;
+
+  const errorBox = document.getElementById("signup-error");
+  errorBox.textContent = "";
+  errorBox.classList.add("hidden");
+
+  // --- Validation ---
+// --- Validation ---
+if (!email || !email.includes("@")) {
+  errorBox.textContent = "Please enter a valid email address.";
+  errorBox.style.color = "#b00020";
+  errorBox.classList.remove("hidden");
+  return;
+}
+
+if (password.length < 6) {
+  errorBox.textContent = "Password must be at least 6 characters.";
+  errorBox.style.color = "#b00020";
+  errorBox.classList.remove("hidden");
+  return;
+}
+
+if (!username) {
+  errorBox.textContent = "Please enter a username.";
+  errorBox.style.color = "#b00020";
+  errorBox.classList.remove("hidden");
+  return;
+}
+
+if (!name) {
+  errorBox.textContent = "Please enter your full name.";
+  errorBox.style.color = "#b00020";
+  errorBox.classList.remove("hidden");
+  return;
+}
+
+if (!dob) {
+  errorBox.textContent = "Please enter your date of birth.";
+  errorBox.style.color = "#b00020";
+  errorBox.classList.remove("hidden");
+  return;
+}
+
+// Age check
+const birthDate = new Date(dob);
+const today = new Date();
+let age = today.getFullYear() - birthDate.getFullYear();
+const m = today.getMonth() - birthDate.getMonth();
+if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) age--;
+
+if (age < 13) {
+  errorBox.textContent = "You must be at least 13 years old to use Belcc.";
+  errorBox.style.color = "#b00020";
+  errorBox.classList.remove("hidden");
+  return;
+}
+
+
+// --- Signup attempt ---
+const { error } = await supabase.auth.signUp({
+  email,
+  password,
+  options: {
+    data: { username, name, dob }
+  }
+});
+
+if (error) {
+  errorBox.textContent = "Signup failed: " + (error.error_description || error.message || "Unknown error");
+  errorBox.style.color = "#b00020";
+  errorBox.classList.remove("hidden");
+  return;
+}
+
+// ✅ Success: put console.log here, immediately
+console.log("Hey, account created successfully");
+
+// Clear form immediately after success
+clearForm(signupForm);
+
+// Then do your UI transition
+fadeOut(signupForm, () => fadeIn(loginForm));
+            // clears the signup form immediately
+
+// Success
+errorBox.textContent = "✅ Account created — please confirm your email.";
+errorBox.style.color = "green";
+errorBox.classList.remove("hidden");
+
+console.log("New account created"); // logs every time a new account is created
+clearForm(signupForm);              // clears the signup form immediately
+
+  // Switch to login
+  fadeOut(signupForm, () => {
+  clearForm(signupForm);         // 👈 clear signup inputs
+  fadeIn(loginForm);
+  console.log("New account created"); // logs every time a new account is created
+clearForm(signupForm);              // clears the signup form immediately
+
+});
+
+
+});
+
+
+  </script>
+  <script>
+    const loginForm = document.getElementById("login-form");
+const signupForm = document.getElementById("signup-form");
+
+const switchToSignup = document.getElementById("switch-to-signup");
+const switchToLogin = document.getElementById("switch-to-login");
+const accountInfo = document.getElementById("account-info");
+function showAccountInfo() {
+  fadeOut(loginForm, () => fadeIn(accountInfo));
+}
+
+function backToLogin() {
+  // First, clear account info
+  clearAccountInfo();
+
+  // Ensure the account info screen is hidden immediately
+  accountInfo.classList.add("hidden");
+
+  // Then fade in login form
+  fadeIn(loginForm);
+}
+
+
+function showLogin() {
+  fadeOut(signupForm, () => fadeIn(loginForm));
+}
+
+function showSignup() {
+  fadeOut(loginForm, () => fadeIn(signupForm));
+}
+
+
+// Switch to Signup form
+// Switch to Signup form
+switchToSignup?.addEventListener("click", e => {
+  e.preventDefault();
+  clearForm(loginForm);          // clear login inputs BEFORE switching
+  fadeOut(loginForm, () => fadeIn(signupForm));
+});
+
+// Switch to Login form
+switchToLogin?.addEventListener("click", e => {
+  e.preventDefault();
+  clearForm(signupForm);         // clear signup inputs BEFORE switching
+  fadeOut(signupForm, () => fadeIn(loginForm));
+});
+
+
+
+
+
+// initialize with login visible
+showLogin();
+document.getElementById("logout-btn")?.addEventListener("click", async () => {
+  await supabase.auth.signOut();
+
+  // Clear forms
+  clearForm(loginForm);
+  clearForm(signupForm);
+
+  // Hide and clear account info
+  backToLogin(); // This now clears and hides account info and shows login
+});
+
+
+
+
+
+
+  </script>
+
+
+
+  
+  <script type="module">
+ import { supabase } from './supabaseclient.js';
+
+const loginBtn = document.getElementById('loginBtn');
+
+async function updateLoginButton() {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (user) {
+    loginBtn.textContent = "Account";
+  } else {
+    loginBtn.textContent = "Login";
+  }
+}
+
+// Run on page load
+updateLoginButton();
+
+// After login
+loginForm?.addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = e.target.email.value.trim();
+  const password = e.target.password.value;
+
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (!error) {
+    // ✅ User logged in
+    updateLoginButton(); // update the button immediately
+    showAccountInfo();
+  }
+});
+
+// After logout
+document.getElementById("logout-btn")?.addEventListener("click", async () => {
+  await supabase.auth.signOut();
+  updateLoginButton(); // update button immediately
+  backToLogin();
+});
+
+  </script>
+  
+    
+  <script>
+   function clearForm(form) {
+  if (!form) return;
+  Array.from(form.elements).forEach(el => {
+    if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+      el.value = "";
+      el.checked = false;
+    }
+  });
+}
+const logoutBtn = document.getElementById("logout-btn");
+
+logoutBtn?.addEventListener("click", async () => {
+  console.log("User has logged out");
+
+  await supabase.auth.signOut();
+
+  // Clear forms completely
+  clearForm(loginForm);
+  clearForm(signupForm);
+
+  // Clear account info and show login form
+  backToLogin();
+
+  // Update header button
+  loginBtn.textContent = "Login";
+});
+
+    </script>
+    
+    
+  
+    <script type="module">
+        import { supabase } from './supabaseclient.js'; // adjust path if needed
+        
+        // helper — clears all inputs and checkboxes inside a form
+        function clearFormCompletely(form) {
+          if (!form) return;
+          Array.from(form.elements).forEach(el => {
+            const t = el.tagName?.toLowerCase();
+            if (t === 'input' || t === 'textarea') {
+              if (el.type === 'checkbox' || el.type === 'radio') el.checked = false;
+              else el.value = '';
+            } else if (t === 'select') {
+              el.selectedIndex = 0;
+            }
+          });
+          // remove browser autofill visual by briefly blurring then refocusing nothing
+          window.setTimeout(() => {
+            form.querySelectorAll('input, textarea').forEach(i => i.blur());
+          }, 0);
+        }
+        
+        // safe references to variables you already defined elsewhere
+      
+        logoutBtn?.addEventListener('click', async (ev) => {
+          try {
+            // sign out with supabase
+            await supabase.auth.signOut();
+        
+            // immediate console log
+            console.log('User has logged out');
+        
+            // set localStorage / header state immediately if you use it
+            localStorage.setItem('isLoggedIn', 'false');
+            if (loginBtn) loginBtn.textContent = 'Login';
+        
+            // wait 500ms then clear UI (gives any other handlers a moment)
+            setTimeout(() => {
+              // clear forms fully
+              clearFormCompletely(loginForm);
+              clearFormCompletely(signupForm);
+        
+              // clear any account UI fields (use your function if present)
+              if (typeof clearAccountInfo === 'function') {
+                clearAccountInfo();
+              } else if (accountInfo) {
+                // best-effort fallback: remove values inside accountInfo
+                accountInfo.querySelectorAll('.value, input, textarea').forEach(el => {
+                  if (el.tagName.toLowerCase() === 'input' || el.tagName.toLowerCase() === 'textarea') el.value = '';
+                  else el.textContent = '';
+                });
+              }
+        
+              // show login form and hide account info (use your functions if present)
+              if (typeof backToLogin === 'function') {
+                backToLogin();
+              } else {
+                accountInfo?.classList.add('hidden');
+                loginForm?.classList.remove('hidden');
+              }
+        
+              console.log('Login menu cleared after logout (500ms)');
+            }, 500);
+        
+          } catch (err) {
+            console.error('Logout failed:', err);
+          }
+        });
+        document.getElementById("favoritesBtn").addEventListener("click", () => {
+  window.location.href = "liked.html";
+});
+
+        </script>
+        
+        <script>
+          document.addEventListener("DOMContentLoaded", () => {
+            function setupPasswordToggle(inputId, toggleId) {
+              const input = document.getElementById(inputId);
+              const toggle = document.getElementById(toggleId);
+          
+              if (!input || !toggle) return; // safety check
+          
+              toggle.addEventListener("click", () => {
+                const isHidden = input.type === "password";
+                input.type = isHidden ? "text" : "password"; // toggle visibility
+                toggle.textContent = isHidden ? "Hide" : "Show";
+          
+                console.log("Current password value:", input.value); // log password
+              });
+            }
+          
+            setupPasswordToggle("login-password", "toggle-login-password");
+            setupPasswordToggle("signup-password", "toggle-signup-password");
+          });
+          </script>
+          
+  
+  
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Supabase Test</title>
+</head>
+<body>
+  <h1>Check console for output</h1>
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const supabase = createClient(
+      "https://ypiaxeuxdbcwfrfsavrz.supabase.co",
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlwaWF4ZXV4ZGJjd2ZyZnNhdnJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM2NTA0MzQsImV4cCI6MjA3OTIyNjQzNH0.xJiixXghllid9X4vDC3aVWfbN1wLxEOiSe59MU7a5bM"
+    );
+
+    async function test() {
+      const { data, error } = await supabase.auth.getUser();
+      console.log('User:', data);
+      console.log('Error:', error);
+    }
+
+    test();
+  </script>
+</body>
+</html>

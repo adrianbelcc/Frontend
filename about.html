@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    @media (max-width: 370px) {
+  .cta-search-box {
+    flex-direction: column !important; /* stack input + button */
+    gap: 8px !important;
+  }
+
+  .cta-search-box input {
+    width: 100% !important;
+    padding: 12px 14px !important;
+    box-sizing: border-box;
+  }
+
+  .cta-search-box button {
+    width: 100% !important;  /* button now full width */
+    padding: 12px 0 !important;
+    font-size: 14px !important;
+  }
+}
+
+    /* Add horizontal spacing by giving padding to the container instead of just the box */
+.cta-search {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+  box-sizing: border-box;
+}
+
+/* Adjust for smaller screens */
+@media (max-width: 768px) {
+  .cta-search {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .cta-search {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+    /* Ensure small horizontal margins for all sections */
+.about-container {
+  max-width: 1000px; /* keeps large screens constrained */
+  margin: 0 auto;    /* centers container */
+  padding-left: 30px !important;  /* increased by 5px */
+  padding-right: 30px !important; /* increased by 5px */
+  box-sizing: border-box;
+}
+
+/* For even smaller screens */
+@media (max-width: 768px) {
+  .about-container {
+    padding-left: 21px !important;  /* 16 + 5 */
+    padding-right: 21px !important; /* 16 + 5 */
+  }
+}
+
+@media (max-width: 520px) {
+  .about-container {
+    padding-left: 20px !important;  /* 12 + 5 */
+    padding-right: 20px !important; /* 12 + 5 */
+  }
+}
+
+    @media (max-width: 520px) {
+  .about-title {
+    margin-top: 90px !important; /* original 40px + 50px = 90px */
+  }
+}
+    /* Quick inline styling for suggestions */
+    #suggestions {
+      margin-top: 5px;
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      max-width: 300px;
+      display: none;
+      position: absolute;
+      z-index: 1000;
+    }
+/* === ABOUT US SECTION === */
+/* === ABOUT US SECTION (LIGHT BLUE THEME) === */
+.brand-accent {
+  color: #ff9f1c;
+  margin-left: 6px;
+  opacity: 0.95;
+}
+/* === CTA SEARCH SECTION === */
+.cta-search {
+  margin: 120px auto 0;
+  text-align: center;
+  max-width: 700px;
+}
+
+.cta-search h2 {
+  font-size: 34px;
+  color: #0b3c74;
+  margin-bottom: 12px;
+}
+
+.cta-search p {
+  font-size: 17px;
+  color: #4a4a4a;
+  margin-bottom: 30px;
+}
+
+.cta-search-box {
+  display: flex;
+  gap: 12px;
+  background: #ffffff;
+  padding: 14px;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(13, 71, 161, 0.15);
+  border: 1px solid rgba(77, 163, 255, 0.25);
+}
+
+.cta-search-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  padding: 14px 16px;
+}
+
+.cta-search-box button {
+  background: linear-gradient(135deg, #4da3ff, #0b3c74);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 0 26px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cta-search-box button:hover {
+  opacity: 0.92;
+}
+
+
+/* === SECTION 02 VISUAL === */
+.marketplace-visual {
+  margin-top: 90px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  align-items: center;
+  position: relative;
+}
+.connector {
+  grid-column: span 3;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  margin: 10px 0 20px;
+}
+
+
+/* Marketplace cards */
+.marketplace {
+  background: #ffffff;
+  border: 1px solid rgba(77, 163, 255, 0.35);
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  font-weight: 600;
+  color: #0b3c74;
+  box-shadow: 0 12px 30px rgba(13, 71, 161, 0.1);
+}
+
+/* Source animation */
+.source {
+  animation: floatSoft 5s ease-in-out infinite;
+}
+
+.source:nth-child(2) { animation-delay: 0.6s; }
+.source:nth-child(3) { animation-delay: 1.2s; }
+
+/* Result card */
+.result {
+  grid-column: span 3;
+  margin-top: 40px;
+  background: linear-gradient(135deg, #4da3ff, #0b3c74);
+  color: #ffffff;
+  font-size: 18px;
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Arrows */
+.arrow {
+  width: 2px;
+  height: 40px;
+  background: #4da3ff;
+  position: relative;
+  animation: arrowFlow 2.5s ease-in-out infinite;
+}
+
+/* Arrow head */
+.arrow::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid #4da3ff;
+}
+
+
+.arrow:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.arrow:nth-child(3) {
+  animation-delay: 0.8s;
+}
+#abc{
+    margin-bottom: 14%;
+}
+h2{
+padding-top:8%;
+}
+/* Animations */
+@keyframes floatSoft {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes arrowFlow {
+  0% { opacity: 0.2; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(12px); }
+  100% { opacity: 0.2; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 rgba(77,163,255,0.0); }
+  50% { box-shadow: 0 0 30px rgba(77,163,255,0.6); }
+  100% { box-shadow: 0 0 0 rgba(77,163,255,0.0); }
+}
+
+.about-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+/* === VISION SECTION VISUAL === */
+.vision-visual {
+  position: relative;
+  margin: 90px auto 0;
+  width: 260px;
+  height: 260px;
+}
+
+.vision-core {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4da3ff, #0b3c74);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 35px rgba(77,163,255,0.5);
+  z-index: 2;
+}
+
+/* Nodes */
+.vision-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  background: #4da3ff;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: orbit 10s linear infinite;
+}
+
+/* Staggered orbits */
+.vision-node:nth-child(2) { animation-duration: 12s; }
+.vision-node:nth-child(3) { animation-duration: 14s; }
+.vision-node:nth-child(4) { animation-duration: 16s; }
+.vision-node:nth-child(5) { animation-duration: 18s; }
+.vision-node:nth-child(6) { animation-duration: 20s; }
+
+/* Base planet style */
+.planet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  transform-origin: center center;
+}
+
+/* Planet A - light purple */
+
+
+
+
+
+
+
+
+/* Orbit keyframes */
+/* Container sits at the center of the sun */
+.planet-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0; /* rotate around center */
+}
+
+/* Planet itself is shifted to orbit radius */
+.planet {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  position: absolute;
+  top: -30px; /* center vertically relative to orbit */
+}
+
+/* Each planet gets a different distance from center */
+.planet-a { left: 120px; background: #a76cff; }
+.planet-b { left: 160px; background: #4da3ff; }
+.planet-c { left: 200px; background: #ff9f1c; }
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 0;
+}
+
+/* Rotate the container to make orbit */
+/* Rotate the container to make orbit */
+.planet-container:nth-of-type(1) { animation: rotate 9s linear infinite; }
+.planet-container:nth-of-type(2) { animation: rotate 9s linear infinite; }
+.planet-container:nth-of-type(3) { animation: rotate 18s linear infinite; }
+.planet-container:nth-of-type(4) { animation: rotate 23s linear infinite; }
+/* Planet counter-rotation to keep text upright */
+.planet-a { animation: counterRotate 9s linear infinite; }
+.planet-b { animation: counterRotate 18s linear infinite; }
+.planet-c { animation: counterRotate 23s linear infinite; }
+
+@keyframes counterRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
+}
+
+
+
+/* Saturn ring */
+
+
+
+
+.about-title {
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 60px;
+  text-align: center;
+  color: #0b3c74;
+  letter-spacing: -0.4px;
+}
+.vision-marketplace {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60px;
+  height: 60px;
+  background: #4da3ff;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: -120px center; /* distance from center */
+  animation: orbit 12s linear infinite;
+}
+
+/* Orbit animation */
+
+
+/* Saturn planet */
+
+
+/* Realistic Saturn ring */
+.planet-c::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;   /* ring width */
+  height: 20px;   /* ring thickness */
+  border: 2px solid rgba(255, 159, 28, 0.6); /* semi-transparent ring */
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotateX(60deg) rotateZ(20deg); /* tilt effect */
+  background: rgba(255, 159, 28, 0.2); /* subtle fill */
+}
+
+/* Saturn ring for one planet */
+.saturn {
+  width: 60px;
+  height: 60px;
+  border: 2px solid #ff9f1c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(255, 159, 28, 0.5);
+}
+
+/* Staggered speeds/delays */
+
+
+
+
+
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(200px) rotate(0deg); }
+  100% { transform: rotate(360deg) translateX(200px) rotate(-360deg); }
+}
+
+/* Card */
+.about-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 55px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(13, 71, 161, 0.12);
+  border: 1px solid rgba(77, 163, 255, 0.25);
+}
+
+/* Section number */
+.about-index {
+  position: absolute;
+  top: -18px;
+  left: -18px;
+  background: #4da3ff;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 14px;
+  border-radius: 12px;
+  letter-spacing: 1px;
+}
+
+/* Text */
+.about-card h3 {
+  font-size: 26px;
+  margin-bottom: 22px;
+  color: #0b3c74;
+}
+
+.about-card p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #2a2a2a;
+  margin-bottom: 18px;
+}
+
+/* Highlight */
+.about-highlight {
+  margin-top: 34px;
+  padding-left: 18px;
+  border-left: 4px solid #4da3ff;
+  font-weight: 500;
+  color: #0b3c74;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-card {
+    padding: 36px 26px;
+  }
+
+  .about-title {
+    font-size: 30px;
+  }
+}
+/* === GRAPHIC ANIMATION === */
+.about-visual {
+  margin-top: 80px;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+.about-background {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #eaf4ff 20%,
+    #ffffff 40%,
+    #eaf4ff 60%,
+    #ffffff 80%,
+    #eaf4ff 100%
+  );
+}
+.cta-search {
+  padding-bottom: 140px;
+}
+
+
+
+.about-visual span {
+  width: 14px;
+  height: 14px;
+  background: #4da3ff;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float 4s ease-in-out infinite;
+}
+
+.about-visual span:nth-child(2) {
+  animation-delay: 0.6s;
+  background: #0b3c74;
+}
+
+.about-visual span:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+.about-visual span:nth-child(4) {
+  animation-delay: 1.8s;
+  background: #0b3c74;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-16px); opacity: 0.9; }
+  100% { transform: translateY(0); opacity: 0.4; }
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-card {
+    padding: 35px 25px;
+  }
+
+  .about-title {
+    font-size: 30px;
+  }
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+    #suggestions div {
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #suggestions div:hover {
+      background: #e0e0e0;
+    }
+
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    #results {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🧭 HEADER -->
+  <header id="mainHeader">
+    <a href="main.html">
+        <img src="logo.jpg" alt="AliFinder Logo" class="logo" id="logo">
+      </a>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input id="search" type="text" placeholder="Search for a product" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+        
+
+        <div id="suggestions"></div>
+      </div>
+      <div id="loadingDots" style="display: inline-block; margin-left: 10px;"></div>
+    </div>
+
+    <div class="header-right">
+      <select id="currencySwitcher" style="
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-weight: 500;
+    margin-left: 10px;
+">
+  <option value="USD">$ USD</option>
+  <option value="EUR">€ EUR</option>
+  <option value="GBP">£ GBP</option>
+  <option value="PLN">zł PLN</option>
+</select>
+
+      <button id="favoritesBtn">🤍</button>
+      <a id="loginLink" href="account.html">
+        <button id="loginBtn">Login</button>
+      </a>
+      
+    </div>
+    
+  </header>
+  <div class="about-background">
+  <section id="about-us" class="about-section">
+
+    <div class="about-container">
+      <h2 class="about-title">About Us</h2>
+  
+      <div class="about-card fade-in">
+        <span class="about-index">01</span>
+        <h3>Who We Are</h3>
+        <p>
+          <strong>Belcc</strong>  is a product search engine designed to simplify online shopping.
+        </p>
+        <p>
+          We combine products from multiple shopping services across the internet into one platform,
+          helping users search, compare, and discover items without jumping between websites.
+        </p>
+        <p>
+          Belcc is also built for sellers. If you own a website or sell on any platform,
+          you can promote your products on Belcc and reach users already searching for what you offer.
+        </p>
+        <p class="about-highlight">
+          Our goal is simple: faster discovery, clearer choices, and equal opportunity for buyers and sellers.
+        </p>
+      </div>
+      <div class="about-visual">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      
+    </div>
+  </section>
+  <section id="about-problem" class="about-section">
+
+    <div class="about-container">
+      
+      <div class="about-card fade-in">
+        <span class="about-index">02</span>
+        <h3>The Problem We Solve</h3>
+        <p>
+          Online shopping is fragmented. Products are spread across dozens of marketplaces,
+          each with its own search, filters, and listings.
+        </p>
+        <p>
+          Finding the right product often means repeating the same search on multiple platforms,
+          manually comparing results, and missing better options along the way.
+        </p>
+        <p class="about-highlight">
+          Belcc connects multiple marketplaces into a single search engine,
+          allowing users to search once and see results from many sources in one place.
+        </p>
+      </div>
+  
+      <!-- GRAPHIC -->
+      <div class="marketplace-visual fade-in">
+        <div class="marketplace source">Marketplace A</div>
+        <div class="marketplace source">Marketplace B</div>
+        <div class="marketplace source">Marketplace C</div>
+  
+        <div class="connector">
+            <span class="arrow"></span>
+            <span class="arrow"></span>
+            <span class="arrow"></span>
+          </div>
+          
+          <div class="marketplace result" id="abc">
+            Unified Results <span class="brand-accent">(Belcc)</span>
+          </div>
+          
+      </div>
+  
+ 
+  </section>
+  <section id="about-vision" class="about-section">
+    <div class="about-container">
+  
+      <div class="about-card fade-in">
+        <span class="about-index">03</span>
+        <h3>Our Vision</h3>
+  
+        <p>
+          We believe product discovery should not depend on where a product is listed.
+        </p>
+  
+        <p>
+          Our vision is to continuously connect more shopping services, marketplaces,
+          and independent stores into one unified search experience.
+        </p>
+  
+        <p class="about-highlight">
+          One search. Every marketplace. No boundaries.
+        </p>
+      </div>
+  
+      <!-- VISION VISUAL -->
+      <div class="vision-visual fade-in">
+        <div class="vision-core">Belcc</div>
+      
+        <!-- Orbiting marketplaces -->
+        <div class="planet-container">
+            <div class="orbit">
+                <div class="planet planet-a">Marketplace A</div>
+            </div>
+        </div>
+        
+        <div class="planet-container">
+            <div class="orbit">
+                <div class="planet planet-b">Marketplace B</div>
+            </div>
+        </div>
+        
+        <div class="planet-container">
+            <div class="orbit">
+                <div class="planet planet-c">Marketplace C</div>
+            </div>
+        </div>
+        
+          
+      </div>
+      
+  
+    </div>
+  </section>
+  <section class="cta-search">
+    <h2>Looking for something specific?</h2>
+    <p>Search across marketplaces in one place.</p>
+  
+    <div class="cta-search-box">
+      <input
+        type="text"
+        id="ctaSearchInput"
+        placeholder="Search for products, brands, keywords…"
+      />
+      <button id="ctaSearchBtn">Search</button>
+    </div>
+  </section>
+  
+</div>
+  
+<script src="config.js"></script>
+  <script src="script.js"></script>
+ 
+  
+  <footer id="mainFooter">
+    <div class="footer-column">
+      <a href="yes.html" class="footer-link">Become an Advertiser</a>
+      <a href="contact.html" class="footer-link">Contact Us</a>
+      <a href="help.html" class="footer-link">Help</a>
+    </div>
+  
+    <div class="footer-column">
+      <a href="about.html" class="footer-link">About Us</a>
+      <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      <a href="conditions.html" class="footer-link">Terms and Conditions</a>
+    </div>
+  
+    <!-- Centered social buttons below (links left empty for now) -->
+    <div class="footer-social">
+      <a href="#" class="footer-link">Follow us on TikTok</a>
+      <a href="#" class="footer-link">Follow us on X</a>
+      <a href="#" class="footer-link">Follow us on IG</a>
+    </div>
+  
+    <div class="footer-bottom">
+      <a href="cookies.html" class="footer-link">Cookies</a>
+    </div>
+  </footer>
+  
+  <script>
+        if (searchBtn) {
+      searchBtn.addEventListener("click", () => {
+        const q = searchInput.value.trim();
+        if (!q) return;
+        window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+      });
+    }
+    if (searchInput) {
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      console.log("ENTER pressed");
+
+      const q = searchInput.value.trim();
+      if (!q) return;
+      window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+    }
+  });
+}
+
+    const ctaSearchInput = document.getElementById("ctaSearchInput");
+const ctaSearchBtn = document.getElementById("ctaSearchBtn");
+
+if (ctaSearchBtn) {
+  ctaSearchBtn.addEventListener("click", () => {
+    const q = ctaSearchInput.value.trim();
+    if (!q) return;
+    window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+  });
+}
+
+    // --- SUGGESTIONS CLICK ---
+    if (suggestionsDiv) {
+      suggestionsDiv.addEventListener("click", (e) => {
+        if (e.target.classList.contains("suggestion-item")) {
+          const query = e.target.dataset.query || e.target.textContent;
+          console.log("🧠 Suggestion clicked:", query);
+          if (searchInput) searchInput.value = query;
+          window.location.href = `index.html?query=${encodeURIComponent(query)}`;
+        }
+      });
+    }
+    // Read saved currency on page load
+    const currencySwitcher = document.getElementById("currencySwitcher");
+    const savedCurrency = localStorage.getItem("currency") || "USD";
+    currencySwitcher.value = savedCurrency;
+  
+    // Update localStorage when user changes currency
+    currencySwitcher.addEventListener("change", (e) => {
+      const newCurrency = e.target.value;
+      localStorage.setItem("currency", newCurrency);
+      console.log("Currency set to:", newCurrency);
+  
+      // If you have a function to refresh prices, call it here
+      if (typeof updatePrices === "function") {
+        updatePrices();
+      }
+    });
+  
+    // Optional: sync across tabs/pages instantly
+    window.addEventListener("storage", (event) => {
+      if (event.key === "currency") {
+        currencySwitcher.value = event.newValue;
+        if (typeof updatePrices === "function") {
+          updatePrices();
+        }
+      }
+    });
+  </script>
+  <script type="module">
+    import { supabase } from './supabaseclient.js'; // adjust the path if needed
+    
+    const loginBtn = document.getElementById("loginBtn");
+    const loginLink = document.getElementById("loginLink"); // optional, if you want to change href
+    
+    async function updateLoginButton() {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+    
+        if (error) {
+          console.error("Error fetching user:", error);
+          loginBtn.textContent = "Login";
+          return;
+        }
+    
+        if (data.user) {
+          console.log("✅ User is logged in:", data.user);
+          loginBtn.textContent = "Account";
+          // optional: set link to account page
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "true");
+        } else {
+          console.log("❌ User is not logged in.");
+          loginBtn.textContent = "Login";
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "false");
+        }
+      } catch (err) {
+        console.error("Unexpected error checking login:", err);
+        loginBtn.textContent = "Login";
+        localStorage.setItem("isLoggedIn", "false");
+      }
+    }
+    
+    // Run on page load
+    updateLoginButton();
+    
+    // Optional: update if login state changes in another tab
+    window.addEventListener("storage", (event) => {
+      if (event.key === "isLoggedIn") {
+        updateLoginButton();
+      }
+    });
+    document.getElementById("favoritesBtn").addEventListener("click", () => {
+  window.location.href = "liked.html";
+});
+
+    </script>
+    
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+            }
+          });
+        }, { threshold: 0.2 });
+      
+        document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+      </script>
+      
+</body>
+
+
+</html>

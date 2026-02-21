@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+     @media (max-width: 520px) {
+  .policy-container  {
+    margin-top: 90px !important; /* original 40px + 50px = 90px */
+  }
+}
+    /* Quick inline styling for suggestions */
+    #suggestions {
+      margin-top: 5px;
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      max-width: 300px;
+      display: none;
+      position: absolute;
+      z-index: 1000;
+    }
+    .policy-container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: left;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #222;
+}
+
+.policy-container h1 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+}
+
+.policy-container h3 {
+  font-size: 1.4rem;
+  margin-top: 35px;
+  margin-bottom: 10px;
+}
+
+.policy-container h4 {
+  font-size: 1.1rem;
+  margin-top: 20px;
+  margin-bottom: 6px;
+}
+
+.policy-container p {
+  line-height: 1.6;
+  margin-bottom: 12px;
+  color: #444;
+}
+
+.policy-container ul {
+  padding-left: 20px;
+  margin-bottom: 15px;
+}
+
+.policy-container li {
+  margin-bottom: 6px;
+}
+
+.policy-container a {
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.policy-container a:hover {
+  text-decoration: underline;
+}
+
+    #suggestions div {
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #suggestions div:hover {
+      background: #e0e0e0;
+    }
+
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    #results {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🧭 HEADER -->
+  <header id="mainHeader">
+    <a href="main.html">
+        <img src="logo.jpg" alt="AliFinder Logo" class="logo" id="logo">
+      </a>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input id="search" type="text" placeholder="Search for a product" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+        
+
+        <div id="suggestions"></div>
+      </div>
+      <div id="loadingDots" style="display: inline-block; margin-left: 10px;"></div>
+    </div>
+
+    <div class="header-right">
+      <select id="currencySwitcher" style="
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-weight: 500;
+    margin-left: 10px;
+">
+  <option value="USD">$ USD</option>
+  <option value="EUR">€ EUR</option>
+  <option value="GBP">£ GBP</option>
+  <option value="PLN">zł PLN</option>
+</select>
+
+      <button id="favoritesBtn">🤍</button>
+      <a id="loginLink" href="account.html">
+        <button id="loginBtn">Login</button>
+      </a>
+      
+    </div>
+    
+  </header>
+  <main class="policy-container">
+    <h1>Pro Account Terms And Conditions</h1>
+    <section style="max-width: 900px; margin: 40px auto; padding: 24px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); font-family: Inter, Arial, sans-serif; color: #1f2933; line-height: 1.7;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 16px;">
+          1. Eligibility and Pro Account Status
+        </h3>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          A Pro Account may be created only by users who hold an active standard account
+          on the Service and who are at least eighteen (18) years of age at the time of upgrading.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          By applying for or activating a Pro Account, the user represents and warrants
+          that they meet the eligibility requirements and that all information provided
+          in connection with the Pro Account is accurate and up to date.
+        </p>
+      
+        <p style="margin-bottom: 0; font-size: 0.95rem;">
+          The Service reserves the right, at its sole discretion, to suspend, revoke,
+          or terminate a Pro Account, or to downgrade a Pro Account to a standard account,
+          at any time if the user violates these Pro Account Terms, the general Terms of Service,
+          or any applicable laws or regulations. In cases of serious or repeated violations,
+          the Service may also permanently delete the Pro Account.
+        </p>
+      </section>
+      <section style="max-width: 900px; margin: 40px auto; padding: 24px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); font-family: Inter, Arial, sans-serif; color: #1f2933; line-height: 1.7;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 16px;">
+          2. Product Submission Rules
+        </h3>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          Pro Account users may submit and offer products on the Service, including physical goods,
+          digital goods, and services. All submitted products must be clearly classified as new,
+          used, or refurbished, and such classification must be accurate and not misleading.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          All products and listings must comply with applicable laws and regulations. Products must
+          be described truthfully, clearly, and accurately, and must not contain false, deceptive,
+          or misleading information. Listings for products that do not exist, as well as spam,
+          duplicate, or fake listings, are strictly prohibited.
+        </p>
+      
+        <p style="margin-bottom: 10px; font-size: 0.95rem;">
+          The following products and content are not permitted on the Service:
+        </p>
+      
+        <ul style="margin-bottom: 14px; padding-left: 20px; font-size: 0.95rem;">
+          <li>Illegal goods or services</li>
+          <li>Weapons or items prohibited by law</li>
+          <li>Counterfeit goods</li>
+          <li>Products that infringe or misappropriate intellectual property rights</li>
+          <li>Uncensored adult content</li>
+          <li>Any content or product that is unlawful, harmful, or deceptive</li>
+        </ul>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          The Service reserves the right to review any product or listing at any time. The Service
+          may, at its sole discretion, reject, remove, hide, or restrict access to any product or
+          listing, with or without prior notice and without an obligation to provide a reason.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          Pro Account users are solely responsible for the accuracy of their product descriptions,
+          the legality of the products offered, and compliance with all applicable laws,
+          regulations, and third-party rights.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          The creation of multiple identical or substantially similar listings may be flagged as
+          abusive behavior and may result in the removal of products or other enforcement actions.
+        </p>
+      
+        <p style="margin-bottom: 0; font-size: 0.95rem;">
+          Dropshipping and reselling are permitted on the Service, provided that such activities are
+          lawful under applicable laws and that all product information remains accurate and transparent.
+        </p>
+      </section>
+      <section style="max-width: 900px; margin: 40px auto; padding: 24px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); font-family: Inter, Arial, sans-serif; color: #1f2933; line-height: 1.7;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 16px;">
+          3. Platform Role and Responsibility for Products
+        </h3>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          The Service operates solely as a platform and search engine that allows Pro Account
+          users to promote products and services offered elsewhere. The Service does not sell,
+          resell, distribute, or fulfill any products, and is not a party to any transaction
+          between Pro Account users and third parties.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          Pro Account users act as independent sellers or service providers and are solely
+          responsible for the products and services they promote through the Service. This
+          includes, without limitation, responsibility for product quality and safety, accuracy
+          and completeness of descriptions, pricing, availability, shipping, delivery, refunds,
+          customer support, taxes, duties, and compliance with applicable consumer protection
+          laws and regulations.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          The Service does not verify, endorse, or guarantee any products, services, sellers, or
+          listings, and makes no representations or warranties regarding sales performance, demand,
+          or outcomes resulting from product promotion on the platform. Use of the Service does
+          not guarantee visibility, traffic, or sales.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          Any disputes, claims, or issues arising from promoted products or services are the sole
+          responsibility of the Pro Account user and the third party involved. The Service does
+          not handle disputes and has no obligation to mediate or resolve them. However, the
+          Service reserves the right, but not the obligation, to take enforcement action,
+          including the suspension or termination of accounts or the removal of listings, where
+          a Pro Account user violates these Pro Account Terms or the general Terms of Service.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          Nothing in these Terms shall be construed as creating a partnership, agency, joint venture,
+          or employment relationship between the Service and any Pro Account user. Pro Account users
+          act independently and at their own risk.
+        </p>
+      
+        <p style="margin-bottom: 0; font-size: 0.95rem;">
+          To the maximum extent permitted by law, the Service shall not be liable for any losses,
+          damages, claims, or liabilities arising out of or related to products or services promoted
+          by Pro Account users.
+        </p>
+      </section>
+      <section style="max-width: 900px; margin: 40px auto; padding: 24px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); font-family: Inter, Arial, sans-serif; color: #1f2933; line-height: 1.7;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 16px;">
+          4. Content License and Rights
+        </h3>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          By submitting products for promotion on the Service, Pro Account users retain full ownership
+          of all content, including images, descriptions, and other product information.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          By submitting such content, Pro Account users grant the Service a non-exclusive, worldwide,
+          royalty-free license to host, store, display, and promote their products on the Service.
+          This includes the right to display products in search results, featured sections, or other
+          promotional placements, and to format, adapt, or otherwise present the content as necessary
+          to operate the platform effectively.
+        </p>
+      
+        <p style="margin-bottom: 0; font-size: 0.95rem;">
+          Pro Account users may continue to post, sell, or promote their products on other platforms or
+          channels. The license granted to the Service applies only for the purpose of hosting, displaying,
+          and promoting products on the Service and does not transfer ownership or other intellectual
+          property rights to the Service.
+        </p>
+      </section>
+      <section style="max-width: 900px; margin: 40px auto; padding: 24px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); font-family: Inter, Arial, sans-serif; color: #1f2933; line-height: 1.7;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 16px;">
+          5. Moderation, Removal, and Enforcement Rights
+        </h3>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          The Service reserves the right, at its sole discretion, to manage the visibility and presence
+          of products and Pro Accounts on the platform. This includes, without limitation, the right to:
+        </p>
+      
+        <ul style="margin-bottom: 14px; padding-left: 20px; font-size: 0.95rem;">
+          <li>Reject, remove, or hide any product at any time, with or without prior notice, if the product violates these Pro Account Terms, the general Terms of Service, or applicable laws.</li>
+          <li>Lower the visibility of any product, including restricting its placement in search results or promotional sections.</li>
+          <li>Refuse the submission of any product without explanation, though the Service may provide an explanation at its discretion.</li>
+          <li>Suspend, revoke, or terminate Pro Accounts if the account holder violates these Pro Account Terms, the general Terms of Service, or engages in illegal, harmful, or misleading activities.</li>
+        </ul>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          Pro Account users acknowledge that any products associated with a revoked or deleted Pro Account
+          may lose visibility or be removed entirely, and the Service shall have no liability for any
+          loss of promotion, exposure, or potential sales resulting from such actions.
+        </p>
+      
+        <p style="margin-bottom: 0; font-size: 0.95rem;">
+          While the Service may provide notice before taking enforcement measures, no prior notice is required,
+          and the Service’s discretion in enforcement is broad and final.
+        </p>
+      </section>
+      <section style="max-width: 900px; margin: 40px auto; padding: 24px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); font-family: Inter, Arial, sans-serif; color: #1f2933; line-height: 1.7;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 16px;">
+          6. Payments, Fees, and Promotions
+        </h3>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          Pro Accounts on the Service are free to create and maintain. The only fees on the Service
+          apply to optional product promotions or related paid features.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          All payments are processed through an external third-party payment processor, such as Stripe,
+          and are subject to the processor’s terms and conditions. The Service may store payment
+          information for record-keeping and auditing purposes and reserves the right to retain
+          such information indefinitely.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          Payments for promotions are non-refundable. Users are responsible for providing accurate
+          and valid payment information. The Service may, at its discretion, adjust pricing for promotions,
+          including raising or lowering fees, at any time.
+        </p>
+      
+        <p style="margin-bottom: 0; font-size: 0.95rem;">
+          While the Service will make reasonable efforts to ensure the proper processing of payments,
+          it assumes no liability for errors, delays, or failures caused by third-party payment processors.
+          Users may contact the Service in the event of payment issues, and the Service may assist, but
+          it is under no obligation to resolve third-party processing errors.
+        </p>
+      </section>
+      <section style="max-width: 900px; margin: 40px auto; padding: 24px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); font-family: Inter, Arial, sans-serif; color: #1f2933; line-height: 1.7;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 16px;">
+          7. Termination and Consequences
+        </h3>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          The Service reserves the right to terminate, suspend, or revoke a Pro Account at any time
+          in accordance with these Pro Account Terms and the general Terms of Service.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          Upon termination or revocation of a Pro Account, all associated product listings shall be
+          removed from the Service immediately. The Service is not obligated to retain, restore, or
+          provide backups of any listings, content, or data associated with a terminated Pro Account,
+          though it may retain such information at its discretion for legal, technical, or operational
+          purposes.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          Any paid promotions associated with a terminated Pro Account or removed listings shall be
+          canceled immediately. Fees paid for promotions are non-refundable, and the Service shall
+          have no obligation to compensate for lost visibility, exposure, or potential benefits
+          resulting from termination.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          Termination of a Pro Account does not relieve the user of any obligations or liabilities
+          incurred prior to termination. Provisions relating to liability, limitations of liability,
+          enforcement rights, and any other terms intended by their nature to survive termination
+          shall remain in effect.
+        </p>
+      
+        <p style="margin-bottom: 0; font-size: 0.95rem;">
+          Users whose Pro Accounts or standard accounts have been terminated or banned are prohibited
+          from creating new accounts on the Service. Any attempt to circumvent an account ban,
+          including by creating a new account, may result in immediate enforcement action.
+        </p>
+      </section>
+      <section style="max-width: 900px; margin: 40px auto; padding: 24px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); font-family: Inter, Arial, sans-serif; color: #1f2933; line-height: 1.7;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 16px;">
+          8. Disclaimer and Limitation of Liability
+        </h3>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          The Service is provided on an “as is” and “as available” basis. The Service makes no
+          representations or warranties of any kind, whether express or implied, regarding the
+          availability, reliability, accuracy, or functionality of the Service or any content
+          displayed through it.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          To the maximum extent permitted by applicable law, the Service disclaims all warranties,
+          including but not limited to implied warranties of merchantability, fitness for a
+          particular purpose, non-infringement, and any warranties arising out of course of dealing
+          or usage of trade. The Service does not warrant that the Service will be uninterrupted,
+          error-free, or free from harmful components.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          The Service shall not be liable for any direct, indirect, incidental, consequential,
+          special, or punitive damages, including but not limited to loss of profits, loss of data,
+          business interruption, or reputational harm, arising out of or related to the use of, or
+          inability to use, the Service, promoted products, or any linked third-party platforms.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          The Service is not responsible for external websites, third-party platforms, payment
+          processors, or services linked to or referenced through the Service, including their
+          content, availability, functionality, or practices. Any interaction with third-party
+          platforms occurs solely at the user’s own risk. The Service’s responsibility is limited
+          solely to the content displayed within its own platform as submitted by users.
+        </p>
+      
+        <p style="margin-bottom: 0; font-size: 0.95rem;">
+          The Service shall not be liable for delays, interruptions, failures, or inability to
+          perform resulting from events beyond its reasonable control, including but not limited
+          to server outages, cyberattacks, natural disasters, acts of government, legal or
+          regulatory changes, or other force majeure events.
+        </p>
+      </section>
+      <section style="max-width: 900px; margin: 40px auto; padding: 24px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); font-family: Inter, Arial, sans-serif; color: #1f2933; line-height: 1.7;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 16px;">
+          9. Changes to Pro Account Terms
+        </h3>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          The Service reserves the right to modify, update, or replace these Pro Account Terms at
+          any time, at its sole discretion.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          Pro Account users are responsible for reviewing the Pro Account Terms and the general
+          Terms of Service regularly. The Service is not obligated to provide prior notice of
+          changes. Any modifications to the Pro Account Terms shall take effect immediately upon
+          being posted or made available through the Service.
+        </p>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          Continued use of Pro Account features after changes take effect constitutes acceptance
+          of the updated Pro Account Terms. If a user does not agree with the modified terms, they
+          must immediately cease using Pro Account features and may delete their Pro Account.
+        </p>
+      
+        <p style="margin-bottom: 0; font-size: 0.95rem;">
+          A Pro Account may be deleted by contacting Belcc or by deleting the associated standard
+          account. Termination of a standard account will result in the termination of the
+          associated Pro Account.
+        </p>
+      </section>
+      <section style="max-width: 900px; margin: 40px auto; padding: 24px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); font-family: Inter, Arial, sans-serif; color: #1f2933; line-height: 1.7;">
+        <h3 style="font-size: 1.5rem; margin-bottom: 16px;">
+          10. Governing Law and Contact Information
+        </h3>
+      
+        <p style="margin-bottom: 14px; font-size: 0.95rem;">
+          These Pro Account Terms and any disputes arising out of or in connection with them shall
+          be governed by and construed in accordance with the laws of Poland. The courts of Poland
+          shall have exclusive jurisdiction over any disputes relating to these Pro Account Terms.
+        </p>
+      
+        <p style="margin-bottom: 0; font-size: 0.95rem;">
+          Pro Account users may contact Belcc regarding their Pro Account or these Terms using the
+          “Contact Us”<a href="contact.html">“Contact Us”</a> feature available on the Service.
+        </p>
+      </section>
+      <section style="max-width: 900px; margin: 40px auto; padding: 24px; background: #ffffff; border-radius: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); font-family: Inter, Arial, sans-serif; color: #1f2933; line-height: 1.7;">
+        <h3 style="font-size: 1.3rem; margin-bottom: 16px;">
+          11. Effective Date
+        </h3>
+      
+        <p style="margin-bottom: 0; font-size: 0.95rem;">
+          These Pro Account Terms come into effect on January 20, 2026.
+        </p>
+      </section>
+      
+  </main>
+  
+  <script src="config.js"></script> 
+  <script src="script.js"></script>
+ 
+  
+  <footer id="mainFooter">
+    <div class="footer-column">
+      <a href="yes.html" class="footer-link">Become an Advertiser</a>
+      <a href="contact.html" class="footer-link">Contact Us</a>
+      <a href="help.html" class="footer-link">Help</a>
+    </div>
+  
+    <div class="footer-column">
+      <a href="about.html" class="footer-link">About Us</a>
+      <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      <a href="conditions.html" class="footer-link">Terms and Conditions</a>
+    </div>
+  
+    <!-- Centered social buttons below (links left empty for now) -->
+    <div class="footer-social">
+      <a href="#" class="footer-link">Follow us on TikTok</a>
+      <a href="#" class="footer-link">Follow us on X</a>
+      <a href="#" class="footer-link">Follow us on IG</a>
+    </div>
+  
+    <div class="footer-bottom">
+      <a href="cookies.html" class="footer-link">Cookies</a>
+    </div>
+  </footer>
+  
+  
+  <script>
+        if (searchBtn) {
+      searchBtn.addEventListener("click", () => {
+        const q = searchInput.value.trim();
+        if (!q) return;
+        window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+      });
+    }
+    if (searchInput) {
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      console.log("ENTER pressed");
+
+      const q = searchInput.value.trim();
+      if (!q) return;
+      window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+    }
+  });
+}
+
+    // --- SUGGESTIONS CLICK ---
+    if (suggestionsDiv) {
+      suggestionsDiv.addEventListener("click", (e) => {
+        if (e.target.classList.contains("suggestion-item")) {
+          const query = e.target.dataset.query || e.target.textContent;
+          console.log("🧠 Suggestion clicked:", query);
+          if (searchInput) searchInput.value = query;
+          window.location.href = `index.html?query=${encodeURIComponent(query)}`;
+        }
+      });
+    }
+    // Read saved currency on page load
+    const currencySwitcher = document.getElementById("currencySwitcher");
+    const savedCurrency = localStorage.getItem("currency") || "USD";
+    currencySwitcher.value = savedCurrency;
+  
+    // Update localStorage when user changes currency
+    currencySwitcher.addEventListener("change", (e) => {
+      const newCurrency = e.target.value;
+      localStorage.setItem("currency", newCurrency);
+      console.log("Currency set to:", newCurrency);
+  
+      // If you have a function to refresh prices, call it here
+      if (typeof updatePrices === "function") {
+        updatePrices();
+      }
+    });
+  
+    // Optional: sync across tabs/pages instantly
+    window.addEventListener("storage", (event) => {
+      if (event.key === "currency") {
+        currencySwitcher.value = event.newValue;
+        if (typeof updatePrices === "function") {
+          updatePrices();
+        }
+      }
+    });
+  </script>
+  <script type="module">
+    import { supabase } from './supabaseclient.js'; // adjust the path if needed
+    
+    const loginBtn = document.getElementById("loginBtn");
+    const loginLink = document.getElementById("loginLink"); // optional, if you want to change href
+    
+    async function updateLoginButton() {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+    
+        if (error) {
+          console.error("Error fetching user:", error);
+          loginBtn.textContent = "Login";
+          return;
+        }
+    
+        if (data.user) {
+          console.log("✅ User is logged in:", data.user);
+          loginBtn.textContent = "Account";
+          // optional: set link to account page
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "true");
+        } else {
+          console.log("❌ User is not logged in.");
+          loginBtn.textContent = "Login";
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "false");
+        }
+      } catch (err) {
+        console.error("Unexpected error checking login:", err);
+        loginBtn.textContent = "Login";
+        localStorage.setItem("isLoggedIn", "false");
+      }
+    }
+    
+    // Run on page load
+    updateLoginButton();
+    
+    // Optional: update if login state changes in another tab
+    window.addEventListener("storage", (event) => {
+      if (event.key === "isLoggedIn") {
+        updateLoginButton();
+      }
+    });
+    document.getElementById("favoritesBtn").addEventListener("click", () => {
+  window.location.href = "liked.html";
+});
+
+    </script>
+    
+  
+</body>
+
+
+</html>

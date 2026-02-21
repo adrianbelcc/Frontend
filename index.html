@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+
+    /* Mobile adjustments for very narrow screens */
+@media (max-width: 380px) {
+  #results .product > div > div:last-child { /* the button row */
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 6px !important; /* reduce gap between left buttons */
+  }
+
+  /* Left side buttons container */
+  #results .product > div > div:last-child > div:first-child {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important; /* smaller spacing between the two buttons */
+  }
+
+  /* Adjust button sizes with padding/font instead of scale */
+  #results .product a.find-cheaper-btn,
+  #results .product a[href^="http"] {
+    padding: 5px 10px !important; /* slightly smaller padding */
+    font-size: 0.7em !important;  /* slightly smaller text */
+  }
+
+  /* Push heart button to the far right */
+  #results .product > div > div:last-child > button {
+    margin-left: auto !important; /* pushes it to the right */
+    font-size: 1.1em !important;  /* slightly smaller */
+  }
+}
+
+    /* Make products display in two columns on small screens */
+@media (max-width: 750px) {
+  #results {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important; /* spread evenly */
+    gap: 10px !important; /* optional spacing between products */
+  }
+
+  #results .product {
+    flex: 0 0 48% !important; /* each product takes ~half width */
+    max-width: 48% !important; /* prevent stretching too wide */
+    box-sizing: border-box !important;
+    margin-bottom: 10px !important; /* spacing below row */
+  }
+}
+
+ @media (max-width: 590px) {
+  #leftPanel {
+    margin-top: 15px !important; /* adds space below header */
+  }
+}
+
+
+    @media (max-width: 610px) {
+
+/* Left panel adjustments for mobile */
+#leftPanel {
+  flex: 1 1 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  position: static !important;
+  top: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  
+  padding: 0 !important;
+  align-items: flex-start !important; /* don't stretch now */
+  border-right: none !important;
+  gap: 10px !important; /* optional space between boxes */
+}
+
+/* Sort and Condition sections: same fixed height */
+#sortSection, #conditionSection {
+  flex: 1 1 48% !important;           /* roughly half width each */
+  margin: 0 !important;
+  padding: 10px !important;           /* internal padding */
+  height: 180px !important;           /* <- fixed height */
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important; /* center content vertically */
+}
+
+/* Main content below the panel */
+#mainContent {
+  width: 100% !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Container stacking */
+#container {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Hide product preview */
+#previewSection {
+  display: none !important;
+}
+}
+
+    @media (max-width: 590px) {
+
+/* Hide product preview */
+#previewSection {
+  display: none !important;
+}
+
+/* Make left panel flow normally above main content */
+#leftPanel {
+  width: 100% !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: space-between !important;
+  flex-direction: row !important;
+  position: static !important; /* <- key fix */
+  margin-bottom: 20px !important;
+}
+
+/* Sort and condition sections inside the row */
+#sortSection, #conditionSection {
+  flex: 1 1 48% !important;
+  margin-bottom: 10px !important;
+}
+
+/* Main content should take full width and appear below */
+#mainContent {
+  width: 100% !important;
+  display: block !important;
+}
+
+/* Container should flow naturally */
+#container {
+  display: block !important;
+}
+}
+
+    /* Quick inline styling for suggestions */
+    #suggestions {
+      margin-top: 5px;
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      max-width: 300px;
+      display: none;
+      position: absolute;
+      z-index: 1000;
+    }
+
+    #suggestions div {
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #suggestions div:hover {
+      background: #e0e0e0;
+    }
+
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    #results {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🧭 HEADER -->
+  <header id="mainHeader">
+    <div class="header-left">
+      <img src="logo.jpg" alt="AliFinder Logo" class="logo" id="logo">
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input id="search" type="text" placeholder="Search for a product" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+        
+
+        <div id="suggestions"></div>
+      </div>
+      <div id="loadingDots" style="display: inline-block; margin-left: 10px;"></div>
+    </div>
+
+    <div class="header-right">
+      <select id="currencySwitcher" style="
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-weight: 500;
+    margin-left: 10px;
+">
+  <option value="USD">$ USD</option>
+  <option value="EUR">€ EUR</option>
+  <option value="GBP">£ GBP</option>
+  <option value="PLN">zł PLN</option>
+</select>
+
+      <button id="favoritesBtn">🤍</button>
+      <a id="loginLink" href="account.html">
+        <button id="loginBtn">Login</button>
+      </a>
+      
+    </div>
+    
+  </header>
+<!-- Suggested Searches Section (hidden initially) -->
+<!-- Suggested Searches Section -->
+<section id="suggestedSearches" style="display:none; background-color: #f0f0f0; padding: 15px; text-align: center;">
+  <div id="suggestedContainer" style="display:flex; justify-content: space-around; flex-wrap: wrap; gap: 10px;">
+    <!-- JS will inject suggested items here -->
+  </div>
+</section>
+
+
+  <div id="container">
+    <!-- 🧭 Left panel -->
+    <aside id="leftPanel">
+      <!-- existing content unchanged -->
+      <div id="sortSection">
+        <h2>Sort By</h2>
+        <div id="sortLabels">
+          <span id="leftLabel">Relevance</span>
+          <span id="rightLabel" style="float:right;">Price</span>
+        </div>
+        <div id="sortSliderWrapper">
+          <input type="range" id="sortSlider" min="0" max="100" value="50" />
+        </div>
+        <button id="defaultBtn">Default</button>
+      </div>
+
+      <div id="conditionSection">
+        <h2>Condition</h2>
+        <div id="conditionButtons">
+          <button class="condition-btn active" data-condition="all">All</button>
+          <button class="condition-btn" data-condition="new">New</button>
+          <button class="condition-btn" data-condition="used">Used</button>
+          <button class="condition-btn" data-condition="refurbished">Refurbished</button>
+        </div>
+      </div>
+
+      <div id="previewSection">
+        <h2>Product Preview</h2>
+        <div id="previewContent">
+          <img id="previewImage" src="" alt="Product image" style="display:none;">
+          <div id="previewText">Hover over a product to see details here.</div>
+          <div id="previewNav" style="display:none;">
+            <button id="prevImg">◀</button>
+            <button id="nextImg">▶</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 🔍 Main content area -->
+    <main id="mainContent">
+     
+      <div id="results"></div>
+
+      <button id="loadMoreBtn" style="display:none; margin: 20px auto; padding: 10px 20px; font-size: 16px; cursor: pointer; border-radius: 8px; background-color: #007bff; color: white; border: none;">
+        Load More Products 
+      </button>
+    </main>
+  </div>
+
+  <div id="floatingPreview" style="
+    position: fixed;
+    top: 300px;
+    left: 38%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: none;
+    background: rgba(255,255,255,0.95);
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  ">
+    <img id="floatingPreviewImage" src="" style="max-width: 350px; max-height: 350px; border-radius: 8px;">
+  </div>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+ 
+  <footer id="mainFooter">
+    <div class="footer-column">
+      <a href="yes.html" class="footer-link">Become an Advertiser</a>
+      <a href="contact.html" class="footer-link">Contact Us</a>
+      <a href="help.html" class="footer-link">Help</a>
+    </div>
+  
+    <div class="footer-column">
+      <a href="about.html" class="footer-link">About Us</a>
+      <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      <a href="conditions.html" class="footer-link">Terms and Conditions</a>
+    </div>
+  
+    <!-- Centered social buttons below (links left empty for now) -->
+    <div class="footer-social">
+      <a href="#" class="footer-link">Follow us on TikTok</a>
+      <a href="#" class="footer-link">Follow us on X</a>
+      <a href="#" class="footer-link">Follow us on IG</a>
+    </div>
+  
+    <div class="footer-bottom">
+      <a href="cookies.html" class="footer-link">Cookies</a>
+    </div>
+  </footer>
+  
+  
+  <script>
+    // Read saved currency on page load
+    const currencySwitcher = document.getElementById("currencySwitcher");
+    const savedCurrency = localStorage.getItem("currency") || "USD";
+    currencySwitcher.value = savedCurrency;
+  
+    // Update localStorage when user changes currency
+    currencySwitcher.addEventListener("change", (e) => {
+      const newCurrency = e.target.value;
+      localStorage.setItem("currency", newCurrency);
+      console.log("Currency set to:", newCurrency);
+  
+      // If you have a function to refresh prices, call it here
+      if (typeof updatePrices === "function") {
+        updatePrices();
+      }
+    });
+  
+    // Optional: sync across tabs/pages instantly
+    window.addEventListener("storage", (event) => {
+      if (event.key === "currency") {
+        currencySwitcher.value = event.newValue;
+        if (typeof updatePrices === "function") {
+          updatePrices();
+        }
+      }
+    });
+  </script>
+  <script type="module">
+    import { supabase } from './supabaseclient.js'; // adjust the path if needed
+    
+    const loginBtn = document.getElementById("loginBtn");
+    const loginLink = document.getElementById("loginLink"); // optional, if you want to change href
+    
+    async function updateLoginButton() {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+    
+        if (error) {
+          console.error("Error fetching user:", error);
+          loginBtn.textContent = "Login";
+          return;
+        }
+    
+        if (data.user) {
+          console.log("✅ User is logged in:", data.user);
+          loginBtn.textContent = "Account";
+          // optional: set link to account page
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "true");
+        } else {
+          console.log("❌ User is not logged in.");
+          loginBtn.textContent = "Login";
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "false");
+        }
+      } catch (err) {
+        console.error("Unexpected error checking login:", err);
+        loginBtn.textContent = "Login";
+        localStorage.setItem("isLoggedIn", "false");
+      }
+    }
+    
+    // Run on page load
+    updateLoginButton();
+    
+    // Optional: update if login state changes in another tab
+    window.addEventListener("storage", (event) => {
+      if (event.key === "isLoggedIn") {
+        updateLoginButton();
+      }
+    });
+    document.getElementById("favoritesBtn").addEventListener("click", () => {
+  window.location.href = "liked.html";
+});
+
+    </script>
+    
+  
+</body>
+
+
+</html>

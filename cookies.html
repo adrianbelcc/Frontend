@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+     @media (max-width: 520px) {
+  .policy-container  {
+    margin-top: 90px !important; /* original 40px + 50px = 90px */
+  }
+}
+    /* Quick inline styling for suggestions */
+    #suggestions {
+      margin-top: 5px;
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      max-width: 300px;
+      display: none;
+      position: absolute;
+      z-index: 1000;
+    }
+    .policy-container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: left;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #222;
+}
+
+.policy-container h1 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+}
+
+.policy-container h3 {
+  font-size: 1.4rem;
+  margin-top: 35px;
+  margin-bottom: 10px;
+}
+
+.policy-container h4 {
+  font-size: 1.1rem;
+  margin-top: 20px;
+  margin-bottom: 6px;
+}
+
+.policy-container p {
+  line-height: 1.6;
+  margin-bottom: 12px;
+  color: #444;
+}
+
+.policy-container ul {
+  padding-left: 20px;
+  margin-bottom: 15px;
+}
+
+.policy-container li {
+  margin-bottom: 6px;
+}
+
+.policy-container a {
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.policy-container a:hover {
+  text-decoration: underline;
+}
+
+    #suggestions div {
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #suggestions div:hover {
+      background: #e0e0e0;
+    }
+
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    #results {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🧭 HEADER -->
+  <header id="mainHeader">
+    <a href="main.html">
+        <img src="logo.jpg" alt="AliFinder Logo" class="logo" id="logo">
+      </a>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input id="search" type="text" placeholder="Search for a product" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+        
+
+        <div id="suggestions"></div>
+      </div>
+      <div id="loadingDots" style="display: inline-block; margin-left: 10px;"></div>
+    </div>
+
+    <div class="header-right">
+      <select id="currencySwitcher" style="
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-weight: 500;
+    margin-left: 10px;
+">
+  <option value="USD">$ USD</option>
+  <option value="EUR">€ EUR</option>
+  <option value="GBP">£ GBP</option>
+  <option value="PLN">zł PLN</option>
+</select>
+
+      <button id="favoritesBtn">🤍</button>
+      <a id="loginLink" href="account.html">
+        <button id="loginBtn">Login</button>
+      </a>
+      
+    </div>
+    
+  </header>
+  <main class="policy-container">
+    <h1>Cookies Policy</h1>
+  
+    <p>
+      This Cookies Policy explains how <strong>Belcc</strong> (“the Service”) uses cookies,
+      local storage, and similar technologies when you access or use the Service.
+    </p>
+  
+    <p>
+      This policy should be read together with the
+      <a href="privacy.html">Privacy Policy</a> and
+      <a href="conditions.html">Terms of Service</a>.
+    </p>
+  
+    <h4>1. What Are Cookies?</h4>
+    <p>
+      Cookies are small text files stored on your device by your browser when you visit a website.
+      They are commonly used to enable basic website functionality, remember preferences, and
+      improve user experience.
+    </p>
+    <p>
+      In addition to cookies, websites may use local storage or session storage, which store data
+      directly in your browser.
+    </p>
+  
+    <h4>2. How Belcc Uses Cookies and Local Storage</h4>
+    <p>
+      Belcc uses minimal storage mechanisms strictly necessary for the Service to function.
+    </p>
+  
+    <h4>Local Storage</h4>
+    <p>Belcc uses local storage in your browser to store:</p>
+    <ul>
+      <li>Recent search history, used to generate personalized recommendations (“Recommended for You”)</li>
+      <li>Selected currency preferences, used to maintain consistent price display</li>
+    </ul>
+    <p>
+      This data is stored only on your device and is not transmitted to Belcc’s servers.
+    </p>
+  
+    <h4>Session and Authentication Storage</h4>
+    <p>
+      To keep you logged in, Belcc uses session-based authentication mechanisms (such as tokens).
+      These allow your login session to persist when you refresh or return to the Service.
+    </p>
+    <p>
+      These mechanisms are required for account functionality and security.
+    </p>
+  
+    <h4>3. Third-Party Cookies</h4>
+    <p>
+      Belcc does not use advertising cookies, tracking cookies, or analytics cookies.
+    </p>
+    <p>
+      Belcc does not knowingly place third-party cookies on your device.
+    </p>
+    <p>
+      However, third-party services integrated into the Service may use their own cookies or
+      storage mechanisms when you interact with them, including:
+    </p>
+    <ul>
+      <li>Stripe, for payment processing</li>
+      <li>Third-party marketplaces such as AliExpress, eBay, and potentially Amazon</li>
+    </ul>
+    <p>
+      The use of cookies or similar technologies by these third parties is governed by their own
+      privacy and cookies policies.
+    </p>
+  
+    <h4>4. Managing Cookies and Storage</h4>
+    <p>
+      You have full control over cookies, local storage, and session data through your browser settings.
+    </p>
+    <ul>
+      <li>Clear local storage and cookies at any time</li>
+      <li>Disable cookies through your browser settings</li>
+      <li>Log out to invalidate active sessions</li>
+    </ul>
+    <p>
+      Please note that disabling cookies or clearing storage may affect certain features of the Service,
+      including login persistence, personalized recommendations, and currency preferences.
+    </p>
+  </main>
+  
+  <script src="config.js"></script> 
+  <script src="script.js"></script>
+ 
+  
+  <footer id="mainFooter">
+    <div class="footer-column">
+      <a href="yes.html" class="footer-link">Become an Advertiser</a>
+      <a href="contact.html" class="footer-link">Contact Us</a>
+      <a href="help.html" class="footer-link">Help</a>
+    </div>
+  
+    <div class="footer-column">
+      <a href="about.html" class="footer-link">About Us</a>
+      <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      <a href="conditions.html" class="footer-link">Terms and Conditions</a>
+    </div>
+  
+    <!-- Centered social buttons below (links left empty for now) -->
+    <div class="footer-social">
+      <a href="#" class="footer-link">Follow us on TikTok</a>
+      <a href="#" class="footer-link">Follow us on X</a>
+      <a href="#" class="footer-link">Follow us on IG</a>
+    </div>
+  
+    <div class="footer-bottom">
+      <a href="cookies.html" class="footer-link">Cookies</a>
+    </div>
+  </footer>
+  
+  
+  <script>
+        if (searchBtn) {
+      searchBtn.addEventListener("click", () => {
+        const q = searchInput.value.trim();
+        if (!q) return;
+        window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+      });
+    }
+    if (searchInput) {
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      console.log("ENTER pressed");
+
+      const q = searchInput.value.trim();
+      if (!q) return;
+      window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+    }
+  });
+}
+
+    // --- SUGGESTIONS CLICK ---
+    if (suggestionsDiv) {
+      suggestionsDiv.addEventListener("click", (e) => {
+        if (e.target.classList.contains("suggestion-item")) {
+          const query = e.target.dataset.query || e.target.textContent;
+          console.log("🧠 Suggestion clicked:", query);
+          if (searchInput) searchInput.value = query;
+          window.location.href = `index.html?query=${encodeURIComponent(query)}`;
+        }
+      });
+    }
+    // Read saved currency on page load
+    const currencySwitcher = document.getElementById("currencySwitcher");
+    const savedCurrency = localStorage.getItem("currency") || "USD";
+    currencySwitcher.value = savedCurrency;
+  
+    // Update localStorage when user changes currency
+    currencySwitcher.addEventListener("change", (e) => {
+      const newCurrency = e.target.value;
+      localStorage.setItem("currency", newCurrency);
+      console.log("Currency set to:", newCurrency);
+  
+      // If you have a function to refresh prices, call it here
+      if (typeof updatePrices === "function") {
+        updatePrices();
+      }
+    });
+  
+    // Optional: sync across tabs/pages instantly
+    window.addEventListener("storage", (event) => {
+      if (event.key === "currency") {
+        currencySwitcher.value = event.newValue;
+        if (typeof updatePrices === "function") {
+          updatePrices();
+        }
+      }
+    });
+  </script>
+  <script type="module">
+    import { supabase } from './supabaseclient.js'; // adjust the path if needed
+    
+    const loginBtn = document.getElementById("loginBtn");
+    const loginLink = document.getElementById("loginLink"); // optional, if you want to change href
+    
+    async function updateLoginButton() {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+    
+        if (error) {
+          console.error("Error fetching user:", error);
+          loginBtn.textContent = "Login";
+          return;
+        }
+    
+        if (data.user) {
+          console.log("✅ User is logged in:", data.user);
+          loginBtn.textContent = "Account";
+          // optional: set link to account page
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "true");
+        } else {
+          console.log("❌ User is not logged in.");
+          loginBtn.textContent = "Login";
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "false");
+        }
+      } catch (err) {
+        console.error("Unexpected error checking login:", err);
+        loginBtn.textContent = "Login";
+        localStorage.setItem("isLoggedIn", "false");
+      }
+    }
+    
+    // Run on page load
+    updateLoginButton();
+    
+    // Optional: update if login state changes in another tab
+    window.addEventListener("storage", (event) => {
+      if (event.key === "isLoggedIn") {
+        updateLoginButton();
+      }
+    });
+    document.getElementById("favoritesBtn").addEventListener("click", () => {
+  window.location.href = "liked.html";
+});
+
+    </script>
+    
+  
+</body>
+
+
+</html>

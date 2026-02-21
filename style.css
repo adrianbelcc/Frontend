@@ -1,0 +1,1368 @@
+body { font-family: Arial, sans-serif; text-align: center; margin: 2rem; }
+input { padding: 8px; width: 250px; }
+button { padding: 8px 16px; margin-left: 5px; cursor: pointer; }
+#results { margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.product { border: 1px solid #ccc; border-radius: 10px; padding: 10px; width: 250px; }
+.product img { width: 100%; border-radius: 8px; }
+/* === Left sidebar + Sort By section === */
+/* --- Layout fix for sidebar + main area --- */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  
+  #container {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - 70px); /* header height */
+  }
+  
+  :root { --header-h: 70px; } /* adjust if header height differs */
+/* === HEADER BASE === */
+#mainHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background-color: rgba(238, 113, 29);
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  height: 60px;
+  border-radius: 8px;
+}
+
+/* Search container */
+.search-container {
+  display: inline-flex;
+  align-items: center;
+  background: white;
+  border-radius: 6px;
+  padding: 5px;
+  width: 100%;
+  max-width: 350px;
+}
+
+#search {
+  padding: 8px 10px;
+  border: none;
+  outline: none;
+  width: 100%;
+  border-radius: 4px;
+}
+
+#searchBtn {
+  background-color: rgba(238, 113, 29);
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+#mainHeader {
+  height: auto;      /* allow it to grow */
+  padding-bottom: 12px;
+}
+/* DEFAULT (desktop) */
+.similar-scroll {
+  display: flex;
+  gap: 12px;
+}
+@media (max-width: 768px) {
+  #productContainer {
+    flex-direction: column !important;
+  }
+
+  #imagesSection,
+  #infoSection {
+    width: 100% !important;
+  }
+
+  #similarItemsSection {
+    order: 3;
+    margin-top: 20px;
+  }
+}
+
+/* MOBILE: force single-column list */
+@media (max-width: 600px) {
+  .similar-scroll {
+    display: flex !important;          /* horizontal row */
+    flex-direction: row !important;    /* left → right */
+    flex-wrap: nowrap !important;      /* NO wrapping! critical */
+    gap: 12px;
+    overflow-x: auto;                  /* scroll horizontally */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .similar-scroll > div {
+    flex: 0 0 80%;                     /* card width = 75% of viewport */
+    max-width: 80%;
+    scroll-snap-align: start;          /* optional: snap nicely */
+  }
+}
+
+
+
+
+/* === MOBILE LAYOUT (≤ 640px) === */
+/* Recommended Products responsive behavior */
+/* Tablet: two per row */
+/* Recommended products + similar items: always 2 per row on mobile */
+
+
+@media (max-width: 640px) {
+
+  /* Allow items to wrap to a new line */
+  #mainHeader {
+    flex-wrap: wrap;
+    height: auto;
+    padding-bottom: 10px;
+  }
+
+  /* Force ONLY the search bar to move to the next line */
+  .header-center {
+    width: 100%;
+    order: 2;        /* moves it below the top row */
+    margin-top: 10px;
+  }
+
+  /* Make the search bar full width */
+  .search-container {
+    width: 100%;
+  }
+}
+
+
+
+/* === SMALL PHONES (≤ 480px) === */
+
+
+  /* Sidebar */
+  #leftPanel {
+    flex: 0 0 250px;
+    background-color: #f5f5f5;
+    border-right: 2px solid #ddd;
+  
+    position: sticky;
+    top: 0;
+    margin-top: calc(var(--header-h) * -1);
+    padding-top: calc(var(--header-h) + 15px);
+  
+    height: 100vh;          /* full viewport height */
+    overflow-y: auto;       /* <-- enables vertical scrolling */
+    overflow-x: hidden;     /* optional: hide horizontal scroll */
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-left: 15px;
+    padding-right: 15px;
+    box-sizing: border-box;
+  
+    z-index: 2;
+  }
+  
+  
+  
+  /* Main content takes the rest of the space */
+  #mainContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-y: auto;       /* scrollable */
+    min-height: calc(100vh - 70px); /* space for header */
+    box-sizing: border-box;
+  }
+  
+  
+  
+  
+  /* Sort section styling */
+  /* === Slider Section Layout === */
+/* === Slider Section Layout (fixed version) === */
+/* === Sort Section (slightly longer) === */
+#sortSection {
+    width: 100%;
+    height: 25%; /* was 25%, slightly longer now */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    padding: 25px; /* a bit more space */
+    box-sizing: border-box;
+    margin-bottom: 6px;
+    margin-top: 0px;
+  }
+  
+  /* === New Filter Section === */
+  #filterSection {
+    width: 100%;
+    flex: 1;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  
+  #filterSection h2 {
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: #333;
+  }
+  
+  
+ /* Style all category titles */
+main h2 {
+    text-align: left;        /* align titles to the left */
+    margin-left: 5%;         /* optional: indent from left edge */
+    font-size: 1.6rem;       /* slightly larger */
+    font-weight: 600;
+    color: #333;
+    margin-top: 40px;        /* bigger gap above each title */
+    margin-bottom: 20px;     /* bigger gap below each title */
+  }
+  
+  /* Style all category containers */
+  main > div {
+    margin-bottom: 50px;     /* larger space after each category block */
+  }
+  
+  
+  #sortSliderWrapper {
+    margin: 10px 0;
+  }
+  
+  #defaultBtn {
+    margin-top: 10px;
+    padding: 6px 12px;
+    cursor: pointer;
+    background-color: #eee;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+  }
+  
+  #defaultBtn:hover {
+    background-color: #ddd;
+  }
+  
+  
+  /* Relevance and Price above the slider */
+  #sortLabels {
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  
+  #sortLabels span {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #333;
+  }
+  
+  /* Slider itself */
+  #sortSlider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 80%;
+    height: 6px;
+    background: #ddd;
+    border-radius: 5px;
+    outline: none;
+    cursor: pointer;
+  }
+  
+  /* The draggable circle */
+  #sortSlider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #007bff;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  
+  #sortSlider::-webkit-slider-thumb:hover {
+    background: #0056b3;
+  }
+  
+  #sortSlider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #007bff;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  
+  #sortSlider::-moz-range-thumb:hover {
+    background: #0056b3;
+  }
+  /* === Product Preview Section === */
+/* REPLACE your existing #previewSection block with this */
+#previewSection {
+    width: 100%;
+    /* don't force flex growth — let it size to content */
+    flex: 0 0 auto;
+  
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+    position: relative;
+  
+    /* allow the preview to expand with content */
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  
+    /* optional: give a friendly minimum height */
+    min-height: 160px;
+  }
+  
+  
+  
+  #previewSection h2 {
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: #333;
+  }
+  
+  #previewImage {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+  
+  #previewNav {
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  #previewNav button {
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 4px 8px;
+    transition: background 0.2s;
+  }
+  
+  #previewNav button:hover {
+    background: #ddd;
+  }
+  
+  #previewText {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 10px;
+  }
+  body {
+    position: relative;
+  }
+  
+  #floatingPreview {
+    pointer-events: auto;
+  }
+  
+  #floatingPreviewImage {
+    pointer-events: none;
+  }
+ /* === Condition Section (styled to match Sort By + Preview) === */
+#conditionSection {
+    width: 100%;
+
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    padding: 10px;              /* smaller padding */
+    box-sizing: border-box;
+    text-align: center;
+    margin-top: 10px;           /* smaller gap after Sort By */
+    font-size: 0.9rem; 
+            /* slightly smaller text */
+  }
+  
+  #conditionSection h2 {
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: #333;
+    font-weight: 600;
+  }
+  
+  #conditionButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: center;
+  }
+  
+  /* Buttons styled like Sort By / Preview controls */
+  .condition-btn {
+    width: 80%;
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #f9f9f9;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+  }
+  
+  .condition-btn:hover {
+    background: #e0e0e0;
+  }
+  
+  .condition-btn.active {
+    background-color: #007bff;
+    color: white;
+    font-weight: bold;
+  }
+  
+  
+  .conditionBtn:hover {
+    background: #e0e0e0;
+  }
+  
+  .conditionBtn.active {
+    background: #007bff;
+    color: white;
+    font-weight: bold;
+  }
+  .condition-btn.active {
+    background-color: #007bff; /* or whatever your main blue is */
+    color: white;
+  }
+  /* --- Sidebar section spacing fix --- */
+
+
+#conditionSection {
+  margin-bottom: 12px; /* add this to match sort spacing */
+}
+
+#previewSection {
+  margin-bottom: 0; /* no need for extra gap below */
+}
+/* HEADER STYLING */
+
+  
+  .logo {
+    height: 60px;
+    border-radius: 8px;
+  }
+  
+  .header-center {
+    flex: 1;
+    text-align: center;
+  }
+  
+  .search-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    background: white;
+    border-radius: 6px;
+    padding: 5px;
+  }
+  
+  
+  #search {
+    padding: 8px 10px;
+    border: none;
+    outline: none;
+    width:100%; 
+   max-width: 300px;
+    border-radius: 4px;
+  }
+  
+  #searchBtn {
+    background-color: rgba(238, 113, 29);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    margin-left: 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  
+  #searchBtn:hover {
+    background-color: #d66f12;
+  }
+  
+  #loginBtn {
+    background: white;
+    color: rgba(238, 113, 29);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  #loginBtn:hover {
+    background: #fff3e6;
+  }
+  
+  #suggestions {
+    position: absolute;
+    top: 42px;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    display: none;
+    z-index: 2000;
+    text-align: left;
+  }
+  /* Remove default spacing from body and all elements */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    text-align: center;
+  }
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    width: 100%;
+    background-color: white;
+  }
+  
+  /* Ensure header sits at very top with no gap */
+ 
+  
+  /* Prevent content from hiding under the fixed header */
+  #container {
+    margin-top: 0px; /* adjust based on your actual header height */
+  }
+  
+  
+  /* Remove any top margins from first element inside header */
+  #mainHeader *:first-child {
+    margin-top: 0 !important;
+  }
+  #suggestions,
+#suggestions div {
+  color: black;
+}
+/* Tooltip wrapper */
+#favoritesBtn {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 24px;
+  margin-right: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+#favoritesBtn:hover {
+  transform: scale(1.1);
+  color: #fff3e6;
+}
+
+  #loginBtn {
+    background-color: white;
+    color: rgba(238, 113, 29); /* your orange header color */
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  
+  #loginBtn:hover {
+    transform: scale(1.1);          /* enlarge on hover */
+    background-color: #fceee0;      /* lighter background */
+    color: rgba(238, 113, 29);      /* keep orange text */
+  }
+/* Header layout */
+
+  
+  /* Logo */
+  #logo {
+    height: 50px;           /* make logo larger */
+    width: auto;
+  }
+  
+  /* Right section (heart + login) */
+  .header-right {
+    display: flex;
+    align-items: center;    /* vertically aligns heart + login */
+    gap: 10px;              /* space between heart and login */
+  }
+  #favoritesBtn {
+    font-size: 28px;       /* slightly larger heart */
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+  
+  #loginBtn {
+    padding: 8px 16px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: none;
+    background-color: white;
+    color: rgba(238, 113, 29);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  #suggestedSearches {
+    background-color: #f5f5f5; /* light gray */
+    padding: 15px 20px;
+    z-index: 900; 
+    position: relative;
+  }
+  
+  #suggestedContainer {
+    display: flex;
+    justify-content: center; /* evenly distribute items */
+    align-items: center;
+    flex-wrap: wrap; /* wrap if too many items */
+    gap: 0px;
+  }
+  
+/* Suggested items look like plain text */
+.suggested-item {
+    background: none;        
+    border: none;            
+    padding: 0 8px;          
+    margin: 0;               
+    cursor: pointer;         
+    color: #007bff;          
+    font-weight: 500;
+    transition: transform 0.2s ease;
+    display: inline-block;   
+    position: relative;      /* ✅ important for ::after line */
+}
+  
+  /* Expand slightly on hover */
+.suggested-item:hover {
+    transform: scale(1.1);
+    text-decoration: underline; 
+}
+  
+
+  #suggestedSearches {
+    display: none;
+    background-color: #f5f5f5;
+    padding: 0px;
+    text-align: center;
+    margin-top: 30px;
+    
+  }
+
+  #suggestedSearches {
+    display: none; /* keep hidden initially */
+    background-color: #f5f5f5;
+    text-align: center;
+    padding: 10px 0;
+    margin-bottom: 0; /* remove extra bottom space */
+  }
+  #suggestedContainer {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .suggested-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 60%; /* line height relative to text */
+    background-color: #888;
+  } 
+  /* Add vertical line between items, except last one */
+.suggested-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -50%;                 /* line on the right edge of item */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 60%;              
+    background-color: #888;   /* color of the line */
+}
+#suggestedSearches {
+    border: none;       /* remove any border */
+    box-shadow: none;   /* remove shadow if any */
+}
+#mainFooter {
+    width: 100%;
+    background-color: #333;
+    color: white;
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    box-sizing: border-box;
+    padding-left: 20%;
+    padding-right: 20%;
+    /* remove position: fixed / sticky */
+  }
+  
+  .footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;                   /* spacing between links vertically */
+  }
+  
+  .footer-link {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+  
+  .footer-link:hover {
+    color: #ff8c42;              /* slightly lighter/orange-ish on hover */
+    transform: scale(1.05);
+  }
+  
+  .footer-social {
+    margin-top: 50px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* center horizontally */
+    margin-top: 30px;      /* space below main columns */
+    gap: 12px;             /* spacing between social links */
+  }
+  
+  .footer-social .footer-link {
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+  
+  .footer-social .footer-link:hover {
+    color: #ff8c42;
+    transform: scale(1.05);
+  }
+  .footer-bottom {
+    width: 100%;
+    margin-top: 30px;           /* space above cookies */
+    display: flex;
+    justify-content: flex-start; /* aligns left */
+    padding-left: 10%;         /* same as main footer */
+}
+
+.footer-bottom .footer-link {
+    font-weight: 500;           /* match main footer buttons */
+    color: white;               /* match main buttons */
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-bottom .footer-link:hover {
+    color: #ff8c42;             /* same hover color */
+    transform: scale(1.05);     /* same hover scale */
+}
+
+#loadingDots {
+    display: inline-block;       /* keep it inline with the button/input */
+    width: 20px;                 /* reserve a fixed width so it doesn't push layout */
+    text-align: center;          /* center the dots inside the box */
+    visibility: hidden;          /* hidden by default, still occupies space */
+    margin-left: 10px;           /* keep your spacing */
+  }
+  
+  /* When you start the dots in JS: */
+  #loadingDots.active {
+    visibility: visible;
+  }
+  
+  #loadMoreBtn {
+    display: block;
+    margin: 20px auto;       /* center horizontally */
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+  
+    width: 200px;            /* fixed width to avoid resizing */
+    text-align: center;      /* center the text */
+    white-space: nowrap;     /* prevent text wrapping */
+    font-family: inherit;
+  }
+  /* Target buttons inside .product */
+.product a,
+.product button {
+  transition: transform 0.2s ease; /* smooth scaling */
+}
+
+.product a:hover,
+.product button:hover {
+  transform: scale(1.05); /* slightly larger */
+}
+#topSection {
+    display: flex;
+    justify-content: center;
+    margin-top: 0px;   /* pushes section down */
+    margin-bottom: 0px;
+    width: 95%;
+    margin-left: auto;  /* centers horizontally */
+    margin-right: auto; /* centers horizontally */
+  }
+/* The scrollable category row */
+.scrollable-category {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: visible;
+    flex-wrap: nowrap;         /* critical: prevents wrapping */
+    gap: 12px;
+    scroll-behavior: smooth;
+    padding-bottom: 10px;
+  }
+  
+  /* Make sure no parent clips the overflow */
+  .scrollable-category,
+  .scrollable-category * {
+    min-width: 0;              /* avoids unexpected flex overflow clipping */
+  }
+  
+  /* Product cards inside scrollable rows must not stretch */
+  .scrollable-category .product {
+    flex: 0 0 auto;            /* fixed-size items, no grow/shrink */
+    width: 300px;              /* pick your card width */
+    max-width: none;           /* allow our chosen width to stand */
+  }
+  
+  /* Optional: nicer scrollbar */
+  .scrollable-category::-webkit-scrollbar { height: 8px; }
+  .scrollable-category::-webkit-scrollbar-thumb { background: #aaa; border-radius: 4px; }
+  
+  /* Base product card style */
+.product {
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* smooth animation */
+  }
+  
+  /* Hover animation */
+  .product:hover {
+    transform: translateY(6px) scale(1.01); /* lift + slight zoom */
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15); /* stronger shadow */
+  }
+  main h2 {
+    visibility: hidden;   /* invisible but still takes space */
+    opacity: 0;           /* fade effect */
+    transition: opacity 0.4s ease;
+  }
+  main h2.visible {
+    visibility: visible;
+    opacity: 1;
+  }
+  #quickCategories {
+    display: flex;
+    justify-content: space-around;   /* evenly spread across full width */
+    background: #f5f5f5;             /* same background color */
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+    padding-top: 75px;
+  }
+  
+  #quickCategories .quick-cat {
+    background: none;                /* remove button background */
+    border: none;                    /* remove border */
+    border-radius: 0;                /* no rounded corners */
+    padding: 0;                      /* no padding box */
+    cursor: pointer;
+    font-weight: 400;
+    font-size: 1rem;               /* bigger text */
+    color: #007bff;                  /* blue text */
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+  
+  #quickCategories .quick-cat:hover {
+    color: #0056b3;                  /* darker blue on hover */
+    transform: scale(1.05);          /* slight zoom on hover */
+  }
+  main h2:first-of-type {
+    margin-top: 20px;   /* was 40px, now tighter */
+  }
+  main h2 {
+    margin-top: 30px;   /* was 40px */
+    margin-bottom: 15px; /* was 20px */
+  }
+  .recommended-scroll {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    width: 100%;
+  }
+  .recommended-scroll .productone {
+    width: 100%;        /* let grid control width */
+    height: auto;
+  }
+  
+  
+  .affiliate-btn {
+    background-color: orange;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 12px 20px;
+    display: inline-block;
+    border-radius: 6px;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  
+  .affiliate-btn:hover {
+    transform: scale(1.1);       /* enlarges smoothly */
+    background-color: darkorange; /* slightly darker on hover */
+  }
+  .thumbnail {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    transition: transform 0.2s ease; /* smooth animation */
+  }
+  
+  .thumbnail:hover {
+    transform: scale(1.3); /* enlarge on hover */
+    border-color: orange;  /* optional highlight */
+  }
+/* Wrap the main image in a container */
+.main-image-container {
+  width: 400px;              /* fixed size */
+  height: 400px;
+  overflow: hidden;          /* hide overflow when zoomed */
+  position: relative;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+
+}
+#eSection {
+  position: relative;
+  overflow: hidden;   /* keeps zoom inside */
+}
+@media (max-width: 400px) {
+  #mainHeader {
+    flex-wrap: wrap; /* allow wrapping if needed */
+    height: auto;    /* let it grow */
+  }
+
+  /* Logo stays on top */
+  .header-left {
+    flex: 0 0 auto;
+    order: 1;
+    margin-bottom: 6px; /* small spacing below logo */
+  }
+
+  /* Search bar moves below logo */
+  .header-center {
+    width: 100%;       /* full width below logo */
+    order: 2;
+    margin-top: 0;     /* remove extra top margin */
+    flex-direction: row; /* keep search input + button inline */
+    justify-content: flex-start;
+  }
+
+  /* Currency + login below search bar */
+  .header-right {
+    width: 100%;      /* full width */
+    order: 3;
+    margin-top: 6px;  /* spacing from search bar */
+    justify-content: flex-start;
+  }
+
+  /* Make search input fill available space */
+  .search-container {
+    width: 100%;
+    display: flex;
+    gap: 4px;
+  }
+
+  .search-container input {
+    flex: 1 1 auto;
+    min-width: 0; /* allow shrinking */
+  }
+
+  .search-container button {
+    flex: 0 0 auto; /* stay normal size */
+  }
+}
+
+.main-image-container {
+  width: 400px;
+  height: 400px;
+  overflow: hidden;
+  position: relative;
+}
+
+#mainImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  transform-origin: center;
+}
+.suggestions-section {
+  background-color: #f0f0f0; /* grey background */
+  padding: 16px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+#suggestionList {
+  display: flex;               /* evenly spread items */
+  justify-content: space-around;
+  flex-wrap: wrap;             /* allow wrapping if needed */
+}
+
+.suggestion-item {
+  color: #007bff;              /* blue text */
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.suggestion-item:hover {
+  color: #0056b3;              /* darker blue on hover */
+  text-decoration: underline;  /* optional: underline on hover */
+}
+#imagesSection {
+  flex: 0 0 auto;
+  max-width: 420px;
+}
+.similar-items {
+  margin-top: 20px;
+  padding: 12px;
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  width: 100%;              /* fill right column */
+  box-sizing: border-box;
+}
+
+.similar-items h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* Scrollable grid */
+.similar-scroll {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  overflow-y: auto;
+  max-height: 600px;
+  padding-right: 8px;
+}
+
+.similar-scroll .productone {
+  min-height: 340px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  padding: 12px;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.similar-scroll .productone:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+
+/* Product cards */
+.similar-scroll .product {
+  flex: 0 0 calc(33.33% - 14px); /* three cards per row instead of two */
+  min-height: 320px;             /* slightly shorter than 360px */
+  width: 90%;                  /* narrower than 300px */
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  padding: 10px;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.similar-scroll .product:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+/* Optional: nicer scrollbar */
+.similar-scroll::-webkit-scrollbar { width: 8px; }
+.similar-scroll::-webkit-scrollbar-thumb { background: #aaa; border-radius: 4px; }
+/* Desktop / default */
+
+
+/* Recommended section container */
+/* Recommended section container */
+.recommended-items {
+  margin-top: 30px;
+  padding: 16px;
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Section title */
+.recommended-items h3 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  text-align: left;
+}
+
+/* Recommended products grid */
+.recommended-scroll {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+/* Product cards */
+.recommended-scroll .productone {
+  width: 100%;   /* grid handles width */
+  height: auto;
+}
+
+@media (max-width: 550px) {
+  .recommended-scroll {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+}
+.productone {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-size: clamp(12px, 2.5vw, 14px);
+}
+.productone .product-image-box {
+  width: 100%;
+  aspect-ratio: 3 / 3.5;
+}
+
+.productone img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.productone p {
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.productone a,
+.productone button {
+  font-size: clamp(11px, 2.5vw, 13px);
+  padding: 0.45em 0.6em;
+  white-space: normal; /* IMPORTANT */
+  text-align: center;
+}
+@media (max-width: 400px) {
+
+  /* 🔤 Text shrinks more */
+  .productone {
+    font-size: clamp(10px, 3.2vw, 12px);
+  }
+
+  .productone p {
+    line-height: 1.25;
+  }
+
+  /* 🖼️ Images get shorter */
+  .productone .product-image-box {
+    aspect-ratio: 3 / 3.2;
+  }
+
+  /* 🔘 Buttons compress */
+  .productone a,
+  .productone button {
+    font-size: 10px;
+    padding: 0.35em 0.45em;
+    border-radius: 5px;
+  }
+
+  /* 🧡 Heart stays sane */
+  .productone .like-btn {
+    font-size: 1em;
+  }
+
+  /* 📦 Reduce card padding */
+  .productone {
+    padding: 6px;
+  }
+
+  /* 🧠 Titles don’t force height */
+  .productone p[style*="min-height"] {
+    min-height: unset !important;
+  }
+}
+
+
+
+
+
+
+#errorBox, #signup-error, #login-error {
+  display: block;         /* ensure it occupies space */
+  color: #b00020;         /* nice red */
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: 8px;        /* some spacing from input */
+  text-align: left;       /* align with input field */
+}
+
+.hidden {
+  display: none !important; /* JS toggles this */
+}
+/* ============================
+   FOOTER RESPONSIVE FIXES
+   NO HTML CHANGES
+   ============================ */
+
+/* ---------- ≤ 900px ---------- */
+@media (max-width: 900px) {
+  #mainFooter {
+    padding-left: 8%;
+    padding-right: 8%;
+  }
+
+  .footer-bottom {
+    padding-left: 0;
+    justify-content: center;
+  }
+}
+
+/* ---------- ≤ 600px ---------- */
+@media (max-width: 600px) {
+  #mainFooter {
+    padding: 30px 20px;
+    gap: 30px;
+  }
+
+  /* Force top links into 2 neat columns */
+  #mainFooter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 30px;
+  }
+
+  .footer-column {
+    align-items: flex-start;
+  }
+
+  /* Social links span full width */
+  .footer-social {
+    grid-column: 1 / -1;
+    margin-top: 10px;
+  }
+
+  /* Cookies centered */
+  .footer-bottom {
+    grid-column: 1 / -1;
+    justify-content: center;
+    margin-top: 10px;
+  }
+}
+
+/* ---------- ≤ 400px (AGGRESSIVE SHRINK MODE) ---------- */
+@media (max-width: 400px) {
+  #mainFooter {
+    grid-template-columns: 1fr;
+    padding: 25px 16px;
+    row-gap: 25px;
+  }
+
+  .footer-column,
+  .footer-social,
+  .footer-bottom {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Text shrink */
+  .footer-link {
+    font-size: 0.85em;
+  }
+
+  /* Reduce hover scaling so it doesn't break layout */
+  .footer-link:hover {
+    transform: scale(1.02);
+  }
+
+  /* Tighten social spacing */
+  .footer-social {
+    gap: 8px;
+  }
+}

@@ -1,0 +1,817 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ------------------------------- */
+/* HEADER SPACING FOR SMALL SCREENS */
+/* ------------------------------- */
+/* ------------------------------- */
+/* HERO PRODUCT SPACING ON SMALL SCREENS */
+/* ------------------------------- */
+@media (max-width: 520px) and (min-width: 200px) {
+  #hero-product {
+    margin-top: 100px !important; /* push the section down so header doesn't overlap */
+  }
+}
+
+
+    @media (max-width: 650px) {
+  /* Force exactly 2 columns */
+  #cheaper-products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* always 2 columns */
+    gap: 10px;
+    overflow-x: hidden; /* prevent horizontal scroll */
+  }
+}
+@media (max-width: 650px) {
+  #cheaper-products .product {
+    width: 100%;      /* take the column width */
+    min-width: 0;     /* critical: allows shrinking */
+    padding: 8px;     /* smaller padding for tight fit */
+    box-sizing: border-box;
+  }
+}
+@media (max-width: 650px) {
+  /* Ensure 2 columns and card shrinking */
+  #cheaper-products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* always 2 columns */
+    gap: 10px;
+    overflow-x: hidden; 
+  }
+
+  #cheaper-products .product {
+    width: 100%;
+    min-width: 0; /* critical for shrinking */
+    padding: 6px; /* reduce padding */
+    box-sizing: border-box;
+  }
+
+  /* Titles scale down */
+  #cheaper-products .product h3 {
+    font-size: 0.8em;
+    line-height: 1.2;
+    word-break: break-word;
+  }
+
+  /* Price scales down */
+  #cheaper-products .product-price {
+    font-size: 0.95em;
+  }
+
+  /* Image scales proportionally */
+  #cheaper-products .product-image-box {
+    aspect-ratio: 1 / 1.2;
+  }
+  #cheaper-products img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Buttons container scales */
+  #cheaper-products a,
+  #cheaper-products .like-btn {
+    padding: 4px 6px;       /* smaller padding */
+    font-size: 0.65em;      /* smaller font */
+    min-width: 0;           /* allows shrinking */
+    white-space: normal;    /* allow wrapping */
+    text-align: center;
+  }
+
+  /* Heart icon scales */
+  #cheaper-products .like-btn {
+    font-size: 1em;         /* shrinks from default 1.3em */
+  }
+}
+/* ------------------------------- */
+/* SHRINK BUTTONS FOR SMALL SCREENS */
+/* ------------------------------- */
+
+/* Stage 1: Below 650px - shrink all buttons moderately */
+
+
+/* Stage 2: Below 450px - shrink buttons even more */
+@media (max-width: 450px) {
+  #cheaper-products a,
+  #cheaper-products .like-btn {
+    padding: 3px 4px !important;       /* even smaller padding */
+    font-size: 0.6875em !important;    /* 25% smaller than stage 1 */
+  }
+
+  #cheaper-products .like-btn {
+    font-size: 0.85em !important;      /* make heart smaller */
+  }
+}
+/* ------------------------------- */
+/* OTHER PRODUCTS GRID RESPONSIVE */
+/* ------------------------------- */
+
+/* Stage 1: Below 770px - 2 products per row, shrink cards gradually */
+@media (max-width: 770px) {
+  #other-products {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important; /* always 2 columns */
+    gap: 10px !important;
+    overflow-x: hidden !important; /* prevent horizontal scroll */
+  }
+
+  #other-products .product {
+    width: 100% !important;
+    min-width: 0 !important;       /* allow shrinking */
+    padding: 6px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Shrink titles and prices */
+  #other-products .product h3 {
+    font-size: 0.8em !important;
+    line-height: 1.2 !important;
+    word-break: break-word !important;
+  }
+
+  #other-products .product-price {
+    font-size: 0.95em !important;
+  }
+
+  /* Shrink images */
+  #other-products .product-image-box {
+    aspect-ratio: 1 / 1.2 !important;
+  }
+
+  #other-products img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+
+  /* Shrink buttons and hearts */
+  #other-products a,
+  #other-products .like-btn {
+    padding: 4px 6px !important;
+    font-size: 0.85em !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  #other-products .like-btn {
+    font-size: 1em !important; /* smaller heart icon */
+  }
+}
+
+/* Stage 2: Below 400px - only 1 product per row, shrink everything more */
+@media (max-width: 470px) {
+  #other-products {
+    grid-template-columns: 1fr !important; /* 1 product per row */
+  }
+
+  #other-products .product {
+    padding: 4px !important;
+  }
+
+  /* Shrink titles and prices further */
+  #other-products .product h3 {
+    font-size: 0.7em !important;
+  }
+
+  #other-products .product-price {
+    font-size: 0.85em !important;
+  }
+
+  /* Buttons shrink further */
+  #other-products a,
+  #other-products .like-btn {
+    font-size: 0.4875em !important; /* 25% smaller than previous stage */
+    padding: 3px 4px !important;
+  }
+
+  #other-products .like-btn {
+    font-size: 0.75em !important; /* heart smaller */
+  }
+}
+/* ------------------------------- */
+/* BELOW 470PX - keep layout small, reset buttons to normal */
+/* ------------------------------- */
+@media (max-width: 470px) {
+  #other-products a,
+  #other-products .like-btn {
+    padding: 7px 14px !important;   /* normal padding */
+    font-size: 0.8em !important;    /* normal text size */
+    min-width: auto !important;     /* reset min-width */
+    white-space: nowrap !important; /* reset wrap */
+    text-align: center !important;  /* keep centered */
+  }
+
+  #other-products .like-btn {
+    font-size: 1.3em !important;    /* heart back to normal size */
+  }
+}
+
+/* =========================================================
+   HERO PRODUCT – MOBILE OVERRIDE
+   ---------------------------------------------------------
+   IMPORTANT NOTE FOR FUTURE MAINTAINERS:
+
+   The hero layout for this page is partially defined
+   via inline styles in JavaScript (display:flex, alignment).
+   Because inline styles override normal CSS rules,
+   we intentionally use !important here to force
+   responsive behavior on smaller screens.
+
+   This override is:
+   - Page-specific
+   - Limited to max-width: 800px
+   - Used ONLY to stack product info below the image
+
+   If the inline styles are ever removed from JS,
+   these !important rules should be revisited or removed.
+   ========================================================= */
+
+   @media (max-width: 800px) {
+  #hero-product {
+    flex-direction: column !important;   /* Force vertical layout on mobile */
+    align-items: center !important;      /* Center image + content horizontally */
+    text-align: left;                    /* Keep text readable (not centered) */
+  }
+
+  #hero-product img {
+    width: 100%;                         /* Responsive image width */
+    max-width: 320px;                    /* Prevent oversized image on tablets */
+    height: auto;                        /* Preserve aspect ratio */
+    margin: 0 auto 16px auto;            /* Center image and add spacing below */
+    display: block;                      /* Ensure margin auto works */
+  }
+}
+
+
+    /* Quick inline styling for suggestions */
+    #suggestions {
+      margin-top: 5px;
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      max-width: 300px;
+      display: none;
+      position: absolute;
+      z-index: 1000;
+    }
+    #loading-overlay {
+  width: 100%;
+  min-height: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.loader-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 50px;
+  border-radius: 16px;
+  background: #f9fbff;
+  border: 1px solid #e3eaf3;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.spinner {
+  width: 56px;
+  height: 56px;
+  border: 4px solid #cfe9ff;
+  border-top: 4px solid orange;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.loader-text {
+  font-size: 1.05em;
+  font-weight: 500;
+  color: #111;
+}
+
+.dots::after {
+  content: "";
+  animation: dots 1.4s infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dots {
+  0% { content: ""; }
+  33% { content: "."; }
+  66% { content: ".."; }
+  100% { content: "..."; }
+}
+
+    #suggestions div {
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #suggestions div:hover {
+      background: #e0e0e0;
+    }
+
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    #results {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🧭 HEADER -->
+  <header id="mainHeader">
+    <a href="main.html">
+        <img src="logo.jpg" alt="AliFinder Logo" class="logo" id="logo">
+      </a>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input id="search" type="text" placeholder="Search for a product" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+        
+
+        <div id="suggestions"></div>
+      </div>
+      <div id="loadingDots" style="display: inline-block; margin-left: 10px;"></div>
+    </div>
+
+    <div class="header-right">
+      <select id="currencySwitcher" style="
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-weight: 500;
+    margin-left: 10px;
+">
+  <option value="USD">$ USD</option>
+  <option value="EUR">€ EUR</option>
+  <option value="GBP">£ GBP</option>
+  <option value="PLN">zł PLN</option>
+</select>
+
+      <button id="favoritesBtn">🤍</button>
+      <a id="loginLink" href="account.html">
+        <button id="loginBtn">Login</button>
+      </a>
+      
+    </div>
+    
+  </header>
+<!-- CHEAPER ALTERNATIVES SECTION -->
+<div id="cheaper-alternatives" style="
+    width: 90%;
+    margin: 40px auto;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+">
+    <h2 style="margin-bottom: 20px; font-size: 1.5em;">
+        Cheaper Alternatives Found
+    </h2>
+
+    <!-- 🔄 LOADER (ADD THIS) -->
+    <div id="loading-overlay" style="display:none;">
+        <div class="loader-card">
+            <div class="spinner"></div>
+            <p class="loader-text">
+                Searching for better prices<span class="dots"></span>
+            </p>
+        </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div id="cheaper-products" class="products-grid"></div>
+    <div id="other-products-section" style="width: 90%; margin: 40px auto; padding: 20px; background: #fff; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.05);">
+        <h2 style="margin-bottom: 20px; font-size: 1.5em; ">Other Products That Didn’t Fully Match</h2>
+        <div id="other-products" class="products-grid"></div>
+    </div>
+    
+</div> <!-- ✅ CLOSE cheaper-alternatives HERE -->
+
+
+<script src="config.js"></script> 
+
+
+<script type="module" src="cheaper.js"></script>
+
+  <script src="script.js"></script>
+ 
+  
+  <footer id="mainFooter">
+    <div class="footer-column">
+      <a href="yes.html" class="footer-link">Become an Advertiser</a>
+      <a href="contact.html" class="footer-link">Contact Us</a>
+      <a href="help.html" class="footer-link">Help</a>
+    </div>
+  
+    <div class="footer-column">
+      <a href="about.html" class="footer-link">About Us</a>
+      <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      <a href="conditions.html" class="footer-link">Terms and Conditions</a>
+    </div>
+  
+    <!-- Centered social buttons below (links left empty for now) -->
+    <div class="footer-social">
+      <a href="#" class="footer-link">Follow us on TikTok</a>
+      <a href="#" class="footer-link">Follow us on X</a>
+      <a href="#" class="footer-link">Follow us on IG</a>
+    </div>
+  
+    <div class="footer-bottom">
+      <a href="cookies.html" class="footer-link">Cookies</a>
+    </div>
+  </footer>
+  
+
+  <script type="module">
+    import { supabase } from './supabaseclient.js'; // import Supabase
+    function getSupabasePublicImage(path) {
+  if (!path) return null;
+  if (path.startsWith("http")) return path; // already a URL
+
+  const { data } = supabase
+    .storage
+    .from("product-images") // 🔹 your bucket name
+    .getPublicUrl(path);
+
+  return data?.publicUrl || null;
+}
+
+    // 1️⃣ Global conversion rates
+    window.conversionRates = {};
+    const currencySymbols = { USD: "$", EUR: "€", GBP: "£", PLN: "zł" };
+  
+    // 2️⃣ Function to get current currency
+    function getCurrentCurrency() {
+      return (localStorage.getItem("currency") || "USD").toUpperCase();
+    }
+  
+    // 3️⃣ Function to update all prices
+    function updateAllProductPrices() {
+      const currentCurrency = getCurrentCurrency();
+      const rate = window.conversionRates[currentCurrency] || 1;
+      const symbol = currencySymbols[currentCurrency] || "";
+      document.querySelectorAll(".product-price").forEach(el => {
+        const base = parseFloat(el.dataset.basePrice) || 0;
+        const converted = (base * rate).toFixed(2);
+        el.textContent = `${symbol}${converted}`;
+      });
+    }
+  
+    // 4️⃣ Global updatePrices function
+    window.updatePrices = function () {
+      console.log("🔄 Updating prices for currency:", getCurrentCurrency());
+      updateAllProductPrices();
+    };
+  
+    // 5️⃣ Fetch rates from Supabase
+    async function fetchCurrencyRates() {
+      const { data, error } = await supabase.from('currency_rates').select('*');
+      if (error) {
+        console.error("Error fetching currency rates:", error);
+        return;
+      }
+      data.forEach(rate => {
+        window.conversionRates[rate.code] = parseFloat(rate.rate_to_usd);
+      });
+      console.log("💱 Currency rates loaded:", window.conversionRates);
+  
+      // ✅ Update prices now that rates are loaded
+      window.updatePrices();
+    }
+  
+    fetchCurrencyRates();
+
+const currencySwitcher = document.getElementById("currencySwitcher");
+currencySwitcher.value = savedCurrency;
+
+currencySwitcher.addEventListener("change", (e) => {
+  const newCurrency = e.target.value;
+  localStorage.setItem("currency", newCurrency);
+  console.log("💱 Currency changed to:", newCurrency);
+  window.updatePrices();
+});
+
+window.addEventListener("storage", (event) => {
+  if (event.key === "currency") {
+    currencySwitcher.value = event.newValue;
+    console.log("💱 Currency changed in another tab:", event.newValue);
+    window.updatePrices();
+  }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const productJSON = localStorage.getItem("selectedProduct");
+  if (!productJSON) return;
+
+  const product = JSON.parse(productJSON);
+
+  // HERO CONTAINER
+  const hero = document.createElement("div");
+  hero.id = "hero-product";
+  Object.assign(hero.style, {
+    display: "flex",
+    gap: "24px",
+    alignItems: "center",
+    width: "90%",
+    margin: "40px auto",
+    padding: "20px",
+    background: "#fff",
+    borderRadius: "16px",
+    boxShadow: "0 10px 30px rgba(0,0,0,0.08)",
+  });
+
+  // IMAGE
+  const img = document.createElement("img");
+  const imagesArray = product.product_images || product.images || [product.img];
+  let rawSrc = imagesArray[0];
+
+  if (product.source?.toLowerCase() === "ebay" && imagesArray.length > 1) {
+    rawSrc = imagesArray[1];
+    console.info(`[IMAGE SWITCH] Using second eBay image: ${rawSrc}`);
+  }
+
+  img.src = rawSrc;
+  img.alt = product.title;
+  Object.assign(img.style, {
+    width: "300px",
+    height: "300px",
+    objectFit: "cover",
+    borderRadius: "12px",
+  });
+
+  img.onerror = () => {
+    const fallback = getSupabasePublicImage(rawSrc);
+    if (fallback) img.src = fallback;
+  };
+
+  // INFO CONTAINER
+  const info = document.createElement("div");
+  Object.assign(info.style, { flex: "1", textAlign: "left" });
+
+  // TITLE
+  const title = document.createElement("h1");
+  title.textContent = product.title;
+  title.style.fontSize = "1.4em";
+  title.style.marginBottom = "10px";
+
+  // PRICE
+  const price = document.createElement("div");
+  price.className = "product-price";
+  price.dataset.basePrice = parseFloat(product.price) || 0;
+  Object.assign(price.style, {
+    fontSize: "1.25em",
+    fontWeight: "700",
+    color: "#0a7a3b",
+    background: "#e9f7ef",
+    display: "inline-block",
+    padding: "8px 14px",
+    borderRadius: "999px",
+    margin: "8px 0 12px 0",
+  });
+
+  // META (source + condition)
+  const meta = document.createElement("p");
+  meta.style.color = "#666";
+  meta.style.fontSize = "0.9em";
+  meta.textContent = `${product.source} • ${product.condition}`;
+
+  // RATING
+  const ratingEl = document.createElement("div");
+  Object.assign(ratingEl.style, { fontSize: "1.2em", color: "#ffb400", margin: "10px 0" });
+  const rating = Number(product.rating);
+  if (rating > 0) {
+    const full = Math.floor(rating);
+    const half = rating % 1 >= 0.5;
+    let stars = "★".repeat(full) + (half ? "☆" : "") + "✩".repeat(5 - full - (half ? 1 : 0));
+    ratingEl.textContent = stars;
+  }
+
+  // BUTTONS WRAPPER
+  const linkWrapper = document.createElement("div");
+  Object.assign(linkWrapper.style, { display: "flex", alignItems: "center", gap: "8px", marginTop: "14px" });
+
+  // VIEW ON SITE
+  const link = document.createElement("a");
+  link.href = product.detailUrl;
+  link.target = "_blank";
+  link.textContent = "🔗 View on site";
+  Object.assign(link.style, {
+    display: "inline-block",
+    padding: "10px 18px",
+    background: "orange",
+    color: "white",
+    textDecoration: "none",
+    borderRadius: "10px",
+    fontWeight: "600",
+  });
+
+  // HEART BUTTON
+// HEART BUTTON
+const heartBtn = document.createElement("button");
+heartBtn.textContent = "🧡"; // empty heart initially
+Object.assign(heartBtn.style, {
+  fontSize: "1.4em",
+  padding: "0",          // remove padding so no extra box
+  border: "none",
+  borderRadius: "0",     // remove rounded background
+  cursor: "pointer",
+  background: "transparent", // remove any background
+  color: "orange",           // heart itself is orange
+  lineHeight: "1"            // align vertically with button text
+});
+
+
+  heartBtn.addEventListener("click", async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return alert("You must be logged in to add favorites.");
+    try {
+      await supabase.from("liked_products").insert([{
+        user_id: user.id,
+        title: product.title,
+        price: product.price,
+        img: product.img,
+        detailedURL: product.detailUrl,
+        description: product.description,
+        source: product.source,
+        rating: product.rating,
+        condition: product.condition,
+        imaged: imagesArray
+      }]);
+      heartBtn.textContent = "💖";
+      console.info(`[FAVORITE] Added "${product.title}"`);
+    } catch (err) {
+      console.error(err);
+      alert("Failed to add favorite.");
+    }
+  });
+
+  // APPEND BUTTONS
+  linkWrapper.appendChild(link);
+  linkWrapper.appendChild(heartBtn);
+
+  // APPEND ALL INFO
+  info.appendChild(title);
+  info.appendChild(price);
+  info.appendChild(meta);
+  info.appendChild(ratingEl);
+  info.appendChild(linkWrapper);
+
+  // APPEND TO HERO
+  hero.appendChild(img);
+  hero.appendChild(info);
+
+  // INSERT INTO PAGE
+  document.getElementById("mainHeader").insertAdjacentElement("afterend", hero);
+});
+
+  
+  </script>
+  
+    
+  
+  <script>
+        if (searchBtn) {
+      searchBtn.addEventListener("click", () => {
+        const q = searchInput.value.trim();
+        if (!q) return;
+        window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+      });
+    }
+    if (searchInput) {
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      console.log("ENTER pressed");
+
+      const q = searchInput.value.trim();
+      if (!q) return;
+      window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+    }
+  });
+}
+
+    // --- SUGGESTIONS CLICK ---
+    if (suggestionsDiv) {
+      suggestionsDiv.addEventListener("click", (e) => {
+        if (e.target.classList.contains("suggestion-item")) {
+          const query = e.target.dataset.query || e.target.textContent;
+          console.log("🧠 Suggestion clicked:", query);
+          if (searchInput) searchInput.value = query;
+          window.location.href = `index.html?query=${encodeURIComponent(query)}`;
+        }
+      });
+    }
+    // Read saved currency on page load
+    const currencySwitcher = document.getElementById("currencySwitcher");
+    const savedCurrency = localStorage.getItem("currency") || "USD";
+    currencySwitcher.value = savedCurrency;
+  
+    // Update localStorage when user changes currency
+    currencySwitcher.addEventListener("change", (e) => {
+      const newCurrency = e.target.value;
+      localStorage.setItem("currency", newCurrency);
+      console.log("Currency set to:", newCurrency);
+  
+      // If you have a function to refresh prices, call it here
+      if (typeof updatePrices === "function") {
+        updatePrices();
+      }
+    });
+  
+    // Optional: sync across tabs/pages instantly
+    window.addEventListener("storage", (event) => {
+      if (event.key === "currency") {
+        currencySwitcher.value = event.newValue;
+        if (typeof updatePrices === "function") {
+          updatePrices();
+        }
+      }
+    });
+  </script>
+  <script type="module">
+    import { supabase } from './supabaseclient.js'; // adjust the path if needed
+    
+    const loginBtn = document.getElementById("loginBtn");
+    const loginLink = document.getElementById("loginLink"); // optional, if you want to change href
+    
+    async function updateLoginButton() {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+    
+        if (error) {
+          console.error("Error fetching user:", error);
+          loginBtn.textContent = "Login";
+          return;
+        }
+    
+        if (data.user) {
+          console.log("✅ User is logged in:", data.user);
+          loginBtn.textContent = "Account";
+          // optional: set link to account page
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "true");
+        } else {
+          console.log("❌ User is not logged in.");
+          loginBtn.textContent = "Login";
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "false");
+        }
+      } catch (err) {
+        console.error("Unexpected error checking login:", err);
+        loginBtn.textContent = "Login";
+        localStorage.setItem("isLoggedIn", "false");
+      }
+    }
+    
+    // Run on page load
+    updateLoginButton();
+    
+    // Optional: update if login state changes in another tab
+    window.addEventListener("storage", (event) => {
+      if (event.key === "isLoggedIn") {
+        updateLoginButton();
+      }
+    });
+    document.getElementById("favoritesBtn").addEventListener("click", () => {
+  window.location.href = "liked.html";
+});
+
+    </script>
+    
+  
+</body>
+
+
+</html>
+

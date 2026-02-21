@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promote Your Product</title>
+  <script src="https://js.stripe.com/v3/"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom colors based on your brand */
+    .brand-orange { background-color: #f97316; } /* orange button */
+    .brand-orange-hover:hover { background-color: #ea580c; }
+    .brand-lightblue { background-color: #dbeafe; } /* light blue card */
+    .brand-darkblue { color: #1e3a8a; } /* dark blue text */
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center">
+  <div class="max-w-4xl w-full px-4">
+    <h1 class="text-3xl font-bold text-center mb-8 brand-darkblue">Promote Your Product</h1>
+    <p
+  id="promotionStatus"
+  class="hidden text-center text-lg font-semibold brand-darkblue mb-6"
+></p>
+
+<div
+id="promotionOptions"
+class="grid grid-cols-1 md:grid-cols-2 gap-6"
+>
+
+      <!-- 7-Day Promotion Box -->
+      <div class="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center hover:shadow-2xl transition-shadow duration-300 border-t-4 border-orange-500">
+        <h2 class="text-xl font-semibold mb-4 brand-darkblue">7-Day Promotion</h2>
+        <p class="text-gray-600 mb-4 text-center">Promote your product for 7 days and increase its visibility.</p>
+        <span class="text-3xl font-bold mb-6 brand-darkblue">$1</span>
+        <button id="payButton" class="brand-orange brand-orange-hover text-white font-semibold py-2 px-6 rounded-xl transition-colors duration-300">
+          Pay $1
+        </button>
+      </div>
+
+      <!-- 30-Day Promotion Box -->
+      <div class="bg-brand-lightblue shadow-lg rounded-2xl p-6 flex flex-col items-center hover:shadow-2xl transition-shadow duration-300 border-t-4 border-orange-500">
+        <h2 class="text-xl font-semibold mb-4 brand-darkblue">30-Day Promotion</h2>
+        <p class="brand-darkblue mb-4 text-center">Boost your product visibility for a full month and attract more customers.</p>
+        <span class="text-3xl font-bold mb-6 brand-darkblue">$3</span>
+        <button id="payButton2" class="brand-orange brand-orange-hover text-white font-semibold py-2 px-6 rounded-xl transition-colors duration-300">
+          Pay $3
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stripe + Supabase Scripts -->
+  <script src="config.js"></script> 
+  <script type="module">
+    import { supabase } from './supabaseclient.js';
+
+    const stripe = Stripe('pk_live_51NxWSZKtW3LO88braqhdRJzAdiZ8B2VD6RGXvnlrUJnwvEgihugsigk7VB4khOEayTJmYnK87UB41pxvtOZ5nfQ100kZJmHw3O');
+    async function checkIfProductIsPromoted(productId) {
+  const { data, error } = await supabase
+    .from("pro_products")
+    .select("is_promoted, promoted_until")
+    .eq("id", productId)
+    .single();
+
+  if (error) {
+    console.error("❌ Failed to check promotion status:", error);
+    return;
+  }
+
+  if (data?.is_promoted && data.promoted_until) {
+    const promotedUntil = new Date(data.promoted_until);
+    const now = new Date();
+
+    if (promotedUntil > now) {
+      // Hide promotion boxes
+      document
+        .getElementById("promotionOptions")
+        .classList.add("hidden");
+
+      // Show message
+      const statusEl = document.getElementById("promotionStatus");
+      statusEl.textContent =
+        `🚀 This product is already promoted until ${promotedUntil.toLocaleDateString()}`;
+      statusEl.classList.remove("hidden");
+    }
+  }
+}
+
+    async function createCheckoutSession(productId, userId, endpoint) {
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ productId, userId })
+        });
+        if (!response.ok) throw new Error(await response.text());
+        const sessionData = await response.json();
+        if (!sessionData.id) throw new Error("Session ID missing");
+        const { error } = await stripe.redirectToCheckout({ sessionId: sessionData.id });
+        if (error) console.error(error);
+      } catch (err) {
+        console.error("❌ Checkout failed:", err);
+      }
+    }
+
+    document.getElementById('payButton').addEventListener('click', async () => {
+      const productId = new URLSearchParams(window.location.search).get('productId');
+      if (!productId) return alert("Product ID not found");
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session?.user) return alert("You must be logged in");
+      await createCheckoutSession(productId, session.user.id,  `${API_BASE_URL}/create-checkout-session`);
+    });
+
+    document.getElementById('payButton2').addEventListener('click', async () => {
+      const productId = new URLSearchParams(window.location.search).get('productId');
+      if (!productId) return alert("Product ID not found");
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session?.user) return alert("You must be logged in");
+      await createCheckoutSession(productId, session.user.id,  `${API_BASE_URL}/create-checkout-session-30days`);
+    });
+    const productId = new URLSearchParams(window.location.search).get("productId");
+
+if (productId) {
+  checkIfProductIsPromoted(productId);
+}
+
+  </script>
+</body>
+</html>

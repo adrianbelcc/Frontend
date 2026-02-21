@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title></title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+      @media (max-width: 520px) {
+      #proAccountContainer
+   {
+    margin-top: 100px !important; /* original 40px + 50px = 90px */
+    margin-left:10px ;
+    margin-right:10px ;
+  }
+}
+    /* Quick inline styling for suggestions */
+    #suggestions {
+      margin-top: 5px;
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      max-width: 300px;
+      display: none;
+      position: absolute;
+      z-index: 1000;
+    }
+
+    #suggestions div {
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #suggestions div:hover {
+      background: #e0e0e0;
+    }
+
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    #results {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🧭 HEADER -->
+  <header id="mainHeader">
+    <div class="header-left">
+      <a href="main.html">
+        <img src="logo.jpg" alt="AliFinder Logo" class="logo" id="logo">
+      </a>
+      
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input id="search" type="text" placeholder="Search for a product" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+        
+
+        <div id="suggestions"></div>
+      </div>
+      <div id="loadingDots" style="display: inline-block; margin-left: 10px;"></div>
+    </div>
+
+    <div class="header-right">
+      <select id="currencySwitcher" style="
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-weight: 500;
+    margin-left: 10px;
+">
+  <option value="USD">$ USD</option>
+  <option value="EUR">€ EUR</option>
+  <option value="GBP">£ GBP</option>
+  <option value="PLN">zł PLN</option>
+</select>
+
+      <button id="favoritesBtn">🤍</button>
+      <a id="loginLink" href="account.html">
+        <button id="loginBtn">Login</button>
+      </a>
+      
+    
+  </header>
+
+  <div id="proAccountContainer" style="margin-top: 50px;"></div>
+
+
+  <script src="config.js"></script> 
+  <script type="module">
+  import { supabase } from './supabaseclient.js'; // adjust path if needed
+  
+  const container = document.getElementById('proAccountContainer');
+  
+  async function checkProAccount() {
+  // Safely get current session
+  const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+if (sessionError) {
+  console.error("Error fetching session:", sessionError);
+  container.innerHTML = "<p>Something went wrong. Please try again later.</p>";
+  return;
+}
+
+// WAIT until user is available
+const user = sessionData?.session?.user;
+if (!user) {
+  console.warn("⚠️ No user session detected. User must log in first.");
+  container.innerHTML = `
+    <div style="padding:50px; text-align:center;">
+      <p>You must be logged in to create a Pro account.</p>
+      <a href="account.html"><button>Log In</button></a>
+    </div>
+  `;
+  return;
+}
+
+console.log("✅ User session ready:", user);
+
+
+  if (!user) {
+    // User not logged in — show nice box with login button
+    container.innerHTML = `
+   <div style="
+  background-color: #cce5ff;
+  color: #003366;
+  padding: 60px 20px;
+  margin: 100px auto; /* Increased top and bottom space */
+  max-width: 600px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+">
+  <p>You have to be logged in to create a Pro account.</p>
+  <a href="account.html" style="
+    display: inline-block;
+    margin-top: 50px;
+    padding: 12px 30px;
+    background-color: #e6f2ff;
+    color: #003366;
+    font-weight: bold;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  "
+  onmouseover="this.style.backgroundColor='#b3d7ff'; this.style.transform='scale(1.05)';"
+  onmouseout="this.style.backgroundColor='#e6f2ff'; this.style.transform='scale(1)';"
+  >
+    Log In
+  </a>
+</div>
+
+    `;
+    return; // stop the function here
+  }
+
+  // …rest of your code for checking Pro account and showing form
+
+
+  
+    // Check if user already has a Pro account
+    const { data: proData, error: proError } = await supabase
+  .from('pro_accounts')
+  .select('*')
+  .eq('user_id', user.id)
+  .maybeSingle(); // <-- will return null if no row, instead of throwing
+
+if (proError) {
+  console.error("Error checking Pro account:", proError);
+  container.innerHTML = "<p>Something went wrong. Please try again later.</p>";
+  return;
+}
+
+if (proData) {
+  // User already has Pro
+  window.location.href = "create-product.html"; // redirect
+  return;
+}
+
+// Otherwise, user is logged in but doesn't have a Pro account yet
+
+  
+    // User is logged in but not Pro, show form in styled container
+   // Render the form once
+container.innerHTML = `
+<div style="
+  background-color: #e6f2ff;
+  color: #003366;
+  padding: 40px 20px;
+  margin: 60px auto;
+  max-width: 500px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+">
+  <h2 style="margin-bottom: 20px;">Create Your Pro Account</h2>
+  <form id="proForm" style="display:flex; flex-direction:column; align-items:flex-start; width:100%;">
+
+    <label for="promote" style="font-weight:bold; margin-bottom:5px;">What are you going to promote?</label>
+    <input type="text" id="promote" required style="padding:10px; width:100%; border-radius:8px; border:1px solid #003366; color:#003366; margin-bottom:20px;"/>
+
+    <label for="email" style="font-weight:bold; margin-bottom:5px;">Email for contact</label>
+    <input type="email" id="email" required style="padding:10px; width:100%; border-radius:8px; border:1px solid #003366; color:#003366; margin-bottom:20px;"/>
+
+    <label for="website" style="font-weight:bold; margin-bottom:5px;">Website or store link</label>
+    <input type="text" id="website" required style="padding:10px; width:100%; border-radius:8px; border:1px solid #003366; color:#003366; margin-bottom:20px;"/>
+
+    <label style="display:flex; align-items:center; gap:5px; width:100%; justify-content:flex-start; margin-bottom:20px;">
+      <input type="checkbox" id="terms" required />
+      <span style="color:#003366; cursor:pointer; transition: all 0.2s;">
+        I accept the 
+        <a href="ptc.html" target="_blank" style="
+          color:#003366;
+          text-decoration:none;
+          font-weight:bold;
+          transition: all 0.2s;
+        " 
+        onmouseover="this.style.textDecoration='underline'; this.style.transform='scale(1.05)';" 
+        onmouseout="this.style.textDecoration='none'; this.style.transform='scale(1)';">
+          Pro Account Terms and Conditions
+        </a>
+      </span>
+    </label>
+
+    <button type="submit" style="
+      padding:12px 25px;
+      background-color: #cce5ff;
+      color:#003366;
+      font-weight:bold;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      transition: background 0.2s;
+      align-self:center;
+    " onmouseover="this.style.backgroundColor='#b3d7ff'" onmouseout="this.style.backgroundColor='#cce5ff'">
+      Create New Account
+    </button>
+
+  </form>
+  <p id="proMessage" style="color:red; margin-top:10px;"></p>
+</div>
+`;
+
+// Attach submit listener immediately after rendering
+const form = document.getElementById('proForm');
+const message = document.getElementById('proMessage');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const promote = document.getElementById('promote').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const website = document.getElementById('website').value.trim();
+  const terms = document.getElementById('terms').checked;
+
+  if (!promote || !email || !website || !terms) {
+    message.textContent = "Please fill out all fields and accept terms.";
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from('pro_accounts')
+    .insert([
+      { user_id: user.id, promote, email, website, terms_accepted: terms }
+    ]);
+
+  if (error) {
+    console.error("Error creating Pro account:", error);
+    message.textContent = "Error creating account. Try again.";
+  } else {
+    console.log("✅ Pro account created:", data);
+    window.location.href = "create-product.html";
+  }
+});
+
+
+
+}
+
+  
+  
+  checkProAccount();
+  </script>
+  
+  
+  <script src="script.js"></script>
+
+  
+  <footer id="mainFooter">
+    <div class="footer-column">
+      <a href="yes.html" class="footer-link">Become an Advertiser</a>
+      <a href="contact.html" class="footer-link">Contact Us</a>
+      <a href="help.html" class="footer-link">Help</a>
+    </div>
+  
+    <div class="footer-column">
+      <a href="about.html" class="footer-link">About Us</a>
+      <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      <a href="conditions.html" class="footer-link">Terms and Conditions</a>
+    </div>
+  
+    <!-- Centered social buttons below (links left empty for now) -->
+    <div class="footer-social">
+      <a href="#" class="footer-link">Follow us on TikTok</a>
+      <a href="#" class="footer-link">Follow us on X</a>
+      <a href="#" class="footer-link">Follow us on IG</a>
+    </div>
+  
+    <div class="footer-bottom">
+      <a href="cookies.html" class="footer-link">Cookies</a>
+    </div>
+  </footer>
+  
+  
+  <script>
+    // Read saved currency on page load
+    const currencySwitcher = document.getElementById("currencySwitcher");
+    const savedCurrency = localStorage.getItem("currency") || "USD";
+    currencySwitcher.value = savedCurrency;
+  
+    // Update localStorage when user changes currency
+    currencySwitcher.addEventListener("change", (e) => {
+      const newCurrency = e.target.value;
+      localStorage.setItem("currency", newCurrency);
+      console.log("Currency set to:", newCurrency);
+  
+      // If you have a function to refresh prices, call it here
+      if (typeof updatePrices === "function") {
+        updatePrices();
+      }
+    });
+  
+    // Optional: sync across tabs/pages instantly
+    window.addEventListener("storage", (event) => {
+      if (event.key === "currency") {
+        currencySwitcher.value = event.newValue;
+        if (typeof updatePrices === "function") {
+          updatePrices();
+        }
+      }
+    });
+  </script>
+ <script type="module">
+  import { supabase } from './supabaseclient.js'; // adjust the path if needed
+  
+  const loginBtn = document.getElementById("loginBtn");
+  const loginLink = document.getElementById("loginLink"); // optional, if you want to change href
+  
+  async function updateLoginButton() {
+    try {
+      const { data, error } = await supabase.auth.getUser();
+  
+      if (error) {
+        console.error("Error fetching user:", error);
+        loginBtn.textContent = "Login";
+        return;
+      }
+  
+      if (data.user) {
+        console.log("✅ User is logged in:", data.user);
+        loginBtn.textContent = "Account";
+        // optional: set link to account page
+        if (loginLink) loginLink.href = "account.html";
+        localStorage.setItem("isLoggedIn", "true");
+      } else {
+        console.log("❌ User is not logged in.");
+        loginBtn.textContent = "Login";
+        if (loginLink) loginLink.href = "account.html";
+        localStorage.setItem("isLoggedIn", "false");
+      }
+    } catch (err) {
+      console.error("Unexpected error checking login:", err);
+      loginBtn.textContent = "Login";
+      localStorage.setItem("isLoggedIn", "false");
+    }
+  }
+  
+  // Run on page load
+  updateLoginButton();
+  
+  // Optional: update if login state changes in another tab
+  window.addEventListener("storage", (event) => {
+    if (event.key === "isLoggedIn") {
+      updateLoginButton();
+    }
+  });
+  document.getElementById("favoritesBtn").addEventListener("click", () => {
+  window.location.href = "liked.html";
+});
+
+  </script>
+  
+    <script>window.addEventListener("DOMContentLoaded", () => {
+      const searchInput = document.getElementById("search");
+      const searchBtn = document.getElementById("searchBtn");
+      const suggestionsDiv = document.getElementById("suggestions");
+    
+      const outBox = document.querySelector(".auth-wrap .auth-box"); // the "out box" wrapping account info
+      const searchHistoryBox = document.getElementById("searchHistoryBox");
+    
+      // --- SEARCH BUTTON ---
+      if (searchBtn) {
+        searchBtn.addEventListener("click", () => {
+          const q = searchInput.value.trim();
+          if (!q) return;
+          window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+        });
+      }
+    
+      // --- SUGGESTIONS CLICK ---
+      if (suggestionsDiv) {
+        suggestionsDiv.addEventListener("click", (e) => {
+          if (e.target.classList.contains("suggestion-item")) {
+            const query = e.target.dataset.query || e.target.textContent;
+            console.log("🧠 Suggestion clicked:", query);
+            if (searchInput) searchInput.value = query;
+            window.location.href = `index.html?query=${encodeURIComponent(query)}`;
+          }
+        });
+      }
+    
+     
+    });</script>
+  
+</body>
+
+
+</html>

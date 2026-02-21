@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    h1 {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  font-weight: 700;
+  font-size: 3rem;
+  text-align: center;
+  color: #1f2933;
+  margin-top: 60px;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+/* Decorative underline */
+h1::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, #6366f1, #3b82f6);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* Optional hover effect */
+h1:hover {
+  color: #3b82f6;
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
+
+      @media (max-width: 520px) {
+  h1  {
+    margin-top: 120px !important; /* original 40px + 50px = 90px */
+  }
+}
+    /* Quick inline styling for suggestions */
+    #suggestions {
+      margin-top: 5px;
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      max-width: 300px;
+      display: none;
+      position: absolute;
+      z-index: 1000;
+    }
+/* TERMS & CONDITIONS STYLING */
+/* Subheadings inside Terms sections */
+.terms-subtitle {
+  font-size: 1.1rem;
+  color: #1b75bc; /* light blue for subheadings */
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  position: relative;
+  padding-left: 10px;
+}
+
+.terms-subtitle::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #ff8c00; /* orange bullet for subheadings */
+  font-weight: bold;
+}
+
+.terms-section {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px 35px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  text-align: left;
+}
+
+.terms-title {
+  font-size: 1.6rem;
+  color: #0a2540; /* dark blue */
+  margin-bottom: 20px;
+  position: relative;
+  padding-left: 14px;
+}
+
+.terms-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 6px;
+  height: 70%;
+  background: #ff8c00; /* orange accent */
+  border-radius: 4px;
+}
+
+.terms-section p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.terms-section strong {
+  color: #1b75bc; /* light blue */
+  font-weight: 600;
+}
+
+    #suggestions div {
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #suggestions div:hover {
+      background: #e0e0e0;
+    }
+
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    #results {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🧭 HEADER -->
+  <header id="mainHeader">
+    <a href="main.html">
+        <img src="logo.jpg" alt="AliFinder Logo" class="logo" id="logo">
+      </a>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input id="search" type="text" placeholder="Search for a product" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+        
+
+        <div id="suggestions"></div>
+      </div>
+      <div id="loadingDots" style="display: inline-block; margin-left: 10px;"></div>
+    </div>
+
+    <div class="header-right">
+      <select id="currencySwitcher" style="
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-weight: 500;
+    margin-left: 10px;
+">
+  <option value="USD">$ USD</option>
+  <option value="EUR">€ EUR</option>
+  <option value="GBP">£ GBP</option>
+  <option value="PLN">zł PLN</option>
+</select>
+
+      <button id="favoritesBtn">🤍</button>
+      <a id="loginLink" href="account.html">
+        <button id="loginBtn">Login</button>
+      </a>
+      
+    </div>
+    
+  </header>
+  <h1>Terms And Conditions</h1>
+  <section class="terms-section">
+    <h2 class="terms-title">1. Acceptance of Terms</h2>
+  
+    <p>
+      By accessing or using this website and its related services, you agree to be bound by these Terms and
+      Conditions . These Terms apply to all users of
+      the Service, including visitors who browse the website without creating
+      an account and users who register an account.
+    </p>
+  
+    <p>
+      If you create an account, you will be required to explicitly accept these
+      Terms during the registration process. Such acceptance constitutes a
+      legally binding agreement between you and the operator of the Service.
+    </p>
+  
+    <p>
+      If you do not create an account, your access to and use of the Service
+      constitutes implied acceptance of these Terms. If you do not agree to
+      these Terms, you must not access or use the Service.
+    </p>
+  
+    <p>
+      These Terms govern your use of all features of the Service, including,
+      but not limited to, browsing products, viewing search results, using
+      personalization features, creating an account, saving favorites, and,
+      where applicable, adding products through a Pro account.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">2. Description of the Service</h2>
+  
+    <p>
+      The Service is an online product search and discovery platform designed
+      to help users find, compare, and explore products from multiple sources
+      in one place.
+    </p>
+  
+    <p>
+      The Service aggregates product information obtained through third-party
+      application programming interfaces (APIs), including currently
+      <strong>AliExpress</strong> and <strong>eBay</strong>. Product data
+      displayed through the Service may include, but is not limited to,
+      product names, images, prices, descriptions, and availability. Such
+      information is provided for informational and comparison purposes only
+      and may be incomplete, inaccurate, or outdated.
+    </p>
+  
+    <p>
+      The Service does not sell products, process payments, handle shipping,
+      or manage returns for third-party listings. Any purchase of products
+      displayed through the Service is completed on the respective
+      third-party marketplace, and the terms, conditions, and policies of that
+      marketplace apply to such transactions. The operator of the Service is
+      not a party to any transaction between users and third-party sellers.
+    </p>
+  
+    <p>
+      In addition to third-party marketplace listings, the Service allows
+      registered users with a <strong>Pro account</strong> to create, manage,
+      and promote their own product listings. User-generated product listings
+      are the sole responsibility of the user who created them. The Service
+      does not guarantee the accuracy, legality, or quality of user-submitted
+      content and reserves the right to remove or modify such content at its
+      discretion.
+    </p>
+  
+    <p>
+      The Service may include features such as product personalization,
+      favorites, search history, and recommendations to improve user
+      experience. The availability and functionality of the Service may change
+      over time, and the operator reserves the right to modify, suspend, or
+      discontinue any part of the Service at any time.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">3. Age Restrictions</h2>
+  
+    <p>
+      The Service is intended for use by individuals who are at least
+      <strong>thirteen (13) years of age</strong>. By accessing or using the
+      Service, you represent and warrant that you meet the minimum age
+      requirement.
+    </p>
+  
+    <p>
+      If you are under the age of thirteen (13), you may not use the Service,
+      create an account, or provide any personal information. In jurisdictions
+      where the minimum age for consent is higher, that age applies.
+    </p>
+  
+    <p>
+      Parents or legal guardians are responsible for the activities of minors
+      under their supervision. If it comes to the operator’s attention that a
+      user is underage and has provided personal information in violation of
+      these Terms, the operator reserves the right to terminate the account
+      and delete any associated information.
+    </p>
+  
+    <p>
+      By using the Service, you acknowledge and agree that the operator has
+      the right to enforce this age restriction and that failure to meet the
+      minimum age requirement may result in removal from the Service.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">4. User Accounts</h2>
+  
+    <p>
+      To access certain features of the Service, including saving favorites,
+      using personalization features, and adding products through a
+      <strong>Pro account</strong>, users must create a personal account. By
+      creating an account, you agree to provide accurate, current, and complete
+      information, including your full name, username, email address, password,
+      and date of birth. You must also explicitly accept these Terms of Service
+      during account registration.
+    </p>
+  
+    <h3 class="terms-subtitle">Account Security</h3>
+    <p>
+      You are responsible for maintaining the confidentiality of your account
+      credentials and for all activity that occurs under your account. You
+      agree to notify the operator immediately of any unauthorized use of your
+      account or any other security breach. The operator is not responsible
+      for any loss or damage arising from your failure to comply with these
+      obligations.
+    </p>
+  
+    <h3 class="terms-subtitle">Account Deletion</h3>
+    <p>
+      Users may delete their accounts at any time. Deletion of your account
+      will immediately remove all information associated with the account from
+      the Service, except for any data stored in your browser’s local storage,
+      which remains accessible only by you and your browser. Deleting a
+      standard account will also result in the deletion of any associated Pro
+      account.
+    </p>
+  
+    <h3 class="terms-subtitle">Pro Accounts</h3>
+    <p>
+      Users who register for a <strong>Pro account</strong> must agree to the
+      separate Terms and Conditions for Pro accounts. During registration, Pro
+      users must also provide information regarding the products or services
+      they intend to promote. Pro users are responsible for ensuring that all
+      user-generated content and product listings comply with these Terms, the
+      Pro Terms, and applicable law. The operator reserves the right to remove
+      or modify any user-generated content that violates the Terms or the Pro
+      Terms.
+    </p>
+  
+    <h3 class="terms-subtitle">Suspension and Termination</h3>
+    <p>
+      The operator reserves the right to suspend or terminate any account,
+      including Pro accounts, for violations of these Terms, the Pro Terms, or
+      for other misuse of the Service. Suspension or termination may occur at
+      the operator’s discretion and without prior notice.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">5. Favorites, Search History, and Personalization</h2>
+  
+    <p>
+      The Service provides features to enhance the user experience, including
+      the ability to save favorite products, track recent searches, and
+      personalize content recommendations.
+    </p>
+  
+    <h3 class="terms-subtitle">Favorites</h3>
+    <p>
+      Users may add products to their <strong>Favorites</strong>, which are
+      stored in the Service’s database. Users can view and manage their
+      Favorites on the Liked Products page and may remove items from their
+      Favorites at any time. Favorites are tied to the user account and are
+      deleted when the associated account is deleted.
+    </p>
+  
+    <h3 class="terms-subtitle">Search History</h3>
+    <p>
+      Recent search activity is stored locally in the user’s browser to support
+      personalization features. The Service uses this search history to
+      generate product recommendations, including in sections such as
+      <em>“Recommended For You”</em> on the main page and individual product
+      pages. The number of searches retained is limited and may vary depending
+      on browser storage capacity. Search history is deleted automatically when
+      a user clears their browser data or deletes their account.
+    </p>
+  
+    <h3 class="terms-subtitle">User Preferences</h3>
+    <p>
+      User preferences, including currency selection, are stored locally in the
+      browser and are used to provide a consistent experience across sessions.
+      These preferences are maintained only on the user’s device and are not
+      shared with third parties.
+    </p>
+  
+    <h3 class="terms-subtitle">Use of Stored Data</h3>
+    <p>
+      Data stored for Favorites, search history, and preferences is used
+      exclusively to operate the Service, provide personalized recommendations,
+      and improve the user experience. This data is not sold, shared, or
+      otherwise made available to third parties.
+    </p>
+  
+    <h3 class="terms-subtitle">Retention and Deletion</h3>
+    <p>
+      All user-associated data stored on the backend, including Favorites, is
+      deleted immediately upon account deletion. Data stored locally in the
+      browser may persist until cleared by the user, but is otherwise
+      inaccessible to any third party.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">6. Third-Party Services and Links</h2>
+  
+    <p>
+      The Service aggregates product information from third-party marketplaces,
+      including currently AliExpress and eBay. In the future, additional
+      marketplaces, such as Amazon, may be integrated. All product data,
+      including prices, descriptions, images, and availability, is obtained
+      through third-party APIs and is provided for informational and comparison
+      purposes only.
+    </p>
+  
+    <h3 class="terms-subtitle">Third-Party Links</h3>
+    <p>
+      The Service may include clickable links to third-party websites. By using
+      these links, you acknowledge and agree that you access and interact with
+      third-party websites at your own risk. The operator of the Service is not
+      responsible for any content, products, services, or policies of
+      third-party websites.
+    </p>
+  
+    <h3 class="terms-subtitle">Accuracy of Product Information</h3>
+    <p>
+      Product information displayed through the Service may be inaccurate,
+      incomplete, or unavailable due to factors such as geographic location,
+      product removal, or changes made by the third-party marketplace. The
+      operator does not guarantee the accuracy, completeness, or availability of
+      any third-party product information.
+    </p>
+  
+    <h3 class="terms-subtitle">Transactions and Purchases</h3>
+    <p>
+      All purchases and transactions are completed directly on the third-party
+      marketplace. The operator of the Service does not process payments, handle
+      shipping, or manage returns for products from third-party marketplaces.
+      Users are subject to the terms, conditions, and policies of the respective
+      third-party marketplaces when making purchases.
+    </p>
+  
+    <h3 class="terms-subtitle">Limitation of Responsibility</h3>
+    <p>
+      By using the Service, you acknowledge that the operator has no
+      responsibility or liability for third-party products, transactions, or
+      website content, and that any reliance on third-party information is at
+      your own risk.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">7. Intellectual Property</h2>
+  
+    <p>
+      All content, design, code, software, and logos associated with the Service
+      are the exclusive property of the operator and are protected by applicable
+      intellectual property laws. Users are granted a limited, non-exclusive,
+      non-transferable license to access and use the Service for personal,
+      non-commercial purposes only.
+    </p>
+  
+    <h3 class="terms-subtitle">Pro User Content</h3>
+    <p>
+      Pro users who create and upload product listings retain ownership of their
+      content. By agreeing to the Terms and Conditions for Pro accounts, Pro
+      users grant the operator a worldwide, royalty-free, non-exclusive license
+      to display, distribute, and promote such content on the Service solely for
+      the purpose of providing the Service and making user-generated content
+      accessible to other users. The operator reserves the right to remove or
+      modify any user-generated content that violates the Terms of Service, the
+      Pro Terms, or applicable law.
+    </p>
+  
+    <h3 class="terms-subtitle">Restrictions</h3>
+    <p>
+      Users are prohibited from copying, reproducing, modifying, distributing,
+      publicly displaying, reverse-engineering, or otherwise exploiting any part
+      of the Service, including code, design, logos, and content, except as
+      expressly authorized by the operator. This prohibition applies to all users,
+      including Pro users, beyond the limited license granted to access and use
+      the Service.
+    </p>
+  
+    <h3 class="terms-subtitle">Trademarks and Branding</h3>
+    <p>
+      All trademarks, service marks, and branding displayed on the Service are the
+      property of the operator or their respective owners and may not be used
+      without prior written permission.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">8. Acceptable Use</h2>
+  
+    <p>
+      Users of the Service agree to use the platform in a responsible and lawful
+      manner. The following activities are strictly prohibited:
+    </p>
+  
+    <h3 class="terms-subtitle">Unauthorized Access or Interference</h3>
+    <p>
+      Attempting to hack, reverse-engineer, scrape, or otherwise interfere with
+      the functionality, security, or integrity of the Service.
+    </p>
+  
+    <h3 class="terms-subtitle">Spamming or Unsolicited Communication</h3>
+    <p>
+      Sending spam or unsolicited messages through the Service, or using the
+      Service to harass, threaten, or defraud others.
+    </p>
+  
+    <h3 class="terms-subtitle">Account Misuse</h3>
+    <p>
+      Creating multiple accounts to circumvent suspensions, bans, or other
+      restrictions, including after an account has been terminated.
+    </p>
+  
+    <h3 class="terms-subtitle">Illegal or Harmful Content</h3>
+    <p>
+      Uploading, sharing, or promoting content that is illegal, fraudulent,
+      infringing, or violates these Terms or the Pro Terms. Pro users are
+      responsible for ensuring that any content or product listings they create
+      comply with the Pro Terms. The operator reserves the right to remove or
+      modify any content that violates these rules or the Pro Terms.
+    </p>
+  
+    <h3 class="terms-subtitle">Consequences of Violations</h3>
+    <p>
+      Violations of this Section may result in suspension or termination of
+      accounts, including both standard and Pro accounts. In addition, content
+      violating these rules may be removed at the operator’s discretion.
+      Suspension or termination may occur without prior notice and at the sole
+      discretion of the operator. By using the Service, you acknowledge that
+      failure to comply with these rules may result in permanent loss of access
+      to your account and associated content.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">9. Disclaimer of Warranties</h2>
+  
+    <p>
+      The Service is provided on an “as-is” and “as-available” basis. The
+      operator makes no representations or warranties of any kind, express or
+      implied, regarding the operation, availability, or functionality of the
+      Service. Users acknowledge that bugs, errors, or interruptions may occur
+      due to ongoing development, experimental features, or technical
+      limitations.
+    </p>
+  
+    <h3 class="terms-subtitle">Third-Party Product Information</h3>
+    <p>
+      The operator does not guarantee the accuracy, completeness, or reliability
+      of any product information obtained through third-party marketplaces,
+      including AliExpress and eBay. This includes, but is not limited to,
+      pricing, product descriptions, images, availability, or location-specific
+      differences. Users rely on third-party information at their own risk.
+    </p>
+  
+    <h3 class="terms-subtitle">Service Features</h3>
+    <p>
+      Features of the Service, such as search recommendations, <em>“Recommended
+      For You”</em> sections, favorites, and personalization tools, are provided
+      for convenience only. The operator does not guarantee that such features
+      will be accurate, complete, or suitable for any particular purpose.
+    </p>
+  
+    <h3 class="terms-subtitle">Technical Limitations</h3>
+    <p>
+      The operator is not responsible for any errors related to currency
+      display, user preferences, or other technical issues that may arise while
+      using the Service.
+    </p>
+  
+    <h3 class="terms-subtitle">Use at Your Own Risk</h3>
+    <p>
+      By using the Service, you acknowledge and agree that your use is at your
+      own risk and that the operator makes no warranties regarding outcomes,
+      results, or the suitability of the Service for your needs.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">10. Limitation of Liability</h2>
+  
+    <p>
+      To the maximum extent permitted by law, the operator of the Service shall
+      not be liable for any direct, indirect, incidental, consequential, or
+      special damages arising from the use or inability to use the Service.
+      This includes, without limitation, damages for lost profits, data loss,
+      business interruption, currency display errors, bugs, experimental
+      features, or inaccuracies in product information obtained through
+      third-party marketplaces such as AliExpress or eBay.
+    </p>
+  
+    <h3 class="terms-subtitle">Third-Party Transactions and Promotions</h3>
+    <p>
+      Users acknowledge and agree that all purchases or promotions facilitated
+      through the Service, including Pro account promotions, are processed by
+      third-party payment providers such as Stripe. The operator does not
+      guarantee the success or effectiveness of any promotion or transaction and
+      is generally not responsible for any financial loss incurred. In limited
+      cases, if a Pro account promotion fails and the operator determines, at
+      its discretion, that a refund or reimbursement is warranted, the operator
+      may, but is not obligated to, provide such compensation.
+    </p>
+  
+    <h3 class="terms-subtitle">Claim Limitations</h3>
+    <p>
+      Any claims arising from the Service must be brought within thirty (30)
+      days of the event giving rise to the claim. After this period, all claims
+      are waived.
+    </p>
+  
+    <h3 class="terms-subtitle">Use at Your Own Risk</h3>
+    <p>
+      By using the Service, you acknowledge that your use is at your own risk,
+      and that the operator’s total liability, if any, is strictly limited in
+      accordance with this Section and the Terms of Service.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">11. Governing Law and Dispute Resolution</h2>
+  
+    <p>
+      These Terms of Service and your use of the Service are governed by the
+      laws of Poland, without regard to its conflict of law principles.
+    </p>
+  
+    <h3 class="terms-subtitle">Jurisdiction</h3>
+    <p>
+      Any disputes arising from or relating to the Service, these Terms, or your
+      use of the Service shall be submitted to the exclusive jurisdiction of the
+      courts located in Poland. By using the Service, you agree that any legal
+      action or proceeding related to the Service will be brought solely in the
+      courts of Poland.
+    </p>
+  
+    <h3 class="terms-subtitle">Worldwide Use</h3>
+    <p>
+      The Service is intended for users worldwide. By accessing or using the
+      Service, you acknowledge and agree to comply with these Terms under
+      Polish law, regardless of your location.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">12. Miscellaneous / General Provisions</h2>
+  
+    <p>
+      These Terms of Service, together with any applicable Pro Terms, constitute
+      the entire agreement between the operator and the user regarding the use
+      of the Service and supersede any prior agreements, communications, or
+      understandings, whether written or oral.
+    </p>
+  
+    <h3 class="terms-subtitle">Modifications</h3>
+    <p>
+      The operator reserves the right to modify or update these Terms at any
+      time. Updated Terms will be posted on the Service, and users are
+      responsible for reviewing the Terms regularly. Continued use of the
+      Service after any changes constitutes acceptance of the updated Terms.
+    </p>
+  
+    <h3 class="terms-subtitle">Severability</h3>
+    <p>
+      If any provision of these Terms is found to be invalid, illegal, or
+      unenforceable under applicable law, the remaining provisions shall remain
+      in full force and effect.
+    </p>
+  
+    <h3 class="terms-subtitle">No Waiver</h3>
+    <p>
+      Failure by the operator to enforce any right or provision of these Terms
+      shall not be deemed a waiver of such right or provision.
+    </p>
+  
+    <h3 class="terms-subtitle">Assignment</h3>
+    <p>
+      The operator may assign or transfer its rights and obligations under these
+      Terms in the event of a sale, merger, or other transfer of the Service or
+      its assets. Users may not assign or transfer their rights under these
+      Terms without the prior written consent of the operator.
+    </p>
+  
+    <h3 class="terms-subtitle">Headings</h3>
+    <p>
+      Section headings are provided for convenience only and do not affect the
+      interpretation or meaning of these Terms.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">13. Contact Information</h2>
+  
+    <p>
+      If you have any questions, concerns, or requests regarding these Terms of
+      Service, or if you wish to report violations or technical issues, you may
+      contact the operator through the <strong><a href="contact.html">contact us</a></strong>
+       feature
+      available on the Service.
+    </p>
+  
+    <p>
+      The operator will review inquiries submitted through this channel and
+      aims to respond promptly. Use of the <strong><a href="contact.html">contact us</a></strong>
+       form is
+      the preferred method for communication regarding the Service or these
+      Terms.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">14. Effective Date</h2>
+  
+    <p>
+      These Terms of Service are effective as of <strong>January 6th, 2026</strong>.
+      By accessing or using the Service on or after this date, you agree to be
+      bound by these Terms.
+    </p>
+  
+    <p>
+      The operator reserves the right to update or modify these Terms at any time.
+      The date of the most recent revision will be indicated on the Service.
+      Continued use of the Service after any changes constitutes acceptance of
+      the updated Terms.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">15. Acknowledgment and Acceptance of Terms</h2>
+  
+    <p>
+      By creating an account on the Service, you acknowledge that you have read,
+      understood, and agreed to be bound by these Terms of Service, including any
+      updates or modifications posted on the Service.
+    </p>
+  
+    <p>
+      Users who browse the Service without creating an account are not required to
+      accept these Terms to view publicly available content, but any use of
+      account-based features—including adding Favorites, using Pro account
+      features, or creating listings—constitutes acceptance of these Terms.
+    </p>
+  
+    <p>
+      Creating multiple accounts to circumvent restrictions, bans, or suspensions
+      is strictly prohibited.
+    </p>
+  
+    <p>
+      By using the Service in any manner requiring an account, you confirm your
+      acceptance of these Terms and agree to comply with all applicable provisions.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">16. Final Provisions</h2>
+  
+    <p>
+      These Terms of Service are intended solely for the benefit of the operator
+      of the Service and the users. No third party shall have any rights or claims
+      under these Terms.
+    </p>
+  
+    <p>
+      Certain provisions of these Terms, including but not limited to disclaimers,
+      limitations of liability, intellectual property rights, and obligations
+      regarding user content, shall survive the termination or deletion of your
+      account.
+    </p>
+  
+    <p>
+      Section headings are included for convenience only and do not affect the
+      interpretation of these Terms. If any provision of these Terms is found to
+      be invalid, illegal, or unenforceable under applicable law, the remaining
+      provisions shall remain in full force and effect.
+    </p>
+  
+    <p>
+      These Terms apply to all users of the Service, including normal and Pro
+      accounts, and remain binding regardless of updates or modifications posted
+      on the Service.
+    </p>
+  </section>
+  <section class="terms-section">
+    <h2 class="terms-title">Account Suspension and Deletion Overview</h2>
+  
+    <p>
+      The operator reserves the right to suspend or permanently delete user
+      accounts, including both standard and Pro accounts, in cases where the
+      Service is misused or these Terms are violated.
+    </p>
+  
+    <p>
+      Account suspension or deletion may occur, including but not limited to, the
+      following situations:
+    </p>
+  
+    <h3 class="terms-subtitle">Grounds for Suspension or Deletion</h3>
+    <p>
+      Failure to comply with the Pro Account Terms of Service, including improper
+      or prohibited product listings.
+    </p>
+    <p>
+      Creating or attempting to create multiple accounts to bypass restrictions,
+      bans, or limitations.
+    </p>
+    <p>
+      Scraping, harvesting, or collecting data from the Service, including user
+      data or product data, without authorization.
+    </p>
+    <p>
+      Using the Service for illegal purposes or in violation of applicable laws or
+      regulations under any jurisdiction.
+    </p>
+    <p>
+      Attempting to access, interfere with, or exploit the Service through
+      hacking, automation, reverse engineering, or similar methods.
+    </p>
+    <p>
+      Any behavior that the operator determines to be harmful to the Service, its
+      users, or its operation.
+    </p>
+  
+    <p>
+      In the event of account suspension or deletion, all associated accounts
+      (including Pro accounts) and related content may be removed immediately.
+      The operator is not obligated to provide prior notice, explanation, or
+      compensation.
+    </p>
+  </section>
+  
+  <script src="config.js"></script> 
+  <script src="script.js"></script>
+ 
+  
+  <footer id="mainFooter">
+    <div class="footer-column">
+      <a href="yes.html" class="footer-link">Become an Advertiser</a>
+      <a href="contact.html" class="footer-link">Contact Us</a>
+      <a href="help.html" class="footer-link">Help</a>
+    </div>
+  
+    <div class="footer-column">
+      <a href="about.html" class="footer-link">About Us</a>
+      <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      <a href="conditions.html" class="footer-link">Terms and Conditions</a>
+    </div>
+  
+    <!-- Centered social buttons below (links left empty for now) -->
+    <div class="footer-social">
+      <a href="#" class="footer-link">Follow us on TikTok</a>
+      <a href="#" class="footer-link">Follow us on X</a>
+      <a href="#" class="footer-link">Follow us on IG</a>
+    </div>
+  
+    <div class="footer-bottom">
+      <a href="cookies.html" class="footer-link">Cookies</a>
+    </div>
+  </footer>
+  
+  
+  <script>
+        if (searchBtn) {
+      searchBtn.addEventListener("click", () => {
+        const q = searchInput.value.trim();
+        if (!q) return;
+        window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+      });
+    }
+    if (searchInput) {
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      console.log("ENTER pressed");
+
+      const q = searchInput.value.trim();
+      if (!q) return;
+      window.location.href = `index.html?query=${encodeURIComponent(q)}`;
+    }
+  });
+}
+
+    // --- SUGGESTIONS CLICK ---
+    if (suggestionsDiv) {
+      suggestionsDiv.addEventListener("click", (e) => {
+        if (e.target.classList.contains("suggestion-item")) {
+          const query = e.target.dataset.query || e.target.textContent;
+          console.log("🧠 Suggestion clicked:", query);
+          if (searchInput) searchInput.value = query;
+          window.location.href = `index.html?query=${encodeURIComponent(query)}`;
+        }
+      });
+    }
+    // Read saved currency on page load
+    const currencySwitcher = document.getElementById("currencySwitcher");
+    const savedCurrency = localStorage.getItem("currency") || "USD";
+    currencySwitcher.value = savedCurrency;
+  
+    // Update localStorage when user changes currency
+    currencySwitcher.addEventListener("change", (e) => {
+      const newCurrency = e.target.value;
+      localStorage.setItem("currency", newCurrency);
+      console.log("Currency set to:", newCurrency);
+  
+      // If you have a function to refresh prices, call it here
+      if (typeof updatePrices === "function") {
+        updatePrices();
+      }
+    });
+  
+    // Optional: sync across tabs/pages instantly
+    window.addEventListener("storage", (event) => {
+      if (event.key === "currency") {
+        currencySwitcher.value = event.newValue;
+        if (typeof updatePrices === "function") {
+          updatePrices();
+        }
+      }
+    });
+  </script>
+  <script type="module">
+    import { supabase } from './supabaseclient.js'; // adjust the path if needed
+    
+    const loginBtn = document.getElementById("loginBtn");
+    const loginLink = document.getElementById("loginLink"); // optional, if you want to change href
+    
+    async function updateLoginButton() {
+      try {
+        const { data, error } = await supabase.auth.getUser();
+    
+        if (error) {
+          console.error("Error fetching user:", error);
+          loginBtn.textContent = "Login";
+          return;
+        }
+    
+        if (data.user) {
+          console.log("✅ User is logged in:", data.user);
+          loginBtn.textContent = "Account";
+          // optional: set link to account page
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "true");
+        } else {
+          console.log("❌ User is not logged in.");
+          loginBtn.textContent = "Login";
+          if (loginLink) loginLink.href = "account.html";
+          localStorage.setItem("isLoggedIn", "false");
+        }
+      } catch (err) {
+        console.error("Unexpected error checking login:", err);
+        loginBtn.textContent = "Login";
+        localStorage.setItem("isLoggedIn", "false");
+      }
+    }
+    
+    // Run on page load
+    updateLoginButton();
+    
+    // Optional: update if login state changes in another tab
+    window.addEventListener("storage", (event) => {
+      if (event.key === "isLoggedIn") {
+        updateLoginButton();
+      }
+    });
+    document.getElementById("favoritesBtn").addEventListener("click", () => {
+  window.location.href = "liked.html";
+});
+
+    </script>
+    
+  
+</body>
+
+
+</html>

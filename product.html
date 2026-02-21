@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title></title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Quick inline styling for suggestions */
+    #suggestions {
+      margin-top: 5px;
+      background: #f9f9f9;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      max-width: 300px;
+      display: none;
+      position: absolute;
+      z-index: 1000;
+    }
+    #productDescription {
+  font-size: 0.95em;          /* slightly smaller than title */
+  color: #555;                /* soft gray for readability */
+  margin: 6px 0 12px 0;       /* space above and below */
+  line-height: 1.5em;         /* comfortable reading */
+  text-align: left;           /* aligns with title and price */
+  border-left: 3px solid #ffa500;  /* small visual accent to match orange buttons */
+  padding-left: 10px;         /* offset text from the border */
+  background-color: #fff9f0;  /* subtle highlight to make it pop */
+  border-radius: 6px;
+  max-height: 4.5em;          /* roughly 3 lines, hides overflow if longer */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* DESKTOP DEFAULT */
+.product-container {
+  display: flex;
+  flex-direction: row; /* 👈 THIS restores the original look */
+  gap: 30px;
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+/* MOBILE OVERRIDE */
+@media (max-width: 768px) {
+  .product-container {
+    flex-direction: column;
+  }
+
+  #imagesSection,
+  #infoSection {
+    width: 100%;
+  }
+}
+
+
+    #suggestions div {
+      padding: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #suggestions div:hover {
+      background: #e0e0e0;
+    }
+
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    #results {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🧭 HEADER -->
+  <header id="mainHeader">
+    <div class="header-left">
+      <a href="main.html">
+        <img src="logo.jpg" alt="AliFinder Logo" class="logo" id="logo">
+      </a>
+      
+    </div>
+
+    <div class="header-center">
+      <div class="search-container">
+        <input id="search" type="text" placeholder="Search for a product" autocomplete="off" />
+        <button id="searchBtn">Search</button>
+        
+
+        <div id="suggestions"></div>
+      </div>
+      <div id="loadingDots" style="display: inline-block; margin-left: 10px;"></div>
+    </div>
+
+    <div class="header-right">
+      <select id="currencySwitcher" style="
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-weight: 500;
+    margin-left: 10px;
+">
+  <option value="USD">$ USD</option>
+  <option value="EUR">€ EUR</option>
+  <option value="GBP">£ GBP</option>
+  <option value="PLN">zł PLN</option>
+</select>
+
+      <button id="favoritesBtn">🤍</button>
+      <a id="loginLink" href="account.html">
+        <button id="loginBtn">Login</button>
+      </a>
+      
+    
+  </header>
+ <!-- Product Suggestions Section -->
+<section id="productSuggestions" class="suggestions-section">
+  <h3></h3>
+  <div id="suggestionList"></div>
+</section>
+
+<div id="productContainer" style=" display: flex; gap:30px; padding:20px; font-family:sans-serif;">
+  <!-- Left: Images -->
+  <div id="imagesSection" style="flex:1;">
+    <div class="main-image-container">
+      <img id="mainImage" alt="Product image" 
+           style="width:100%; height:100%; object-fit:contain;
+                  border:1px solid #ddd; border-radius:8px; margin-bottom:10px;">
+    </div>
+    <div id="thumbnailGallery" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
+  </div>
+
+  <!-- Right: Info -->
+  <div id="infoSection" style="flex:1; display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
+    <h1 id="productTitle" style="margin:0; font-size:24px; text-align:left;"></h1>
+    <p id="productPrice" style="font-size:20px; font-weight:600; color:green; text-align:left;"></p>
+    <p id="productRating" style="margin:0; font-size:14px; text-align:left;"></p>
+    <p id="productCondition" style="margin:0; text-align:left;"></p>
+    <p id="productDescription" style="margin:0; text-align:left; line-height:1.4em; color:#333;"></p>
+
+    <div id="productAffiliate" style="align-self:flex-end;"></div>
+    <section id="similarItemsSection" class="similar-items">
+      <h3>Similar items</h3>
+      <div class="similar-scroll"></div>
+
+    </section>
+    
+    
+    
+  </div>
+
+</div>
+
+  <section id="recommendedSection" class="recommended-items">
+      <h3>Recommended For You</h3>
+      <div class="recommended-scroll"></div>
+    </section>
+  
+     
+      
+</section>
+<script src="config.js"></script>
+  <script src="script.js"></script>
+ <script src="product.js"></script>
+  
+ <footer id="mainFooter">
+  <div class="footer-column">
+    <a href="yes.html" class="footer-link">Become an Advertiser</a>
+    <a href="contact.html" class="footer-link">Contact Us</a>
+    <a href="help.html" class="footer-link">Help</a>
+  </div>
+
+  <div class="footer-column">
+    <a href="about.html" class="footer-link">About Us</a>
+    <a href="privacy.html" class="footer-link">Privacy Policy</a>
+    <a href="conditions.html" class="footer-link">Terms and Conditions</a>
+  </div>
+
+  <!-- Centered social buttons below (links left empty for now) -->
+  <div class="footer-social">
+    <a href="#" class="footer-link">Follow us on TikTok</a>
+    <a href="#" class="footer-link">Follow us on X</a>
+    <a href="#" class="footer-link">Follow us on IG</a>
+  </div>
+
+  <div class="footer-bottom">
+    <a href="cookies.html" class="footer-link">Cookies</a>
+  </div>
+</footer>
+
+  
+  <script>
+    // Read saved currency on page load
+    const currencySwitcher = document.getElementById("currencySwitcher");
+    const savedCurrency = localStorage.getItem("currency") || "USD";
+currencySwitcher.value = savedCurrency;
+
+// ✅ Add this line so the product price updates immediately
+if (typeof updatePrices === "function") {
+  updatePrices();
+}
+
+  
+    // Update localStorage when user changes currency
+    currencySwitcher.addEventListener("change", (e) => {
+      const newCurrency = e.target.value;
+      localStorage.setItem("currency", newCurrency);
+      console.log("Currency set to:", newCurrency);
+  
+      // If you have a function to refresh prices, call it here
+      if (typeof updatePrices === "function") {
+        updatePrices();
+      }
+    });
+  
+    // Optional: sync across tabs/pages instantly
+    window.addEventListener("storage", (event) => {
+      if (event.key === "currency") {
+        currencySwitcher.value = event.newValue;
+        if (typeof updatePrices === "function") {
+          updatePrices();
+        }
+      }
+    });
+  </script>
+ <script type="module">
+ // ✅ Step 1: Fetch rates from Supabase (or your DB)
+ import { supabase } from './supabaseclient.js'; // adjust path if needed
+
+async function fetchCurrencyRates() {
+  const { data, error } = await supabase.from('currency_rates').select('*');
+  if (error) {
+    console.error("Error fetching rates:", error);
+    return;
+  }
+  console.log("Currency rates from DB:", data);
+
+  data.forEach(rate => {
+    conversionRates[rate.code] = parseFloat(rate.rate_to_usd); // ✅ use the correct field
+
+  });
+
+  // ✅ update prices AFTER DB rates are loaded
+  if (typeof updatePrices === "function") updatePrices();
+}
+
+// call it
+fetchCurrencyRates();
+ // wait for DB fetch before updating prices
+updatePrices(); // force price update after DB fetch
+ // call it immediately
+
+  
+  const loginBtn = document.getElementById("loginBtn");
+  const loginLink = document.getElementById("loginLink"); // optional, if you want to change href
+  
+  async function updateLoginButton() {
+    try {
+      const { data, error } = await supabase.auth.getUser();
+  
+      if (error) {
+        console.error("Error fetching user:", error);
+        loginBtn.textContent = "Login";
+        return;
+      }
+  
+      if (data.user) {
+        console.log("✅ User is logged in:", data.user);
+        loginBtn.textContent = "Account";
+        // optional: set link to account page
+        if (loginLink) loginLink.href = "account.html";
+        localStorage.setItem("isLoggedIn", "true");
+      } else {
+        console.log("❌ User is not logged in.");
+        loginBtn.textContent = "Login";
+        if (loginLink) loginLink.href = "account.html";
+        localStorage.setItem("isLoggedIn", "false");
+      }
+    } catch (err) {
+      console.error("Unexpected error checking login:", err);
+      loginBtn.textContent = "Login";
+      localStorage.setItem("isLoggedIn", "false");
+    }
+  }
+  
+  // Run on page load
+  updateLoginButton();
+  
+  // Optional: update if login state changes in another tab
+  window.addEventListener("storage", (event) => {
+    if (event.key === "isLoggedIn") {
+      updateLoginButton();
+    }
+  });
+  document.getElementById("favoritesBtn").addEventListener("click", () => {
+  window.location.href = "liked.html";
+});
+
+  </script>
+<script>
+  // ---------- Currency/Price helpers ----------
+  const conversionRates = {}; // will be filled from DB
+
+
+  const currencySymbols = { USD: "$", EUR: "€", GBP: "£", PLN: "zł" };
+
+  const productPriceEl = document.getElementById("productPrice");
+
+  if (productPriceEl) {
+    function getCurrentCurrency() {
+      return (localStorage.getItem("currency") || "USD").toUpperCase();
+    }
+
+    function updateAllProductPrices() {
+      const currentCurrency = getCurrentCurrency();
+      const rate = conversionRates[currentCurrency] || 1;
+      const symbol = currencySymbols[currentCurrency] || "";
+
+      document.querySelectorAll(".product-price").forEach(el => {
+        const base = parseFloat(el.dataset.basePrice) || 0;
+        const converted = (base * rate).toFixed(2);
+        el.textContent = `${symbol}${converted}`;
+      });
+    }
+
+    function updatePrices() {
+      const currentProduct = JSON.parse(localStorage.getItem("selectedProduct") || "{}");
+      if (currentProduct?.price != null) {
+        productPriceEl.dataset.usdPrice = Number(currentProduct.price).toFixed(2);
+      }
+
+      const currentCurrency = getCurrentCurrency();
+      const usdValue = parseFloat(productPriceEl.dataset.usdPrice) || 0;
+      const rate = conversionRates[currentCurrency] || 1;
+      const convertedValue = (usdValue * rate).toFixed(2);
+      productPriceEl.textContent = `${currencySymbols[currentCurrency] || ""}${convertedValue}`;
+
+      // 🔑 Update all product cards too
+      updateAllProductPrices();
+
+      console.log("Price shown:", productPriceEl.textContent, "(usd:", usdValue, "currency:", currentCurrency, ")");
+    }
+
+    function setUsdPrice(value, persistToLocalStorage = true) {
+      const usd = Number(value) || 0;
+      productPriceEl.dataset.usdPrice = usd.toFixed(2);
+
+      if (persistToLocalStorage) {
+        const currentProduct = JSON.parse(localStorage.getItem("selectedProduct") || "{}");
+        currentProduct.price = usd;
+        localStorage.setItem("selectedProduct", JSON.stringify(currentProduct));
+      }
+
+      updatePrices();
+    }
+
+    // --- Initialization ---
+    const initialProduct = JSON.parse(localStorage.getItem("selectedProduct") || "{}");
+    if (initialProduct?.price != null) {
+      setUsdPrice(initialProduct.price, false);
+    } else if (!productPriceEl.dataset.usdPrice) {
+      const txt = (productPriceEl.textContent || "").replace(/[^0-9.]/g, "");
+      setUsdPrice(txt || 0, true);
+    } else {
+      updatePrices();
+    }
+
+    // ✅ Force update once on page load
+    updatePrices();
+
+    // --- Public API ---
+    window.setProductUsdPrice = (newUsd) => setUsdPrice(newUsd, true);
+    window.refreshPrices = updatePrices;
+
+    // --- React to changes in other tabs ---
+    window.addEventListener("storage", (e) => {
+      if (e.key === "currency" || e.key === "selectedProduct") {
+        updatePrices();
+      }
+    });
+
+    // 🔁 Re‑check every second
+    setInterval(updatePrices, 1000);
+  }
+</script>
+
+  
+  
+  
+  
+    
+  
+</body>
+
+
+</html>
