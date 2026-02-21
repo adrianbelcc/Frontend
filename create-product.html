@@ -963,7 +963,32 @@ addInput.addEventListener("change", () => {
         const additionalImagesInput = document.querySelector("input[name='additionalImages']");
         additionalImagesBtn.addEventListener("click", () => additionalImagesInput.click());
         </script>
-  
+  <script> const form = document.getElementById("create-product-form");
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault(); // stop page reload
+
+  console.log("🔥 Form submit clicked!");
+
+  // Collect values
+  const title = document.getElementById("title").value;
+  const description = document.getElementById("description").value;
+  const price = document.getElementById("price").value;
+  const condition = document.getElementById("condition").value;
+  const detailed_url = document.getElementById("detailed_url").value;
+  const tags = document.getElementById("tags").value;
+
+  console.log("Form values:", { title, description, price, condition, detailed_url, tags });
+
+  // Check images
+  const mainImage = document.getElementById("mainImageInput").files[0];
+  console.log("Main Image selected:", mainImage);
+  const additionalImages = Array.from(document.getElementById("additionalImagesInput").files);
+  console.log("Additional Images selected:", additionalImages);
+
+  alert("Form submitted! Check console for logs.");
+});
+  </script>
 </body>
 
 
